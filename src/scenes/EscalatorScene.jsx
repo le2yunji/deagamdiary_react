@@ -93,7 +93,22 @@ export default function EscalatorScene({
         escalatorSpotRef.current.visible = false;
 
         const gotoendAudio = document.getElementById("bg-audio2");
-        if (gotoendAudio) gotoendAudio.volume = 0.15; //📢
+        if (gotoendAudio) {
+          gotoendAudio.volume = 0.15;
+          const soundPlayBtn = document.getElementById("sound-off");
+
+          if (soundPlayBtn?.style.display === "block") {
+            gotoendAudio.pause();
+          } else {
+            const bgAudio = document.getElementById("bg-audio");
+            gotoendAudio
+              .play()
+              .then(() => bgAudio?.pause())
+              .catch((error) =>
+                console.warn("Ending BGM playback failed:", error),
+              );
+          }
+        }
 
         setTimeout(() => {
           if (gamzaRef.current) {
@@ -185,6 +200,22 @@ export default function EscalatorScene({
 
         const endingScreen = document.getElementById("ending-screen");
         const endingVideo = document.getElementById("ending-video");
+
+        if (endingVideo) {
+          const sources = endingVideo.querySelectorAll(
+            "source[data-src]:not([src])",
+          );
+
+          if (sources.length > 0) {
+            endingVideo.preload = "auto";
+
+            for (const source of sources) {
+              source.src = source.dataset.src;
+            }
+
+            endingVideo.load();
+          }
+        }
 
         setTimeout(() => {
           // 🖤 화면 어두워지게 만들기
