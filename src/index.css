@@ -165,7 +165,7 @@ body, #root {
     border: none;
     cursor: pointer;
     left: 50%; /* 가로 정렬을 위해 left: 50% */
-    top: 1200px;
+    bottom: 8vh;
     transform: translateX(-50%); /* 가로 중앙 정렬 */
     cursor: pointer;
     z-index: 2;

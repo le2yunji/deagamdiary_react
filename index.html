@@ -295,13 +295,13 @@
     ></div>
 
     <div id="ending-screen">
-      <video autoplay muted playsinline id="ending-video">
+      <video muted playsinline preload="none" id="ending-video">
         <source
-          src="%VITE_ASSET_BASE_URL%/assets/video/ending.webm"
+          data-src="%VITE_ASSET_BASE_URL%/assets/video/ending.webm"
           type="video/webm"
         />
         <source
-          src="%VITE_ASSET_BASE_URL%/assets/video/ending.mp4"
+          data-src="%VITE_ASSET_BASE_URL%/assets/video/ending.mp4"
           type="video/mp4"
         />
       </video>
