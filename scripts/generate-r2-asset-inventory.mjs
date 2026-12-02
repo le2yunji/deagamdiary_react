@@ -21,7 +21,7 @@ const outputPath = path.join(
   "docs/assets/r2-asset-inventory.json",
 );
 
-/** 디렉터리 아래의 실행 소스 파일을 재귀적으로 모은다. */
+/** 에셋 목록에 반영할 CSS, HTML, JavaScript, TypeScript 파일을 하위 폴더까지 모은다. */
 async function collectSourceFiles(directory) {
   const directoryEntries = await readdir(directory, { withFileTypes: true });
   const files = [];
@@ -37,7 +37,7 @@ async function collectSourceFiles(directory) {
       continue;
     }
 
-    if (/\.(?:css|html|js|jsx)$/.test(entry.name)) {
+    if (/\.(?:css|html|[jt]sx?)$/.test(entry.name)) {
       files.push(entryPath);
     }
   }

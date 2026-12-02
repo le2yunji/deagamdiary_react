@@ -7,9 +7,9 @@ import { findUnmanagedAssetReferences } from './lib/r2Assets.mjs'
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url))
 const repositoryRoot = path.resolve(scriptDirectory, '..')
 const sourceRoot = path.join(repositoryRoot, 'src')
-const supportedExtensions = new Set(['.css', '.js', '.jsx'])
+const supportedExtensions = new Set(['.css', '.js', '.jsx', '.ts', '.tsx'])
 
-/** 검사할 실행 소스 파일을 하위 폴더까지 모은다. */
+/** 에셋 경로를 검사할 CSS, JavaScript, TypeScript 파일을 하위 폴더까지 모은다. */
 async function collectSourceFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true })
   const files = []
