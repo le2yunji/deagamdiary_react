@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Scene } from "./Scene";
-import styled from "styled-components";
 import * as THREE from "three";
 
 /** 시작 화면 이벤트로 플레이어 목적지와 카메라를 설정하고 가이드 완료를 장면에 알린다. */
@@ -137,7 +136,7 @@ export default function AppWithStartScreen() {
   }, []);
 
   return (
-    <Wrapper>
+    <div className="scene-wrapper">
       <Scene
         lockCamera={lockCamera}
         guideCompleted={guideCompleted}
@@ -146,12 +145,6 @@ export default function AppWithStartScreen() {
         setDestination={setDestination}
         onPlayerArrived={handlePlayerArrived}
       />
-    </Wrapper>
+    </div>
   );
 }
-
-const Wrapper = styled.div`
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-`;
