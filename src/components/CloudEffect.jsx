@@ -1,10 +1,19 @@
 import { Cloud } from '@react-three/drei';
-import { useRef, useEffect } from 'react';
+import { Suspense, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { AdditiveBlending } from 'three';
 
-/** 장면 전환 순간에 플레이어 주변으로 퍼지는 구름 효과를 표시한다. */
-const CloudEffect = ({ position = [0, 0, 0] }) => {
+/** 구름 텍스처를 기다리는 동안 장면과 카메라는 계속 표시한다. */
+export default function CloudEffect({ position }) {
+  return (
+    <Suspense fallback={null}>
+      <AnimatedCloud position={position} />
+    </Suspense>
+  );
+}
+
+/** 텍스처가 준비되면 지정한 위치에서 구름을 펼친다. */
+function AnimatedCloud({ position = [0, 0, 0] }) {
   const cloudRef = useRef();
 
   useEffect(() => {
@@ -48,6 +57,4 @@ const CloudEffect = ({ position = [0, 0, 0] }) => {
       />
     </group>
   );
-};
-
-export default CloudEffect;
+}

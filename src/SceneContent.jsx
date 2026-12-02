@@ -1,12 +1,10 @@
 import * as THREE from "three";
 import { useState, useRef, useEffect } from "react";
-import { useSetRecoilState } from "recoil";
 import { OrthographicCamera } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 
 import Ground from "./components/Ground";
 import PlayerController from "./components/PlayerController";
-import { IsEnteredAtom } from "./stores";
 import SceneCameraManager from "./components/SceneCameraManager";
 import useCameraSwitcher from "./hooks/useCameraSwitcher";
 
@@ -22,7 +20,7 @@ import {
   NomoneyScene,
 } from "./scenes";
 
-/** 플레이어와 카메라를 모든 이야기 장면에 연결하고 위치에 따라 조명을 바꾼다. */
+/** 장면에 이동·카메라 제어를 연결하고 플레이어 위치에 맞춰 조명을 조절한다. */
 export default function SceneContent({
   playerRef,
   destination,
@@ -32,7 +30,6 @@ export default function SceneContent({
 }) {
   const [disableMovement, setDisableMovement] = useState(false);
   const cameraRef = useRef();
-  const setIsEntered = useSetRecoilState(IsEnteredAtom);
   const [useSceneCamera, setUseSceneCamera] = useState(false);
   const [, setCameraActive] = useState(true);
   const { scene } = useThree();
@@ -47,12 +44,6 @@ export default function SceneContent({
     animateCamera,
     setInitialCameraPose,
   } = useCameraSwitcher();
-
-  useEffect(() => {
-    if (!destination) return;
-    const frame = requestAnimationFrame(() => setIsEntered(true));
-    return () => cancelAnimationFrame(frame);
-  }, [destination, setIsEntered]);
 
   const hasArrived = useRef(false);
 
