@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { RecoilRoot } from "recoil";
 import { Scene } from "./Scene";
 import styled from "styled-components";
 import * as THREE from "three";
 
-/** 시작 화면의 DOM 이벤트와 3D 장면 진입 상태를 연결한다. */
+/** 시작 화면 이벤트를 받아 플레이어 목적지와 카메라 상태를 설정한다. */
 export default function AppWithStartScreen() {
   const playerRef = useRef(); // 🎯 Player에 접근할 ref
   const [destination, setDestination] = useState(null); // 🎯 목적지 상태
@@ -135,17 +134,15 @@ export default function AppWithStartScreen() {
   }, []);
 
   return (
-    <RecoilRoot>
-      <Wrapper>
-        <Scene
-          lockCamera={lockCamera}
-          playerRef={playerRef}
-          destination={destination}
-          setDestination={setDestination}
-          onPlayerArrived={handlePlayerArrived}
-        />
-      </Wrapper>
-    </RecoilRoot>
+    <Wrapper>
+      <Scene
+        lockCamera={lockCamera}
+        playerRef={playerRef}
+        destination={destination}
+        setDestination={setDestination}
+        onPlayerArrived={handlePlayerArrived}
+      />
+    </Wrapper>
   );
 }
 
