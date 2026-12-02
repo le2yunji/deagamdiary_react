@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RecoilRoot } from "recoil";
 import { Scene } from "./Scene";
+import StartGuides from "./components/StartGuides";
 import styled from "styled-components";
 import * as THREE from "three";
 
-/** 시작 화면의 DOM 이벤트와 3D 장면 진입 상태를 연결한다. */
+/** 시작 화면과 안내를 표시하고 3D 장면 진입 상태를 연결한다. */
 export default function AppWithStartScreen() {
   const playerRef = useRef(); // 🎯 Player에 접근할 ref
   const [destination, setDestination] = useState(null); // 🎯 목적지 상태
@@ -136,6 +137,7 @@ export default function AppWithStartScreen() {
 
   return (
     <RecoilRoot>
+      <StartGuides />
       <Wrapper>
         <Scene
           lockCamera={lockCamera}

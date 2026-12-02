@@ -1,3 +1,8 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./components/StartGuides.jsx";
+
 /* src/index.css */
 * {
     box-sizing: border-box;
@@ -152,46 +157,22 @@ body, #root {
     z-index: 1;
   }
 
-/* 시작 가이드 확인 버튼 */
+  .start-guide-button {
+    font-size: 16px;
+    background: var(--guide-button-image) no-repeat center / cover;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+  }
+
   #start-guide-btn1 {
-    margin: 0 auto;
-    padding: 10px 10px;
-    font-size: 16px;
-    position: absolute; /* relative → absolute 변경 */
-    width: 100px;
-    height: 100px;
-    background: var(--start-guide-button-one-image) no-repeat center;
-    background-size: cover;
-    border: none;
-    cursor: pointer;
-    left: 50%; /* 가로 정렬을 위해 left: 50% */
-    bottom: 8vh;
-    transform: translateX(-50%); /* 가로 중앙 정렬 */
-    cursor: pointer;
-    z-index: 2;
-    transition: background 0.3s ease-in-out;
-    display: none; /* 기본적으로 버튼 숨김 */
+    --guide-button-image: var(--start-guide-button-one-image);
   }
+
   #start-guide-btn2 {
-    margin: 0 auto;
-    padding: 10px 10px;
-    font-size: 16px;
-    position: absolute; /* relative → absolute 변경 */
-    width: 100px;
-    height: 100px;
-    background: var(--start-guide-button-two-image) no-repeat center;
-    background-size: cover;
-    border: none;
-    cursor: pointer;
-    left: 50%; /* 가로 정렬을 위해 left: 50% */
-    top: 78vh;
-    transform: translateX(-50%); /* 가로 중앙 정렬 */
-    cursor: pointer;
-    z-index: 2;
-    transition: background 0.3s ease-in-out;
-    display: none; /* 기본적으로 버튼 숨김 */
+    --guide-button-image: var(--start-guide-button-two-image);
   }
-  
+
   .alba-poster {
     position: fixed;
     top: 0;
