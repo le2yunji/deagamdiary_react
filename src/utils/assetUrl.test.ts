@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest'
 import { getAssetUrl } from './assetUrl'
 
 describe('getAssetUrl', () => {
