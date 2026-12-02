@@ -3,11 +3,12 @@ import { Scene } from "./Scene";
 import styled from "styled-components";
 import * as THREE from "three";
 
-/** 시작 화면 이벤트를 받아 플레이어 목적지와 카메라 상태를 설정한다. */
+/** 시작 화면 이벤트로 플레이어 목적지와 카메라를 설정하고 가이드 완료를 장면에 알린다. */
 export default function AppWithStartScreen() {
   const playerRef = useRef(); // 🎯 Player에 접근할 ref
   const [destination, setDestination] = useState(null); // 🎯 목적지 상태
   const [lockCamera, setLockCamera] = useState(false);
+  const [guideCompleted, setGuideCompleted] = useState(false);
 
   useEffect(() => {
     const startBtn = document.getElementById("start-button");
@@ -64,15 +65,15 @@ export default function AppWithStartScreen() {
       });
     }
 
-    if (startGuideBtn2) {
-      // 시작 가이드 버튼
-      startGuideBtn2.addEventListener("click", () => {
-        startGuide2.style.display = "none";
-        startGuideBtn2.style.display = "none";
+    /** 마지막 안내를 닫고 가이드가 끝난 뒤에만 필요한 리소스를 불러올 수 있게 한다. */
+    const handleGuideComplete = () => {
+      startGuide2.style.display = "none";
+      startGuideBtn2.style.display = "none";
 
-        soundStopBtn.style.display = "block"; // 🎯 씬 완전 시작
-      });
-    }
+      soundStopBtn.style.display = "block";
+      setGuideCompleted(true);
+    };
+    startGuideBtn2?.addEventListener("click", handleGuideComplete);
 
     const endingVideo = document.getElementById("ending-video");
     if (endingVideo) {
@@ -118,6 +119,8 @@ export default function AppWithStartScreen() {
         }
       });
     }
+
+    return () => startGuideBtn2?.removeEventListener("click", handleGuideComplete);
   }, []);
 
   /** 첫 목적지에 도착하면 카메라 잠금을 풀고 입장 안내를 보여 준다. */
@@ -137,6 +140,7 @@ export default function AppWithStartScreen() {
     <Wrapper>
       <Scene
         lockCamera={lockCamera}
+        guideCompleted={guideCompleted}
         playerRef={playerRef}
         destination={destination}
         setDestination={setDestination}

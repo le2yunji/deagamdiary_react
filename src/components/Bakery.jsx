@@ -12,7 +12,7 @@ import { getAssetUrl } from "../utils/assetUrl";
 
 const BAKERY_MODEL_URL = getAssetUrl("/assets/models/Bakery.glb");
 
-/** 베이커리 배경 GLB와 애니메이션을 복제해 장면에 제공한다. */
+/** 빵집 배경이 화면에 추가될 때 모델을 불러와 장면에 필요한 애니메이션을 제공한다. */
 export const Bakery = forwardRef(({ onLoaded, ...props }, ref) => {
   const group = useRef();
   const { scene, animations } = useGLTF(BAKERY_MODEL_URL);
@@ -42,5 +42,3 @@ export const Bakery = forwardRef(({ onLoaded, ...props }, ref) => {
 
   return <primitive ref={group} object={cloned} {...props} />;
 });
-
-useGLTF.preload(BAKERY_MODEL_URL);
