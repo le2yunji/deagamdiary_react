@@ -15,9 +15,9 @@ import { getAssetUrl } from "../utils/assetUrl";
 import { disappearPlayer, appearPlayer } from "../utils/Common";
 
 const ALBA_TRIGGER_URL = getAssetUrl("/assets/images/albaTrigger.png");
-const TULIP_URL = getAssetUrl("/assets/images/tulip.png");
-const TREE_URL = getAssetUrl("/assets/images/tree.png");
-const FILE_IMAGE_URL = getAssetUrl("/assets/images/file.png");
+const TULIP_URL = getAssetUrl("/assets/images/tulip.webp");
+const TREE_URL = getAssetUrl("/assets/images/tree.webp");
+const FILE_IMAGE_URL = getAssetUrl("/assets/images/file.webp");
 const ALBA_AHA_AUDIO_URL = getAssetUrl("/assets/audio/albaScene_aha.mp3");
 const ALBA_HMM_AUDIO_URL = getAssetUrl("/assets/audio/albaScene_hmm.mp3");
 const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
