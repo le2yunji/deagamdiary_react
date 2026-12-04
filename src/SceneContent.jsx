@@ -60,19 +60,9 @@ export default function SceneContent({
   }, [activateSceneCamera, lockCamera, setInitialCameraPose]);
 
   useEffect(() => {
-    const guideButton = document.getElementById("start-guide-btn2");
-    if (!guideButton) return;
-
-    /** 입장 안내를 마친 뒤 플레이어를 따라가는 카메라로 돌아간다. */
-    const handleGuideComplete = () => {
-      if (hasArrived.current) {
-        restoreMainCamera(setCameraActive, setUseSceneCamera);
-      }
-    };
-
-    guideButton.addEventListener("click", handleGuideComplete);
-    return () => guideButton.removeEventListener("click", handleGuideComplete);
-  }, [restoreMainCamera]);
+    if (!guideCompleted || !hasArrived.current) return;
+    restoreMainCamera(setCameraActive, setUseSceneCamera);
+  }, [guideCompleted, restoreMainCamera]);
 
   // 감자가 목적지에 도달하면 콜백 실행
   useEffect(() => {

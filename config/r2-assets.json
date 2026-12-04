@@ -306,26 +306,26 @@
       "status": "required"
     },
     {
-      "sourcePath": "public/assets/images/guide1.png",
-      "objectKey": "assets/images/guide1.png",
+      "sourcePath": "public/assets/images/guide1.webp",
+      "objectKey": "assets/images/guide1.webp",
       "kind": "image",
       "status": "required"
     },
     {
-      "sourcePath": "public/assets/images/guide2.png",
-      "objectKey": "assets/images/guide2.png",
+      "sourcePath": "public/assets/images/guide2.webp",
+      "objectKey": "assets/images/guide2.webp",
       "kind": "image",
       "status": "required"
     },
     {
-      "sourcePath": "src/assets/images/guide_btn1.png",
-      "objectKey": "assets/images/guide_btn1.png",
+      "sourcePath": "src/assets/images/guide_next_btn.webp",
+      "objectKey": "assets/images/guide_next_btn.webp",
       "kind": "image",
       "status": "required"
     },
     {
-      "sourcePath": "src/assets/images/guide_btn2.png",
-      "objectKey": "assets/images/guide_btn2.png",
+      "sourcePath": "src/assets/images/guide_complete_btn.webp",
+      "objectKey": "assets/images/guide_complete_btn.webp",
       "kind": "image",
       "status": "required"
     },
