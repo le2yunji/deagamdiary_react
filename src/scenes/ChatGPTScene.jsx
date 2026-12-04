@@ -13,7 +13,7 @@ import { disappearPlayer, appearPlayer } from "../utils/Common";
 
 const GPT_TRIGGER_URL = getAssetUrl("/assets/images/gptTrigger.png");
 const GPT_ZZAL_URL = getAssetUrl("/assets/images/gpt_zzal.png");
-const GPT_LOGO_URL = getAssetUrl("/assets/images/gpt_logo.png");
+const GPT_LOGO_URL = getAssetUrl("/assets/images/gpt_logo.webp");
 const GPT_AUDIO_URL = getAssetUrl("/assets/audio/gptScene.mp3");
 const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
 
