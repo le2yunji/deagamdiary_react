@@ -20,13 +20,14 @@ import {
   NomoneyScene,
 } from "./scenes";
 
-/** 장면에 이동·카메라 제어를 연결하고 플레이어 위치에 맞춰 조명을 조절한다. */
+/** 장면에 이동·카메라 제어와 가이드 완료 상태를 연결하고 위치에 따라 조명을 조절한다. */
 export default function SceneContent({
   playerRef,
   destination,
   onPlayerArrived,
   setDestination,
   lockCamera,
+  guideCompleted,
 }) {
   const [disableMovement, setDisableMovement] = useState(false);
   const cameraRef = useRef();
@@ -260,6 +261,7 @@ export default function SceneContent({
       />
 
       <BakeryScene
+        guideCompleted={guideCompleted}
         playerRef={playerRef}
         setCameraTarget={(pos) => setDestination(pos)}
         setDisableMovement={setDisableMovement}

@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { Component, Suspense, useRef, useState, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import * as THREE from "three";
@@ -23,8 +23,9 @@ const BAKERY_SORRY_AUDIO_URL = getAssetUrl(
 );
 const GOGUMI_AUDIO_URL = getAssetUrl("/assets/audio/gogumi.mp3");
 
-/** 베이커리 아르바이트 장면의 모델·카메라·오디오 진행을 제어한다. */
+/** 준비가 끝난 빵집 장면에서만 이동을 잠그고 카메라·애니메이션·오디오를 시작한다. */
 export default function BakeryScene({
+  guideCompleted,
   playerRef,
   setDisableMovement,
   setCameraTarget,
@@ -53,7 +54,7 @@ export default function BakeryScene({
 
   const bakerySpotRef = useRef();
 
-  const [triggered, setTriggered] = useState(false);
+  const triggered = useRef(false);
   const [showCloudEffect, setShowCloudEffect] = useState(false);
 
   const BakerySpotMeshPosition = new Vector3(31, 0.005, -38);
@@ -169,7 +170,7 @@ export default function BakeryScene({
     bakeryGamzaMixer.current?.update(delta);
     bamGogumaMixer.current?.update(delta);
 
-    if (!triggered && playerRef.current) {
+    if (guideCompleted && !triggered.current && playerRef.current) {
       const dist = playerRef.current.position
         .clone()
         .setY(0)
@@ -177,14 +178,26 @@ export default function BakeryScene({
       const bakeryScript = document.getElementById("bakery-script");
       bakeryScript.style.display = "none";
 
-      if (dist < 15 && !triggered) {
+      if (dist < 15) {
         bakeryScript.style.display = "block";
       }
 
       if (dist < 3.5) {
+        const bakery = bakeryRef.current;
+        const bakeryGamza = bakeryGamzaRef.current;
+        const bamGoguma = bamGogumaRef.current;
+        const bakeryAnim = bakeryActions.current?.Scene;
+        const bakeryGamzaAnim = bakeryGamzaActions.current?.Scene;
+        const bamGogumaAnim = bamGogumaActions.current?.Scene;
+
+        if (
+          !bakery || !bakeryGamza || !bamGoguma ||
+          !bakeryAnim || !bakeryGamzaAnim || !bamGogumaAnim
+        ) return;
+
         bakeryScript.style.display = "none";
 
-        setTriggered(true);
+        triggered.current = true;
         disappearPlayer(playerRef);
         setDisableMovement(true);
 
@@ -216,7 +229,7 @@ export default function BakeryScene({
         // triggerCloudEffect()
 
         // 모델 등장
-        gsap.to(bakeryRef.current.scale, {
+        gsap.to(bakery.scale, {
           x: 1.7,
           y: 1.7,
           z: 1.7,
@@ -224,14 +237,14 @@ export default function BakeryScene({
           ease: "expo.inOut",
         });
 
-        gsap.to(bakeryGamzaRef.current.scale, {
+        gsap.to(bakeryGamza.scale, {
           x: 1.7,
           y: 1.7,
           z: 1.7,
           duration: 0.5,
           ease: "expo.inOut",
         });
-        gsap.to(bamGogumaRef.current.scale, {
+        gsap.to(bamGoguma.scale, {
           x: 1.7,
           y: 1.7,
           z: 1.7,
@@ -244,15 +257,12 @@ export default function BakeryScene({
           bakerySorryAudioRef.current.play();
         }, 26000);
 
-        const bakeryAnim = bakeryActions.current?.["Scene"];
         bakeryAnim.reset().play();
         bakeryAnim.timeScale = 0.7;
 
-        const bakeryGamzaAnim = bakeryGamzaActions.current?.["Scene"];
         bakeryGamzaAnim.reset().play();
         bakeryGamzaAnim.timeScale = 0.7;
 
-        const bamGogumaAnim = bamGogumaActions.current?.["Scene"];
         bamGogumaAnim.reset().play();
         bamGogumaAnim.timeScale = 0.7;
 
@@ -299,16 +309,22 @@ export default function BakeryScene({
 
   return (
     <group ref={group}>
-      <Bakery
-        ref={bakeryRef}
-        position={[30, 0, -38]}
-        rotation={[0, THREE.MathUtils.degToRad(45), 0]}
-        scale={[0, 0, 0]}
-        onLoaded={({ actions, mixer }) => {
-          bakeryActions.current = actions;
-          bakeryMixer.current = mixer;
-        }}
-      />
+      {guideCompleted && (
+        <BakeryModelBoundary>
+          <Suspense fallback={null}>
+            <Bakery
+              ref={bakeryRef}
+              position={[30, 0, -38]}
+              rotation={[0, THREE.MathUtils.degToRad(45), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ actions, mixer }) => {
+                bakeryActions.current = actions;
+                bakeryMixer.current = mixer;
+              }}
+            />
+          </Suspense>
+        </BakeryModelBoundary>
+      )}
 
       <BamGoguma
         ref={bamGogumaRef}
@@ -375,4 +391,19 @@ export default function BakeryScene({
       </mesh>
     </group>
   );
+}
+
+/** 빵집 모델을 불러오지 못해도 나머지 맵과 이동을 유지한다. */
+class BakeryModelBoundary extends Component {
+  state = { failed: false };
+
+  /** 모델 로더가 실패하면 빵집 모델을 표시할 수 없음을 기록한다. */
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  /** 모델을 불러올 수 있는 동안에만 자식 모델을 표시한다. */
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
 }
