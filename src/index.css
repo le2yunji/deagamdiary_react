@@ -52,8 +52,6 @@ body,
   cursor: pointer;
   z-index: 9999;
   transition: background 0.3s ease-in-out;
-  display: none; /* 기본적으로 버튼 숨김 */
-
   left: 50%;
   /* 가로 정렬을 위해 left: 50% */
   transform: translateX(-50%);
@@ -98,12 +96,6 @@ body,
   cursor: pointer;
   z-index: 9999;
   transition: background 0.3s ease-in-out;
-  display: none; /* 기본적으로 버튼 숨김 */
-
-  /* left: 50%;  */
-  /* 가로 정렬을 위해 left: 50% */
-  /* transform: translateX(-50%);  */
-  /* 가로 중앙 정렬 */
 }
 
 @keyframes blinkSun {
