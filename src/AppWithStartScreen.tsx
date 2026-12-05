@@ -5,6 +5,8 @@ import StartScreen from "./components/StartScreen";
 import StartGuide from "./components/StartGuide";
 import SoundControls from "./components/SoundControls";
 import ScenePrompt from "./components/ScenePrompt";
+import PosterOverlay from "./components/PosterOverlay";
+import type { AlbaPosterName } from "./albaPosters";
 import { scenePrompts, type ScenePromptId } from "./scenePrompts";
 import { getAssetUrl } from "./utils/assetUrl";
 
@@ -14,7 +16,7 @@ type PlayerHandle = Pick<THREE.Object3D, "position" | "scale" | "visible"> & {
   animations: Partial<Record<string, THREE.AnimationAction | null>> | null;
 };
 
-/** 시작 흐름과 3D 장면을 연결하고 장면의 표시 상태에 따라 HTML 자막을 보여 준다. */
+/** 시작 흐름과 3D 장면을 연결하고 장면별 자막과 포스터를 표시한다. */
 export default function AppWithStartScreen() {
   const playerRef = useRef<PlayerHandle | null>(null);
   const [destination, setDestination] = useState<THREE.Vector3 | null>(null); // 🎯 목적지 상태
@@ -28,6 +30,9 @@ export default function AppWithStartScreen() {
   const [visiblePrompts, setVisiblePrompts] = useState<
     Partial<Record<ScenePromptId, boolean>>
   >({});
+  const [albaPosters, setAlbaPosters] = useState<{
+    selected: AlbaPosterName | null;
+  } | null>(null);
   const bgAudioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
@@ -90,6 +95,23 @@ export default function AppWithStartScreen() {
     [],
   );
 
+  /** 알바 포스터 선택을 열거나 종료 시 안내와 선택을 함께 닫는다. */
+  const handleAlbaPostersActiveChange = useCallback((active: boolean) => {
+    setAlbaPosters(active ? { selected: null } : null);
+  }, []);
+
+  /** 같은 포스터를 다시 고르면 닫고 다른 포스터를 고르면 선택을 교체한다. */
+  const handleSelectAlbaPoster = useCallback((name: AlbaPosterName) => {
+    setAlbaPosters((current) =>
+      current && { selected: current.selected === name ? null : name },
+    );
+  }, []);
+
+  /** 선택한 포스터를 닫아 알바 장면의 반응 상태도 함께 갱신한다. */
+  const handleCloseAlbaPoster = () => {
+    setAlbaPosters((current) => current && { selected: null });
+  };
+
   /** 첫 안내를 넘기거나 마지막 안내를 닫고 소리 버튼을 표시한다. */
   const handleGuideNext = () => {
     if (guideStep === 1) {
@@ -123,6 +145,10 @@ export default function AppWithStartScreen() {
           setDestination={setDestination}
           onPlayerArrived={handlePlayerArrived}
           onPromptVisibilityChange={handlePromptVisibilityChange}
+          albaPostersActive={albaPosters !== null}
+          selectedAlbaPoster={albaPosters?.selected ?? null}
+          onSelectAlbaPoster={handleSelectAlbaPoster}
+          onAlbaPostersActiveChange={handleAlbaPostersActiveChange}
         />
       </div>
       {showStartScreen && (
@@ -148,6 +174,11 @@ export default function AppWithStartScreen() {
           visible={visiblePrompts[id] ?? false}
         />
       ))}
+      <PosterOverlay
+        showHint={albaPosters !== null}
+        selectedPoster={albaPosters?.selected ?? null}
+        onClose={handleCloseAlbaPoster}
+      />
     </>
   );
 }

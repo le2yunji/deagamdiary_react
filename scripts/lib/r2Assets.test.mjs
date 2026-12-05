@@ -138,7 +138,7 @@ test("runtime component GLB loaders use the shared asset URL helper", async () =
   const componentFiles = [
     "src/components/AlbaBoard.jsx",
     "src/components/AlbaGamza.jsx",
-    "src/components/AlbaPosters.jsx",
+    "src/components/AlbaPosters.tsx",
     "src/components/Bakery.jsx",
     "src/components/BakeryGamza.jsx",
     "src/components/BamGoguma.jsx",

@@ -237,7 +237,7 @@
       "size": 216541,
       "sha256": "b69adbb82afe263097ebbbdf4d344289b4ea0550b0dc62657d6b705ebdb0338d",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/albaPosters.ts"]
     },
     {
       "sourcePath": "public/assets/images/DokseoPoster.png",
@@ -247,7 +247,7 @@
       "size": 130557,
       "sha256": "4418f4e276f84d16bec2b173832b1dd62fe5543cb113c1b4096e02c9b3f9e302",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/albaPosters.ts"]
     },
     {
       "sourcePath": "public/assets/images/GamzaPoster.png",
@@ -257,7 +257,7 @@
       "size": 139947,
       "sha256": "31f4214ab8afdfb94ec189e38d143add55a9aa18532a4594e56d9ab8659ab30b",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/albaPosters.ts"]
     },
     {
       "sourcePath": "public/assets/images/KidsPoster.png",
@@ -267,7 +267,7 @@
       "size": 146134,
       "sha256": "2eb09c2462fa7821468ff808a146670b6665f30646867acb45eb3ae9c45eb3fd",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/albaPosters.ts"]
     },
     {
       "sourcePath": "public/assets/images/SushiPoster.png",
@@ -277,7 +277,7 @@
       "size": 132534,
       "sha256": "75d5be27f2da68554b9a78b8cde2a33e15e5cccb3395fd175dce3525f967f6c6",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/albaPosters.ts"]
     },
     {
       "sourcePath": "public/assets/images/albaTrigger.png",
@@ -417,7 +417,7 @@
       "size": 12151,
       "sha256": "a27506eb789f3c38b7a590c276a31af7e5b6b2faa3b42989eb0c7324a6eeb294",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/components/PosterOverlay.tsx"]
     },
     {
       "sourcePath": "public/assets/images/coffee1.webp",
@@ -887,7 +887,7 @@
       "size": 3861996,
       "sha256": "def75c932fe4d37bdd1916179b14bb12307dced11b5a33b1a8b0327c157d1982",
       "gitTracked": true,
-      "references": ["src/components/AlbaPosters.jsx"]
+      "references": ["src/components/AlbaPosters.tsx"]
     },
     {
       "sourcePath": "public/assets/models/BamGoguma.glb",
@@ -947,7 +947,7 @@
       "size": 1339300,
       "sha256": "2c4150221fa6e9857b77ab446df42d65547fe2f676df4b093c7b22ab2769b43c",
       "gitTracked": true,
-      "references": ["src/components/AlbaPosters.jsx"]
+      "references": ["src/components/AlbaPosters.tsx"]
     },
     {
       "sourcePath": "public/assets/models/File.glb",
@@ -967,7 +967,7 @@
       "size": 588928,
       "sha256": "dc23b67cb38a520bb6989ee19aa1425cd803885e00a518afe50a72bf3f8ba4d1",
       "gitTracked": true,
-      "references": ["src/components/AlbaPosters.jsx"]
+      "references": ["src/components/AlbaPosters.tsx"]
     },
     {
       "sourcePath": "public/assets/models/Gamza_Board.glb",
@@ -1037,7 +1037,7 @@
       "size": 615580,
       "sha256": "5fcbdaf2b05d23f882abf142a63a05ca193b6195795524ad28e57cdbba39afdf",
       "gitTracked": true,
-      "references": ["src/components/AlbaPosters.jsx"]
+      "references": ["src/components/AlbaPosters.tsx"]
     },
     {
       "sourcePath": "public/assets/models/MailBox.glb",
@@ -1067,7 +1067,7 @@
       "size": 962404,
       "sha256": "614ba02f6a5e96a7235e5c4f745ada5c94fec6335808b550039da341c355fb94",
       "gitTracked": true,
-      "references": ["src/components/AlbaPosters.jsx"]
+      "references": ["src/components/AlbaPosters.tsx"]
     },
     {
       "sourcePath": "public/assets/models/escalator.glb",

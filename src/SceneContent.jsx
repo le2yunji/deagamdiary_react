@@ -20,7 +20,7 @@ import {
   NomoneyScene,
 } from "./scenes";
 
-/** 장면별 이동·카메라 제어와 자막 콜백을 연결하고 플레이어 위치에 따라 조명을 조절한다. */
+/** 장면별 이동·카메라 제어와 화면 콜백을 연결하고 플레이어 위치에 따라 조명을 조절한다. */
 export default function SceneContent({
   playerRef,
   destination,
@@ -29,6 +29,10 @@ export default function SceneContent({
   lockCamera,
   guideCompleted,
   onPromptVisibilityChange,
+  albaPostersActive,
+  selectedAlbaPoster,
+  onSelectAlbaPoster,
+  onAlbaPostersActiveChange,
 }) {
   const [disableMovement, setDisableMovement] = useState(false);
   const cameraRef = useRef();
@@ -244,6 +248,10 @@ export default function SceneContent({
 
       <AlbaScene
         onPromptVisibilityChange={onPromptVisibilityChange}
+        postersActive={albaPostersActive}
+        selectedPoster={selectedAlbaPoster}
+        onSelectPoster={onSelectAlbaPoster}
+        onPostersActiveChange={onAlbaPostersActiveChange}
         playerRef={playerRef}
         setCameraTarget={(pos) => setDestination(pos)}
         setDisableMovement={setDisableMovement}
