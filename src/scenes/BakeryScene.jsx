@@ -26,6 +26,7 @@ const GOGUMI_AUDIO_URL = getAssetUrl("/assets/audio/gogumi.mp3");
 
 /** 준비가 끝난 빵집 장면에서만 이동을 잠그고 카메라·애니메이션·오디오를 시작한다. */
 export default function BakeryScene({
+  onBackgroundMusicChange,
   guideCompleted,
   playerRef,
   setDisableMovement,
@@ -138,12 +139,11 @@ export default function BakeryScene({
     });
   }, [scene]);
 
-  const bgAudio = document.getElementById("bg-audio");
   const bakeryAudioRef = useRef();
   const bakerySorryAudioRef = useRef();
   const gogumiAudioRef = useRef();
 
-  // ✅ 씬 복귀
+  /** 장면을 마치고 플레이어와 배경음악을 복귀시킨다. */
   const restorePlayerAfterBakery = () => {
     playerRef.current.visible = true;
     playerRef.current.position.set(23, 0.3, -28);
@@ -153,7 +153,7 @@ export default function BakeryScene({
 
     setDisableMovement(false);
 
-    if (bgAudio) bgAudio.play(); //📢
+    onBackgroundMusicChange({ type: "play-main" });
     bakeryAudioRef.current?.stop();
 
     setCameraTarget(new Vector3(20, 0, -23.5));
@@ -201,7 +201,7 @@ export default function BakeryScene({
         disappearPlayer(playerRef);
         setDisableMovement(true);
 
-        if (bgAudio) bgAudio.pause();
+        onBackgroundMusicChange({ type: "pause-main" });
 
         bakeryAudioRef.current?.play();
 

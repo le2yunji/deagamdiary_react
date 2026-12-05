@@ -35,6 +35,7 @@ const CAFE_AUDIO_URL = getAssetUrl('/assets/audio/cafeScene.mp3');
 
 /** 플레이어 거리에 맞춰 자막 표시를 알리고 카페 주문 연출을 진행한다. */
 export default function CafeScene({
+  onBackgroundMusicChange,
   playerRef,
   setCameraTarget,
   setDisableMovement,
@@ -65,7 +66,6 @@ export default function CafeScene({
   const cafeSpotRef = useRef();
   const coffeeRef = useRef([]);
 
-  const bgAudio = document.getElementById("bg-audio");
   const cafeAudioRef = useRef();
 
 
@@ -170,7 +170,7 @@ export default function CafeScene({
   };
 
 
-  // ✅ 씬 복귀  
+  /** 장면을 마치고 플레이어와 배경음악을 복귀시킨다. */
   const restorePlayerAfterCafe = () => {
     if (coffeeFinished) {
     setTriggered(true)
@@ -184,7 +184,7 @@ export default function CafeScene({
 
     setCameraTarget(new Vector3(-30, 0, -69.5));
     cafeAudioRef.current?.stop();
-    if (bgAudio) bgAudio.play(); //📢
+    onBackgroundMusicChange({ type: "play-main" });
   }
   };
 
@@ -202,7 +202,7 @@ export default function CafeScene({
 
       // 카페 스팟 매쉬 도달시
       if (dist < 3) {
-        if (bgAudio) bgAudio.pause(); //📢
+        onBackgroundMusicChange({ type: "pause-main" });
         cafeAudioRef.current?.play();
 
         triggerCloudEffect();

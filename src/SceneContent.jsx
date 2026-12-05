@@ -34,6 +34,7 @@ export default function SceneContent({
   onSelectAlbaPoster,
   onAlbaPostersActiveChange,
   onEndingStart,
+  onBackgroundMusicChange,
 }) {
   const [disableMovement, setDisableMovement] = useState(false);
   const cameraRef = useRef();
@@ -197,6 +198,7 @@ export default function SceneContent({
       />
 
       <MetroScene
+        onBackgroundMusicChange={onBackgroundMusicChange}
         playerRef={playerRef}
         setCameraTarget={(pos) => setDestination(pos)}
         setDisableMovement={setDisableMovement}
@@ -209,6 +211,7 @@ export default function SceneContent({
       />
 
       <CafeScene
+        onBackgroundMusicChange={onBackgroundMusicChange}
         playerRef={playerRef}
         setCameraTarget={(pos) => setDestination(pos)}
         setDisableMovement={setDisableMovement}
@@ -222,6 +225,7 @@ export default function SceneContent({
       />
 
       <ClassroomScene
+        onBackgroundMusicChange={onBackgroundMusicChange}
         onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
         setCameraTarget={(pos) => setDestination(pos)}
@@ -235,6 +239,7 @@ export default function SceneContent({
       />
 
       <NomoneyScene
+        onBackgroundMusicChange={onBackgroundMusicChange}
         onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
         setCameraTarget={(pos) => setDestination(pos)}
@@ -248,6 +253,7 @@ export default function SceneContent({
       />
 
       <AlbaScene
+        onBackgroundMusicChange={onBackgroundMusicChange}
         onPromptVisibilityChange={onPromptVisibilityChange}
         postersActive={albaPostersActive}
         selectedPoster={selectedAlbaPoster}
@@ -265,6 +271,7 @@ export default function SceneContent({
       />
 
       <BakeryScene
+        onBackgroundMusicChange={onBackgroundMusicChange}
         onPromptVisibilityChange={onPromptVisibilityChange}
         guideCompleted={guideCompleted}
         playerRef={playerRef}
@@ -279,6 +286,7 @@ export default function SceneContent({
       />
 
       <ChatGPTScene
+        onBackgroundMusicChange={onBackgroundMusicChange}
         onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
         setCameraTarget={(pos) => setDestination(pos)}
@@ -292,6 +300,7 @@ export default function SceneContent({
       />
 
       <MailScene
+        onBackgroundMusicChange={onBackgroundMusicChange}
         onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
         setCameraTarget={(pos) => setDestination(pos)}

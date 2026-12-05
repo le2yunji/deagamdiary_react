@@ -26,6 +26,7 @@ const BBONG_AUDIO_URL = getAssetUrl('/assets/audio/bbong.mp3');
 
 /** 잔고 부족 장면의 모델·카메라·대화 이미지·오디오 진행을 제어한다. */
 export default function NomoneyScene({
+  onBackgroundMusicChange,
   playerRef,
   setCameraTarget,
   setDisableMovement,
@@ -146,8 +147,7 @@ const nomneyZzal = useRef();
     triggerCloudEffect();
     appearPlayer(playerRef, 1.2); // 부드럽게 다시 나타남
     nomoneyAudioRef.current?.stop();
-    const bgAudio = document.getElementById("bg-audio");
-    if (bgAudio) bgAudio.volume = 0.2;
+    onBackgroundMusicChange({ type: "set-main-volume", volume: 0.2 });
     nomoneyTalkAudioRef.current?.stop();
 
     
@@ -184,8 +184,7 @@ const nomneyZzal = useRef();
         triggerCloudEffect();
 
 
-        const bgAudio = document.getElementById("bg-audio");
-        if (bgAudio) bgAudio.volume = 0.1;
+        onBackgroundMusicChange({ type: "set-main-volume", volume: 0.1 });
 
         setTimeout(() => {
           nomoneyAudioRef.current?.play();

@@ -17,6 +17,7 @@ export const Scene = ({
   onSelectAlbaPoster,
   onAlbaPostersActiveChange,
   onEndingStart,
+  onBackgroundMusicChange,
 }) => {
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -49,6 +50,7 @@ export const Scene = ({
         onSelectAlbaPoster={onSelectAlbaPoster}
         onAlbaPostersActiveChange={onAlbaPostersActiveChange}
         onEndingStart={onEndingStart}
+        onBackgroundMusicChange={onBackgroundMusicChange}
       />
     </Canvas>
   );

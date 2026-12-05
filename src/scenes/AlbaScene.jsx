@@ -25,6 +25,7 @@ const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
 
 /** 알바 포스터 선택 장면의 모델·카메라·오디오 진행을 제어한다. */
 export default function AlbaScene({
+  onBackgroundMusicChange,
   playerRef,
   setCameraTarget,
   setCameraActive,
@@ -169,8 +170,7 @@ export default function AlbaScene({
     playerRef.current.position.set(-29, 0.3, -6);
     playerRef.current.scale.set(0.3, 0.3, 0.3);
 
-    const bgAudio = document.getElementById("bg-audio");
-    if (bgAudio) bgAudio.volume = 0.2;
+    onBackgroundMusicChange({ type: "set-main-volume", volume: 0.2 });
 
     gsap.to(camera, {
       duration: 1,
@@ -264,8 +264,7 @@ export default function AlbaScene({
         const timers = posterTimers.current;
         timers.showHint = setTimeout(() => onPostersActiveChange(true), 500);
         setDisableMovement(true);
-        const bgAudio = document.getElementById("bg-audio");
-        if (bgAudio) bgAudio.volume = 0.03;
+        onBackgroundMusicChange({ type: "set-main-volume", volume: 0.03 });
 
         disappearPlayer(playerRef);
         scene.remove(scene.getObjectByName("albaSpot"));

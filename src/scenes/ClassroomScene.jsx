@@ -49,6 +49,7 @@ const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
 
 /** 교실 발표 장면의 슬라이드·대화·모델·카메라·오디오 진행을 제어한다. */
 export default function ClassroomScene({
+  onBackgroundMusicChange,
   playerRef,
   setDisableMovement,
   setCameraTarget,
@@ -83,7 +84,6 @@ export default function ClassroomScene({
   const talksRef = useRef([]);
   const slideStarted = useRef(false);
 
-  const bgAudio = document.getElementById("bg-audio");
   const classAudioRef = useRef();
   const presentAudioRef = useRef();
   const bbongAudioRef = useRef();
@@ -386,7 +386,7 @@ export default function ClassroomScene({
     animateSlide();
   };
 
-  // ✅ 클래스룸 인터랙션 끝 완료
+  /** 장면을 마치고 플레이어와 배경음악을 복귀시킨다. */
   const restorePlayerAfterClass = () => {
     classAudioRef.current.stop();
     bbongAudioRef.current.stop();
@@ -399,7 +399,7 @@ export default function ClassroomScene({
     setCameraTarget(new Vector3(-99.5, 0, -35.5));
     setDisableMovement(false);
 
-    if (bgAudio) bgAudio.play(); //📢
+    onBackgroundMusicChange({ type: "play-main" });
   };
 
   const triggered = useRef(false); // ✅ 상태를 즉시 바꾸고 반영되도록
@@ -419,7 +419,7 @@ export default function ClassroomScene({
     if (dist < 3 && !triggered.current) {
       bbyongAudioRef.current?.play();
 
-      if (bgAudio) bgAudio.pause(); //📢
+      onBackgroundMusicChange({ type: "pause-main" });
 
       // setTriggered(true)
       triggered.current = true; // 👈 즉각 변경됨
