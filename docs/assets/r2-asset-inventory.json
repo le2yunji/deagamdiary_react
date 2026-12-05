@@ -357,7 +357,7 @@
       "size": 26466,
       "sha256": "c70055ee7e7203ca1d36a0674ff6095e052587ff19293bcbfaf1723e16225e30",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/AppWithStartScreen.tsx"]
     },
     {
       "sourcePath": "public/assets/images/cafe_zzal.png",
