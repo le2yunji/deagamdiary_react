@@ -20,7 +20,7 @@ import {
   NomoneyScene,
 } from "./scenes";
 
-/** 장면에 이동·카메라 제어와 가이드 완료 상태를 연결하고 위치에 따라 조명을 조절한다. */
+/** 장면별 이동·카메라 제어와 카페 자막 콜백을 연결하고 플레이어 위치에 따라 조명을 조절한다. */
 export default function SceneContent({
   playerRef,
   destination,
@@ -28,6 +28,7 @@ export default function SceneContent({
   setDestination,
   lockCamera,
   guideCompleted,
+  onCafePromptVisibilityChange,
 }) {
   const [disableMovement, setDisableMovement] = useState(false);
   const cameraRef = useRef();
@@ -212,6 +213,7 @@ export default function SceneContent({
         restoreMainCamera={restoreMainCamera}
         animateCamera={animateCamera}
         setInitialCameraPose={setInitialCameraPose}
+        onCafePromptVisibilityChange={onCafePromptVisibilityChange}
       />
 
       <ClassroomScene

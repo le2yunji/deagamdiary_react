@@ -4,7 +4,10 @@ import { Scene } from "./Scene";
 import StartScreen from "./components/StartScreen";
 import StartGuide from "./components/StartGuide";
 import SoundControls from "./components/SoundControls";
+import ScenePrompt from "./components/ScenePrompt";
 import { getAssetUrl } from "./utils/assetUrl";
+
+const CAFE_PROMPT_URL = getAssetUrl("/assets/images/cafe_script.png");
 
 type GuideStep = "hidden" | "preparing" | 1 | 2 | "completed";
 
@@ -12,7 +15,7 @@ type PlayerHandle = Pick<THREE.Object3D, "position" | "scale" | "visible"> & {
   animations: Partial<Record<string, THREE.AnimationAction | null>> | null;
 };
 
-/** 시작 화면 이벤트로 플레이어 목적지와 카메라를 설정하고 가이드 완료를 장면에 알린다. */
+/** 시작 흐름과 3D 장면을 연결하고 장면의 표시 상태에 따라 HTML 자막을 보여 준다. */
 export default function AppWithStartScreen() {
   const playerRef = useRef<PlayerHandle | null>(null);
   const [destination, setDestination] = useState<THREE.Vector3 | null>(null); // 🎯 목적지 상태
@@ -23,6 +26,7 @@ export default function AppWithStartScreen() {
     undefined,
   );
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [cafePromptVisible, setCafePromptVisible] = useState(false);
   const bgAudioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
@@ -109,6 +113,7 @@ export default function AppWithStartScreen() {
           destination={destination}
           setDestination={setDestination}
           onPlayerArrived={handlePlayerArrived}
+          onCafePromptVisibilityChange={setCafePromptVisible}
         />
       </div>
       {showStartScreen && (
@@ -126,6 +131,11 @@ export default function AppWithStartScreen() {
           onToggle={() => setSoundEnabled((enabled) => !enabled)}
         />
       )}
+      <ScenePrompt
+        src={CAFE_PROMPT_URL}
+        alt="카페 자막"
+        visible={cafePromptVisible}
+      />
     </>
   );
 }

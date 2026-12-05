@@ -3,7 +3,7 @@ import SceneContent from "./SceneContent";
 import { useEffect } from "react";
 import { shouldPreventPageScroll } from "./utils/keyboard";
 
-/** 키보드 입력으로 페이지가 스크롤되는 것을 막고 3D 장면에 시작 상태를 전달한다. */
+/** 앱의 시작 상태와 자막 콜백을 3D 장면에 전달하고 키보드 스크롤을 막는다. */
 export const Scene = ({
   playerRef,
   destination,
@@ -11,6 +11,7 @@ export const Scene = ({
   setDestination,
   lockCamera,
   guideCompleted,
+  onCafePromptVisibilityChange,
 }) => {
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -37,6 +38,7 @@ export const Scene = ({
         onPlayerArrived={onPlayerArrived}
         lockCamera={lockCamera}
         guideCompleted={guideCompleted}
+        onCafePromptVisibilityChange={onCafePromptVisibilityChange}
       />
     </Canvas>
   );

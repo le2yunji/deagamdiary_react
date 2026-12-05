@@ -32,7 +32,7 @@ const COFFEE_IMAGE_URLS = [
 ];
 const CAFE_AUDIO_URL = getAssetUrl('/assets/audio/cafeScene.mp3');
 
-/** 카페 주문 장면의 모델·프레임 이미지·카메라·오디오 진행을 제어한다. */
+/** 플레이어 거리에 맞춰 자막 표시를 알리고 카페 주문 연출을 진행한다. */
 export default function CafeScene({
   playerRef,
   setCameraTarget,
@@ -42,9 +42,11 @@ export default function CafeScene({
   activateSceneCamera,
   animateCamera,
   restoreMainCamera,
-  setInitialCameraPose
+  setInitialCameraPose,
+  onCafePromptVisibilityChange,
 }) {
   const group = useRef();
+  const promptVisibleRef = useRef(false);
 
   const cafeRef = useRef();
   const cafeActions = useRef();
@@ -195,17 +197,14 @@ export default function CafeScene({
         playerRef.current.position.x, 0, playerRef.current.position.z
       ).distanceTo(new Vector3(CafeSpotMeshPosition.x, 0, CafeSpotMeshPosition.z));
 
-      const cafeScript = document.getElementById('cafe-script')
-      cafeScript.style.display = 'none'
-
-      if (dist < 25 && !triggered) {
-        cafeScript.style.display = 'block'
+      const isPromptVisible = dist >= 3 && dist < 25;
+      if (promptVisibleRef.current !== isPromptVisible) {
+        promptVisibleRef.current = isPromptVisible;
+        onCafePromptVisibilityChange(isPromptVisible);
       }
 
       // 카페 스팟 매쉬 도달시
       if (dist < 3) {
-        cafeScript.style.display = 'none'
-
         if (bgAudio) bgAudio.pause(); //📢
         cafeAudioRef.current?.play();
 

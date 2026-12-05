@@ -21,7 +21,7 @@
 | 1 | `StartGuide.tsx` 연결 마무리, 확인 후 `AppWithStartScreen.tsx` 전환 | 안내 준비, 1장, 2장, 완료 | [AppWithStartScreen.jsx, 가이드 상태와 이벤트](../../../src/AppWithStartScreen.jsx#L11) · [SceneContent.jsx, 카메라 복귀](../../../src/SceneContent.jsx#L62) |
 | 2 | `StartScreen.tsx` 추가 | 시작 전, 영상 재생, 입장 버튼 표시, 입장 | [index.html, 시작 버튼과 영상](../../../index.html#L43) · [AppWithStartScreen.jsx, 11초 타이머](../../../src/AppWithStartScreen.jsx#L104) |
 | 3 | `SoundControls.tsx` 추가, 배경음악 제어 정리 | 사용자의 소리 설정과 현재 배경음악 | [index.html, 오디오와 버튼](../../../index.html#L62) · [EscalatorScene.jsx, 엔딩 음악 선택](../../../src/scenes/EscalatorScene.jsx#L95) |
-| 4 | `ScenePrompt.tsx` 추가 | 현재 표시할 장면 대사 | [index.html, 장면 대사 블록](../../../index.html#L123) · [CafeScene.jsx, 거리 감지](../../../src/scenes/CafeScene.jsx#L192) |
+| 4 | `ScenePrompt.tsx` 추가 | 현재 표시할 장면 대사 | [ScenePrompt.tsx, 자막 표시](../../../src/components/ScenePrompt.tsx) · [CafeScene.jsx, 거리 감지](../../../src/scenes/CafeScene.jsx#L194) |
 | 5 | `PosterOverlay.tsx` 추가, 기존 `AlbaPosters.jsx` 연결 | 선택한 포스터와 포스터 클릭 안내 | [AlbaPosters.jsx, 포스터 클릭](../../../src/components/AlbaPosters.jsx#L36) · [AlbaScene.jsx, 닫기 구독](../../../src/scenes/AlbaScene.jsx#L361) |
 | 6 | `EndingScreen.tsx` 추가 | 로딩 준비, 암전, 페이드, 후일담 | [index.html, 암전과 영상](../../../index.html#L264) · [EscalatorScene.jsx, 엔딩 시작](../../../src/scenes/EscalatorScene.jsx#L201) |
 
@@ -117,16 +117,8 @@ useEffect(() => {
 
 ## 4. 카페부터 장면 대사를 `ScenePrompt.tsx`로 옮기기
 
-- [ ] [index.html, 카페 대사 `#cafe-script`](../../../index.html#L123)를 `src/components/ScenePrompt.tsx`의 첫 사용 사례로 옮긴다. 컴포넌트는 `src`, `alt`, CSS에 연결할 `id`를 받고 HTML 화면을 그린다. [CafeScene.jsx, `useFrame`의 `cafeScript.style.display`](../../../src/scenes/CafeScene.jsx#L192)는 부모에게 표시 여부를 알리는 콜백으로 교체한다. 부모는 `Canvas` 옆에서 해당 대사를 렌더링한다.
-- [ ] `CafeScene.jsx`의 기존 카페 대사 처리 위치에는 다음 비교를 넣는다. `promptVisibleRef`는 `CafeScene`의 ref 선언부에 `useRef(false)`로 선언하고, `onPromptVisibilityChange`는 `AppWithStartScreen → Scene → SceneContent → CafeScene`으로 전달한다. 기존에 대사가 표시되던 범위인 거리 3 이상 25 미만을 사용한다.
-
-```jsx
-const isPromptVisible = dist >= 3 && dist < 25;
-if (promptVisibleRef.current !== isPromptVisible) {
-  promptVisibleRef.current = isPromptVisible;
-  onPromptVisibilityChange(isPromptVisible);
-}
-```
+- [x] 카페 대사를 [ScenePrompt.tsx](../../../src/components/ScenePrompt.tsx)로 옮겼다. 앱이 열리면 이미지를 요청하고, `visible`에 맞춰 기존 `.script` 스타일로 자막을 표시한다.
+- [x] [CafeScene.jsx의 거리 감지](../../../src/scenes/CafeScene.jsx#L194)는 자막 표시 여부가 바뀔 때만 `onCafePromptVisibilityChange`를 호출한다. 자막은 거리 3 이상 25 미만에서 보인다. `AppWithStartScreen → Scene → SceneContent → CafeScene` 순서로 콜백을 전달하고, 앱은 자막을 `Canvas` 옆에 렌더링한다.
 
 - [ ] 카페에서 검증한 뒤 같은 방식으로 아래 대사를 옮긴다. 각 씬의 현재 표시 거리와 연출 시작 거리를 사용하고, 빵집은 가이드 완료와 모델 준비 조건을 함께 확인한다.
 
