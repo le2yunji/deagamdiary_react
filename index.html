@@ -44,41 +44,6 @@
       <!-- 지하철 배경 영상은 현재 사용하지 않음 -->
     </div>
 
-    <div
-      id="blackout-overlay"
-      style="
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background-color: black;
-        opacity: 0;
-        pointer-events: none;
-        z-index: 1000;
-        transition: opacity 1.5s ease-in;
-      "
-    ></div>
-
-    <div id="ending-screen">
-      <video muted playsinline preload="none" id="ending-video">
-        <source
-          data-src="%VITE_ASSET_BASE_URL%/assets/video/ending.webm"
-          type="video/webm"
-        />
-        <source
-          data-src="%VITE_ASSET_BASE_URL%/assets/video/ending.mp4"
-          type="video/mp4"
-        />
-      </video>
-    </div>
-
-    <div class="after-game scroll-hidden" id="after-game" style="display: none">
-      <img
-        src="%VITE_ASSET_BASE_URL%/assets/images/oummt_web.png"
-        alt="비하인드 미니 웹"
-      />
-    </div>
     <script type="module" src="/src/index.jsx"></script>
   </body>
 </html>

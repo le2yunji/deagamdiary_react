@@ -23,7 +23,7 @@
 | 3 | `SoundControls.tsx` 추가, 배경음악 제어 정리 | 사용자의 소리 설정과 현재 배경음악 | [index.html, 오디오와 버튼](../../../index.html#L62) · [EscalatorScene.jsx, 엔딩 음악 선택](../../../src/scenes/EscalatorScene.jsx#L95) |
 | 4 | `ScenePrompt.tsx` 추가 | 현재 표시할 장면 대사 | [ScenePrompt.tsx, 자막 표시](../../../src/components/ScenePrompt.tsx) · [CafeScene.jsx, 거리 감지](../../../src/scenes/CafeScene.jsx#L194) |
 | 5 | `PosterOverlay.tsx` 추가, `AlbaPosters.tsx` 연결 | 선택한 포스터와 포스터 클릭 안내 | [AlbaPosters.tsx, 포스터 클릭](../../../src/components/AlbaPosters.tsx) · [PosterOverlay.tsx, 포스터 표시와 닫기](../../../src/components/PosterOverlay.tsx) |
-| 6 | `EndingScreen.tsx` 추가 | 로딩 준비, 암전, 페이드, 후일담 | [index.html, 암전과 영상](../../../index.html#L264) · [EscalatorScene.jsx, 엔딩 시작](../../../src/scenes/EscalatorScene.jsx#L201) |
+| 6 | `EndingScreen.tsx` 추가 | 로딩 준비, 암전, 페이드, 후일담 | [EndingScreen.tsx, 암전과 영상](../../../src/components/EndingScreen.tsx) · [EscalatorScene.jsx, 엔딩 시작](../../../src/scenes/EscalatorScene.jsx) |
 
 줄 번호는 조사 시점 기준이다. 파일을 편집한 뒤에는 링크 옆에 적힌 함수, 요소 ID 또는 JSX 속성으로 위치를 찾는다.
 
@@ -144,10 +144,10 @@ useEffect(() => {
 
 ## 6. 엔딩을 `EndingScreen.tsx`로 옮기기
 
-- [ ] [index.html, `blackout-overlay`, `ending-screen`, `after-game`](../../../index.html#L264) 세 블록을 `src/components/EndingScreen.tsx`로 옮긴다. 부모가 엔딩 단계 값을 전달한다. 컴포넌트는 단계에 맞춰 암전의 투명도, 영상 표시, 페이드 클래스, 후일담을 JSX로 그린다.
-- [ ] [EscalatorScene.jsx, 영상 주소 연결과 암전 타이머](../../../src/scenes/EscalatorScene.jsx#L201)에서 `querySelectorAll("source[data-src]:not([src])")`와 `classList.add("fade-in")` 등을 단계 콜백으로 바꾼다. 현재 영상 주소를 붙이는 지점에서 부모에게 엔딩 영상 준비 시작 신호를 보낸다. 이 신호가 도착한 이후 `EndingScreen`이 WebM·MP4 소스를 넣고, 재생 단계에서 `videoRef.current.play()`를 호출하도록 연결한다.
-- [ ] [EscalatorScene.jsx의 암전과 후일담 타이머](../../../src/scenes/EscalatorScene.jsx#L220)에서 암전 시작까지 17초, 암전 뒤 영상 표시까지 2초, 영상 표시 뒤 페이드 시작까지 120초, 페이드 뒤 후일담까지 1.5초를 전환 기준으로 옮긴다. 타이머를 소유하는 위치를 한곳으로 정하고, 화면 전환 시 정리한다.
-- [ ] **완료 기준** 처음 로드할 때 엔딩 영상 요청이 0건이다. 엘리베이터 엔딩 신호 뒤에만 영상이 요청된다. 암전, 영상, 페이드 아웃, 후일담이 기존 순서로 표시되고 엔딩 시작 시 배경음악이 정리된다.
+- [x] [EndingScreen.tsx](../../../src/components/EndingScreen.tsx)가 암전, 영상, 페이드와 후일담을 렌더링한다. 에스컬레이터에 진입할 때 WebM·MP4 주소를 연결하고 영상을 준비한다.
+- [x] [useEndingSequence.ts](../../../src/hooks/useEndingSequence.ts)가 기존 시간대로 단계를 전환한다. 엔딩 진입 17초 뒤 암전, 2초 뒤 재생, 재생 단계 120초 뒤 페이드아웃, 1.5초 뒤 후일담을 표시한다. 단계가 끝나면 타이머를 정리한다.
+- [x] 앱은 엔딩 진입 신호에 배경음악을 전환하고 암전이 시작되면 음악을 멈춘다. 영상은 후일담을 표시할 때 멈춘다.
+- **완료 기준** 처음 로드할 때 엔딩 영상 요청이 0건이다. 에스컬레이터 진입 후 영상이 요청되고 암전, 재생, 페이드아웃, 후일담이 순서대로 표시된다.
 
 ## 공통 검증
 

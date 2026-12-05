@@ -251,6 +251,18 @@ body,
   pointer-events: none;
 }
 
+#blackout-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: black;
+  pointer-events: none;
+  z-index: 1000;
+  transition: opacity 1.5s ease-in;
+}
+
 #ending-screen {
   position: fixed;
   top: 0;
@@ -259,12 +271,13 @@ body,
   height: 100%;
   z-index: 9997;
   overflow: hidden;
-  display: none; /* 처음엔 숨김 */
-  opacity: 0; /* 투명도 0으로 시작 */
+  visibility: hidden;
+  opacity: 0;
   transition: opacity 1.5s ease-in-out;
   pointer-events: none; /* 클릭 방지 */
 }
 #ending-screen.fade-in {
+  visibility: visible;
   opacity: 1;
   pointer-events: auto;
 }
@@ -273,13 +286,8 @@ body,
   height: 100%;
   object-fit: cover;
 }
-#ending-screen.show {
-  display: block;
-  opacity: 1;
-  pointer-events: auto;
-  transition: opacity 1.5s ease-in;
-}
 #ending-screen.fade-out {
+  visibility: visible;
   opacity: 0;
   pointer-events: auto;
   transition: opacity 1.5s ease-in;
