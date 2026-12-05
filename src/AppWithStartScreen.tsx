@@ -6,6 +6,8 @@ import StartGuide from "./components/StartGuide";
 import SoundControls from "./components/SoundControls";
 import ScenePrompt from "./components/ScenePrompt";
 import PosterOverlay from "./components/PosterOverlay";
+import EndingScreen from "./components/EndingScreen";
+import { useEndingSequence } from "./hooks/useEndingSequence";
 import type { AlbaPosterName } from "./albaPosters";
 import { scenePrompts, type ScenePromptId } from "./scenePrompts";
 import { getAssetUrl } from "./utils/assetUrl";
@@ -16,7 +18,7 @@ type PlayerHandle = Pick<THREE.Object3D, "position" | "scale" | "visible"> & {
   animations: Partial<Record<string, THREE.AnimationAction | null>> | null;
 };
 
-/** 시작 흐름과 3D 장면을 연결하고 장면별 자막과 포스터를 표시한다. */
+/** 시작 흐름과 3D 장면을 연결하고 자막·포스터·엔딩을 표시한다. */
 export default function AppWithStartScreen() {
   const playerRef = useRef<PlayerHandle | null>(null);
   const [destination, setDestination] = useState<THREE.Vector3 | null>(null); // 🎯 목적지 상태
@@ -34,29 +36,44 @@ export default function AppWithStartScreen() {
     selected: AlbaPosterName | null;
   } | null>(null);
   const bgAudioRef = useRef<HTMLAudioElement>(null);
+  const endingAudioRef = useRef<HTMLAudioElement>(null);
+  const { phase: endingPhase, startEnding } = useEndingSequence();
+
+  useEffect(() => () => clearTimeout(guideTimerRef.current), []);
 
   useEffect(() => {
-    const bgAudioElement = document.getElementById("bg-audio");
-    const bgAudio =
-      bgAudioElement instanceof HTMLAudioElement ? bgAudioElement : null;
+    if (endingPhase !== "blackout") return;
 
-    const endingVideoElement = document.getElementById("ending-video");
-    const endingVideo =
-      endingVideoElement instanceof HTMLVideoElement
-        ? endingVideoElement
-        : null;
-
-    if (endingVideo) {
-      endingVideo.addEventListener("play", () => {
-        if (bgAudio) {
-          bgAudio.pause();
-          bgAudio.currentTime = 0;
-        }
-      });
+    bgAudioRef.current?.pause();
+    const endingAudio = endingAudioRef.current;
+    if (endingAudio) {
+      endingAudio.volume = 0;
+      endingAudio.pause();
     }
+  }, [endingPhase]);
 
-    return () => clearTimeout(guideTimerRef.current);
-  }, []);
+  /** 에스컬레이터 도착 시 엔딩 영상을 준비하고 배경음악을 전환한다. */
+  const handleEndingStart = useCallback(() => {
+    startEnding();
+    const endingAudio = endingAudioRef.current;
+    if (!endingAudio) return;
+
+    endingAudio.volume = 0.15;
+    void endingAudio.play()
+      .then(() => bgAudioRef.current?.pause())
+      .catch((error) => {
+        console.warn("Ending BGM playback failed:", error);
+      });
+  }, [startEnding]);
+
+  /** 영상이 재생되면 기존 배경음악의 재생 위치를 초기화한다. */
+  const handleEndingVideoPlay = () => {
+    const audio = bgAudioRef.current;
+    if (!audio) return;
+
+    audio.pause();
+    audio.currentTime = 0;
+  };
 
   /** 시작 화면을 닫고 감자를 첫 목적지로 이동시킨다. */
   const handleEnter = () => {
@@ -71,12 +88,6 @@ export default function AppWithStartScreen() {
       void bgAudio.play().catch((error) => {
         console.warn("Background audio playback failed:", error);
       });
-    }
-
-    const endingVideo = document.getElementById("ending-video");
-    if (endingVideo instanceof HTMLVideoElement) {
-      endingVideo.muted = false;
-      endingVideo.volume = 0.8;
     }
   };
 
@@ -132,6 +143,7 @@ export default function AppWithStartScreen() {
       />
       <audio
         id="bg-audio2"
+        ref={endingAudioRef}
         src={getAssetUrl("/assets/audio/gotoend.mp3")}
         loop
         muted={!soundEnabled}
@@ -149,6 +161,7 @@ export default function AppWithStartScreen() {
           selectedAlbaPoster={albaPosters?.selected ?? null}
           onSelectAlbaPoster={handleSelectAlbaPoster}
           onAlbaPostersActiveChange={handleAlbaPostersActiveChange}
+          onEndingStart={handleEndingStart}
         />
       </div>
       {showStartScreen && (
@@ -178,6 +191,11 @@ export default function AppWithStartScreen() {
         showHint={albaPosters !== null}
         selectedPoster={albaPosters?.selected ?? null}
         onClose={handleCloseAlbaPoster}
+      />
+      <EndingScreen
+        phase={endingPhase}
+        muted={showStartScreen}
+        onPlay={handleEndingVideoPlay}
       />
     </>
   );

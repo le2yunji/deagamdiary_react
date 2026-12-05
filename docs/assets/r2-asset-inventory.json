@@ -687,7 +687,7 @@
       "size": 2446540,
       "sha256": "8bd0144f0010f1047a0a4380cf3a90a3a44c385fb5a970d832c9a35b6b42e25a",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/components/EndingScreen.tsx"]
     },
     {
       "sourcePath": "public/assets/images/poster.png",
@@ -1097,7 +1097,7 @@
       "size": 17826117,
       "sha256": "cb8a034a3a48d4dc14f8b4fdcb377e588a3b9c34aa71fe9891ec5b4ce68ee662",
       "gitTracked": true,
-      "references": ["public/index.html"]
+      "references": ["src/components/EndingScreen.tsx"]
     },
     {
       "sourcePath": "public/assets/video/ending.webm",
@@ -1107,7 +1107,7 @@
       "size": 38352651,
       "sha256": "974929378c2a8d68b4a41f08636b5b46bead90ce587e7d4464c64af4994879b0",
       "gitTracked": true,
-      "references": ["public/index.html"]
+      "references": ["src/components/EndingScreen.tsx"]
     },
     {
       "sourcePath": "public/assets/video/start.mp4",
@@ -1149,7 +1149,7 @@
       "size": 8626372,
       "sha256": "02bf63faea14fdf9b961437d2b32fa5b24391fc197d2411ce1a9158c84681f42",
       "gitTracked": true,
-      "references": ["public/index.html"]
+      "references": ["src/components/EndingScreen.tsx"]
     },
     {
       "sourcePath": "src/assets/video/ending.mp4",
@@ -1160,7 +1160,7 @@
       "size": 17886702,
       "sha256": "d3c383fc933442e8aa37a0165327f7f8efb179ec6ed693e30173f419b86b0174",
       "gitTracked": true,
-      "references": ["public/index.html"]
+      "references": ["src/components/EndingScreen.tsx"]
     },
     {
       "sourcePath": "src/assets/video/ending.webm",
@@ -1171,7 +1171,7 @@
       "size": 7732750,
       "sha256": "45ca2f6f3f859ea7fbdbbbab817cd8d3392231033a845db41cf3253351b2e6c8",
       "gitTracked": true,
-      "references": ["public/index.html"]
+      "references": ["src/components/EndingScreen.tsx"]
     },
     {
       "sourcePath": "src/assets/video/start.webm",

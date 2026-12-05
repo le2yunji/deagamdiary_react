@@ -33,6 +33,7 @@ export default function SceneContent({
   selectedAlbaPoster,
   onSelectAlbaPoster,
   onAlbaPostersActiveChange,
+  onEndingStart,
 }) {
   const [disableMovement, setDisableMovement] = useState(false);
   const cameraRef = useRef();
@@ -128,7 +129,7 @@ export default function SceneContent({
     return { color: last.color, intensity: last.intensity };
   }
 
-  // ✅ z 위치 감지 및 ending-screen 표시
+  // 플레이어의 위치에 따라 조명을 조절한다.
   useFrame(() => {
     const z = playerRef.current?.position.z;
 
@@ -298,6 +299,7 @@ export default function SceneContent({
       />
 
       <EscalatorScene
+        onEndingStart={onEndingStart}
         onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
         setDisableMovement={setDisableMovement}

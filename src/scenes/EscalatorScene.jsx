@@ -15,7 +15,7 @@ import { disappearPlayer } from "../utils/Common";
 const HOUSE_TRIGGER_URL = getAssetUrl("/assets/images/houseTrigger.png");
 const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
 
-/** 에스컬레이터 엔딩 장면의 모델·카메라·오디오 진행을 제어한다. */
+/** 에스컬레이터의 3D 연출을 시작하고 앱에 엔딩 시작을 알린다. */
 export default function EscalatorScene({
   playerRef,
   setDisableMovement,
@@ -25,6 +25,7 @@ export default function EscalatorScene({
   animateCamera,
   setInitialCameraPose,
   onPromptVisibilityChange,
+  onEndingStart,
 }) {
   const setPromptVisible = useScenePrompt("house", onPromptVisibilityChange);
   const group = useRef();
@@ -40,13 +41,11 @@ export default function EscalatorScene({
   const escalatorSpotRef = useRef();
   const bbongAudioRef = useRef();
 
-  const [triggered, setTriggered] = useState(false);
+  const triggered = useRef(false);
   const [cloudPosition, setCloudPosition] = useState(null);
 
   const EscalatorSpotMeshPosition = new Vector3(43.5, 0.005, 120);
   const escalatorTexture = useSpotTexture(HOUSE_TRIGGER_URL);
-
-  const hasEnded = useRef(false); // ✅ 한 번만 실행
 
   /** 효과가 시작되는 순간의 위치를 저장해 렌더링에서 모델 참조를 읽지 않도록 한다. */
   const triggerCloudEffect = () => {
@@ -71,7 +70,7 @@ export default function EscalatorScene({
     const delta = clock.getDelta();
     escalatorMixer.current?.update(delta);
 
-    if (!triggered && playerRef.current) {
+    if (!triggered.current && playerRef.current) {
       const dist = playerRef.current.position
         .clone()
         .setY(0)
@@ -80,29 +79,15 @@ export default function EscalatorScene({
       setPromptVisible(dist >= 3.5 && dist < 50);
 
       if (dist < 3.5) {
+        triggered.current = true;
         bbongAudioRef.current?.play();
-
-        setTriggered(true);
         triggerCloudEffect();
         disappearPlayer(playerRef);
         setDisableMovement(true);
         scene.remove(scene.getObjectByName("escalatorSpot"));
         escalatorSpotRef.current.visible = false;
 
-        const gotoendAudio = document.getElementById("bg-audio2");
-        if (gotoendAudio instanceof HTMLAudioElement) {
-          gotoendAudio.volume = 0.15;
-
-          const bgAudio = document.getElementById("bg-audio");
-          void gotoendAudio
-            .play()
-            .then(() => {
-              if (bgAudio instanceof HTMLAudioElement) bgAudio.pause();
-            })
-            .catch((error) => {
-              console.warn("Ending BGM playback failed:", error);
-            });
-        }
+        onEndingStart();
 
         setTimeout(() => {
           if (gamzaRef.current) {
@@ -191,68 +176,6 @@ export default function EscalatorScene({
             }, 9000);
           }, 100);
         }, 1000);
-
-        const endingScreen = document.getElementById("ending-screen");
-        const endingVideo = document.getElementById("ending-video");
-
-        if (endingVideo) {
-          const sources = endingVideo.querySelectorAll(
-            "source[data-src]:not([src])",
-          );
-
-          if (sources.length > 0) {
-            endingVideo.preload = "auto";
-
-            for (const source of sources) {
-              source.src = source.dataset.src;
-            }
-
-            endingVideo.load();
-          }
-        }
-
-        setTimeout(() => {
-          // 🖤 화면 어두워지게 만들기
-          const blackoutOverlay = document.getElementById("blackout-overlay");
-          if (blackoutOverlay) {
-            blackoutOverlay.style.opacity = "1"; // 서서히 검정화
-            if (gotoendAudio) {
-              gotoendAudio.volume = 0;
-              gotoendAudio.pause();
-            }
-          }
-          setTimeout(() => {
-            if (endingScreen) {
-              hasEnded.current = true; // ✅ 한 번만 실행
-              endingScreen.style.display = "block"; // 끝 화면 보이기
-
-              // 페이드 인 효과
-              endingScreen.classList.add("fade-in");
-
-              if (endingVideo) {
-                endingVideo.muted = false;
-                endingVideo.play().catch((e) => {
-                  console.warn("Ending video playback failed:", e);
-                });
-              }
-
-              setTimeout(() => {
-                if (endingScreen) {
-                  // 페이드 인 효과
-                  endingScreen.classList.add("fade-out");
-
-                  setTimeout(() => {
-                    blackoutOverlay.style.opacity = "0.7"; // 서서히 검정화
-                    endingScreen.style.display = "none"; // 끝 화면 보이기
-
-                    const endedWeb = document.getElementById("after-game");
-                    endedWeb.style.display = "block";
-                  }, 1500);
-                }
-              }, 120000); // 123000
-            }
-          }, 2000);
-        }, 17000);
       }
     }
   });
