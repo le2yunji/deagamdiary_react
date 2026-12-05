@@ -8,7 +8,7 @@
     "src/components/NomoneyBank.jsx"
   ],
   "referenceOverrides": {
-    "src/components/AlbaPosters.jsx": [
+    "src/components/AlbaPosters.tsx": [
       "assets/models/SushiMemo.glb",
       "assets/models/KidsMemo.glb",
       "assets/models/BakeryMemo.glb",

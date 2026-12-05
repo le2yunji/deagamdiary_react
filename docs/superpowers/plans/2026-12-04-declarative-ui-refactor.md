@@ -22,7 +22,7 @@
 | 2 | `StartScreen.tsx` 추가 | 시작 전, 영상 재생, 입장 버튼 표시, 입장 | [index.html, 시작 버튼과 영상](../../../index.html#L43) · [AppWithStartScreen.jsx, 11초 타이머](../../../src/AppWithStartScreen.jsx#L104) |
 | 3 | `SoundControls.tsx` 추가, 배경음악 제어 정리 | 사용자의 소리 설정과 현재 배경음악 | [index.html, 오디오와 버튼](../../../index.html#L62) · [EscalatorScene.jsx, 엔딩 음악 선택](../../../src/scenes/EscalatorScene.jsx#L95) |
 | 4 | `ScenePrompt.tsx` 추가 | 현재 표시할 장면 대사 | [ScenePrompt.tsx, 자막 표시](../../../src/components/ScenePrompt.tsx) · [CafeScene.jsx, 거리 감지](../../../src/scenes/CafeScene.jsx#L194) |
-| 5 | `PosterOverlay.tsx` 추가, 기존 `AlbaPosters.jsx` 연결 | 선택한 포스터와 포스터 클릭 안내 | [AlbaPosters.jsx, 포스터 클릭](../../../src/components/AlbaPosters.jsx#L36) · [AlbaScene.jsx, 닫기 구독](../../../src/scenes/AlbaScene.jsx#L361) |
+| 5 | `PosterOverlay.tsx` 추가, `AlbaPosters.tsx` 연결 | 선택한 포스터와 포스터 클릭 안내 | [AlbaPosters.tsx, 포스터 클릭](../../../src/components/AlbaPosters.tsx) · [PosterOverlay.tsx, 포스터 표시와 닫기](../../../src/components/PosterOverlay.tsx) |
 | 6 | `EndingScreen.tsx` 추가 | 로딩 준비, 암전, 페이드, 후일담 | [index.html, 암전과 영상](../../../index.html#L264) · [EscalatorScene.jsx, 엔딩 시작](../../../src/scenes/EscalatorScene.jsx#L201) |
 
 줄 번호는 조사 시점 기준이다. 파일을 편집한 뒤에는 링크 옆에 적힌 함수, 요소 ID 또는 JSX 속성으로 위치를 찾는다.
@@ -137,15 +137,10 @@ useEffect(() => {
 
 ## 5. 알바 포스터는 선택 상태 하나로 표시하기
 
-- [ ] [AlbaPosters.jsx, 3D 포스터의 `onClick`](../../../src/components/AlbaPosters.jsx#L36)에서 ID를 만들고 모든 포스터의 `style.display`를 바꾸던 코드를 교체한다. 클릭은 다음과 같이 이름만 전달한다.
-
-```jsx
-onClick={() => onSelectPoster(name)}
-```
-
-- [ ] [AlbaScene.jsx, `selectedPoster`의 선언과 애니메이션 Effect](../../../src/scenes/AlbaScene.jsx#L53)를 출발점으로 선택값의 관리 위치를 정한다. HTML 화면과 3D 애니메이션이 같은 값을 보도록 부모에 선택값을 둔다. 같은 포스터를 다시 누르면 현재 선택값을 `null`로 바꾸고, 다른 이름을 받으면 그 포스터를 선택한다. `AlbaScene`은 그 값을 받아 기존 감자 반응 애니메이션을 실행하고, 3D 포스터 클릭은 부모에 선택을 전달한다.
-- [ ] [index.html, `click-poster`와 다섯 포스터](../../../index.html#L172)를 `src/components/PosterOverlay.tsx`로 옮긴다. 선택값이 있으면 해당 이미지 한 장만 표시하고, 닫기 버튼의 `onClick`으로 선택값을 `null`로 바꾼다. 연결 후 인라인 `onclick`의 `PosterClosed` 발생 코드와 [AlbaScene의 구독 Effect](../../../src/scenes/AlbaScene.jsx#L361), [종료 시 포스터를 숨기는 ID 반복 처리](../../../src/scenes/AlbaScene.jsx#L175)를 정리한다. 포스터 클릭 안내의 현재 표시·종료 시점은 별도의 표시 상태로 전달한다.
-- [ ] **완료 기준** 각 포스터에 해당하는 이미지와 감자 반응이 맞는다. 다른 포스터를 누르면 선택이 바뀌고, 닫기 또는 장면 종료 후 선택과 화면이 함께 정리된다.
+- [x] 앱이 알바 포스터 선택을 관리한다. [AlbaPosters.tsx](../../../src/components/AlbaPosters.tsx)는 3D 포스터가 클릭되면 이름을 전달하고, 앱은 같은 포스터를 다시 선택하면 닫고 다른 포스터를 고르면 선택을 바꾼다.
+- [x] [PosterOverlay.tsx](../../../src/components/PosterOverlay.tsx)는 클릭 안내와 선택한 이미지 한 장을 표시한다. 포스터 이미지 다섯 장은 앱이 열릴 때 요청한다. 포스터 전체가 닫기 버튼이며 Enter와 스페이스로도 닫을 수 있다.
+- [x] [AlbaScene.jsx](../../../src/scenes/AlbaScene.jsx)는 선택에 따라 기존 감자 애니메이션과 소리를 재생한다. 선택을 바꾸거나 닫으면 이전 애니메이션·소리·타이머를 정리한다. 장면 시작 0.5초 뒤에 포스터를 열 수 있고, 장면 종료 시 화면과 선택을 함께 닫는다.
+- **완료 기준** 각 포스터에 해당하는 이미지와 감자 반응이 맞고, 선택 전환·닫기·장면 종료 때 화면과 반응이 함께 정리된다.
 
 ## 6. 엔딩을 `EndingScreen.tsx`로 옮기기
 

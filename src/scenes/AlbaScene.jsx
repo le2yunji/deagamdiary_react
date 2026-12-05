@@ -35,13 +35,22 @@ export default function AlbaScene({
   restoreMainCamera,
   setInitialCameraPose,
   onPromptVisibilityChange,
+  postersActive,
+  selectedPoster,
+  onSelectPoster,
+  onPostersActiveChange,
 }) {
   const setPromptVisible = useScenePrompt("alba", onPromptVisibilityChange);
   const group = useRef();
   const albaGamzaRef = useRef();
   const albaSpotRef = useRef();
 
-  const [triggered, setTriggered] = useState(false);
+  const triggered = useRef(false);
+  const posterTimers = useRef({
+    showHint: undefined,
+    endAnimation: undefined,
+    restorePlayer: undefined,
+  });
   const [cloudPosition, setCloudPosition] = useState(null);
 
   const { scene, camera } = useThree();
@@ -52,8 +61,6 @@ export default function AlbaScene({
 
   const gamzaActions = useRef();
   const gamzaMixer = useRef();
-
-  const [selectedPoster, setSelectedPoster] = useState(null);
 
   const AlbaSpotMeshPosition = new Vector3(-25.5, 0.005, -10);
   const albaTexture = useSpotTexture(ALBA_TRIGGER_URL);
@@ -165,9 +172,6 @@ export default function AlbaScene({
     const bgAudio = document.getElementById("bg-audio");
     if (bgAudio) bgAudio.volume = 0.2;
 
-    ahaAudioRef.current?.stop();
-    hmmAudioRef.current?.stop();
-
     gsap.to(camera, {
       duration: 1,
       zoom: 40,
@@ -175,33 +179,29 @@ export default function AlbaScene({
       onUpdate: () => camera.updateProjectionMatrix(),
     });
 
-    setSelectedPoster(null); // ✅ 알바씬 끝나면 포스터 닫기
-
-    // ✅ DOM에서 포스터 토글 닫기
-    const ids = [
-      "gamza-poster",
-      "bakery-poster",
-      "kids-poster",
-      "dokseo-poster",
-      "sushi-poster",
-    ];
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.style.display = "none";
-    });
     appearPlayer(playerRef, 1.2);
     setCameraTarget(new Vector3(-33, 0, 1));
     setDisableMovement(false);
   };
 
-  const hasRestoredRef = useRef(false);
+  useEffect(() => {
+    const timers = posterTimers.current;
+    return () => {
+      clearTimeout(timers.showHint);
+      clearTimeout(timers.endAnimation);
+      clearTimeout(timers.restorePlayer);
+      onPostersActiveChange(false);
+    };
+  }, [onPostersActiveChange]);
 
   useEffect(() => {
-    if (!triggered || !selectedPoster || !gamzaActions.current) return;
+    const actions = gamzaActions.current;
+    if (!postersActive || !actions) return;
 
-    const idle = gamzaActions.current["Idle"];
-    const aha = gamzaActions.current["Aha"];
-    const confuse = gamzaActions.current["Confuse"];
+    const { Idle: idle, Aha: aha, Confuse: confuse } = actions;
+    const ahaAudio = ahaAudioRef.current;
+    const hmmAudio = hmmAudioRef.current;
+    let returnToIdleTimer;
 
     if (confuse) {
       confuse.timeScale = 0.63;
@@ -221,54 +221,33 @@ export default function AlbaScene({
       idle.clampWhenFinished = false;
     }
 
-    switch (selectedPoster) {
-      case "BakeryMemo":
-        idle?.stop();
-        confuse?.stop();
-        aha?.reset().play();
-        ahaAudioRef.current?.play();
-        hmmAudioRef.current?.stop();
-
-        setTimeout(() => {
-          aha?.stop();
-          idle?.reset().play();
-        }, 1000);
-        break;
-      case "GamzaMemo":
-      case "SushiMemo":
-      case "KidsMemo":
-      case "DokseoMemo":
-        aha?.stop();
-        idle?.stop();
-        confuse?.reset().play();
-        hmmAudioRef.current?.play();
-        ahaAudioRef.current?.stop();
-
-        break;
-      case "IwannagoHomeMemo":
-      case "DoNotNakseoMemo":
-      case "WonesoongMemo":
-        aha?.stop();
-        confuse?.reset().play();
-        idle?.reset().play();
-        hmmAudioRef.current?.play();
-        ahaAudioRef.current?.stop();
-
-        break;
-      default:
-        confuse?.stop();
+    if (selectedPoster === "BakeryMemo") {
+      aha?.reset().play();
+      ahaAudio?.play();
+      returnToIdleTimer = setTimeout(() => {
         aha?.stop();
         idle?.reset().play();
-        hmmAudioRef.current?.play();
-        ahaAudioRef.current?.stop();
-
-        break;
+      }, 1000);
+    } else if (selectedPoster) {
+      confuse?.reset().play();
+      hmmAudio?.play();
+    } else {
+      idle?.reset().play();
     }
-  }, [triggered, selectedPoster]);
+
+    return () => {
+      clearTimeout(returnToIdleTimer);
+      idle?.stop();
+      aha?.stop();
+      confuse?.stop();
+      ahaAudio?.stop();
+      hmmAudio?.stop();
+    };
+  }, [postersActive, selectedPoster]);
 
   // 🟡 🪧 알바씬 인터랙션 시작
   useFrame(() => {
-    if (!triggered && playerRef.current) {
+    if (!triggered.current && playerRef.current) {
       const dist = new Vector3(
         playerRef.current.position.x,
         0,
@@ -280,14 +259,10 @@ export default function AlbaScene({
       setPromptVisible(dist >= 2 && dist < 15);
 
       if (dist < 2) {
+        triggered.current = true;
         bbongAudioRef.current?.play();
-        const posterClick = document.getElementById("click-poster");
-
-        setTimeout(() => {
-          posterClick.style.display = "block";
-        }, 500);
-
-        setTriggered(true);
+        const timers = posterTimers.current;
+        timers.showHint = setTimeout(() => onPostersActiveChange(true), 500);
         setDisableMovement(true);
         const bgAudio = document.getElementById("bg-audio");
         if (bgAudio) bgAudio.volume = 0.03;
@@ -328,7 +303,7 @@ export default function AlbaScene({
           });
         }
 
-        setTimeout(() => {
+        timers.endAnimation = setTimeout(() => {
           const albaGamza = albaGamzaRef.current;
           if (albaGamza) {
             gsap.to(albaGamza.scale, {
@@ -339,13 +314,10 @@ export default function AlbaScene({
               ease: "bounce.inOut",
             });
           }
-          setTimeout(() => {
-            if (!hasRestoredRef.current) {
-              posterClick.style.display = "none";
-              restoreMainCamera(setCameraActive, setUseSceneCamera);
-              restorePlayerAfterAlba();
-              hasRestoredRef.current = true;
-            }
+          timers.restorePlayer = setTimeout(() => {
+            onPostersActiveChange(false);
+            restoreMainCamera(setCameraActive, setUseSceneCamera);
+            restorePlayerAfterAlba();
           }, 1000);
         }, 25000);
       }
@@ -354,14 +326,6 @@ export default function AlbaScene({
   useFrame((_, delta) => {
     gamzaMixer.current?.update(delta);
   });
-
-  useEffect(() => {
-    const handlePosterClose = () => {
-      setSelectedPoster(null);
-    };
-    window.addEventListener("PosterClosed", handlePosterClose);
-    return () => window.removeEventListener("PosterClosed", handlePosterClose);
-  }, []);
 
   return (
     <>
@@ -405,7 +369,7 @@ export default function AlbaScene({
 
         {cloudPosition && <CloudEffect position={cloudPosition} />}
 
-        <Posters setSelectedPoster={setSelectedPoster} />
+        <Posters onSelectPoster={postersActive ? onSelectPoster : undefined} />
 
         <mesh
           name="albaSpot"
