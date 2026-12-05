@@ -9,6 +9,7 @@ import { AlbaBoard } from "../components/AlbaBoard";
 import { AlbaGamza } from "../components/AlbaGamza";
 import { Posters } from "../components/AlbaPosters";
 import { useSpotTexture } from "../hooks/useSceneTexture";
+import { useScenePrompt } from "../hooks/useScenePrompt";
 import ManualAudioPlayer from "../utils/ManualAudioPlayer";
 import { getAssetUrl } from "../utils/assetUrl";
 
@@ -33,7 +34,9 @@ export default function AlbaScene({
   animateCamera,
   restoreMainCamera,
   setInitialCameraPose,
+  onPromptVisibilityChange,
 }) {
+  const setPromptVisible = useScenePrompt("alba", onPromptVisibilityChange);
   const group = useRef();
   const albaGamzaRef = useRef();
   const albaSpotRef = useRef();
@@ -274,15 +277,9 @@ export default function AlbaScene({
         new Vector3(AlbaSpotMeshPosition.x, 0, AlbaSpotMeshPosition.z),
       );
 
-      const albaScript = document.getElementById("alba-script");
-      albaScript.style.display = "none";
-
-      if (dist < 15 && !triggered) {
-        albaScript.style.display = "block";
-      }
+      setPromptVisible(dist >= 2 && dist < 15);
 
       if (dist < 2) {
-        albaScript.style.display = "none";
         bbongAudioRef.current?.play();
         const posterClick = document.getElementById("click-poster");
 

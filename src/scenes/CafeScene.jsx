@@ -8,6 +8,7 @@ import { Cafe } from '../components/Cafe';
 import { CafeGamza } from '../components/CafeGamza';
 import ManualAudioPlayer from '../utils/ManualAudioPlayer';
 import { useSpotTexture } from '../hooks/useSceneTexture';
+import { useScenePrompt } from '../hooks/useScenePrompt';
 import { getAssetUrl } from '../utils/assetUrl';
 
 import {
@@ -43,10 +44,10 @@ export default function CafeScene({
   animateCamera,
   restoreMainCamera,
   setInitialCameraPose,
-  onCafePromptVisibilityChange,
+  onPromptVisibilityChange,
 }) {
+  const setPromptVisible = useScenePrompt('cafe', onPromptVisibilityChange);
   const group = useRef();
-  const promptVisibleRef = useRef(false);
 
   const cafeRef = useRef();
   const cafeActions = useRef();
@@ -197,11 +198,7 @@ export default function CafeScene({
         playerRef.current.position.x, 0, playerRef.current.position.z
       ).distanceTo(new Vector3(CafeSpotMeshPosition.x, 0, CafeSpotMeshPosition.z));
 
-      const isPromptVisible = dist >= 3 && dist < 25;
-      if (promptVisibleRef.current !== isPromptVisible) {
-        promptVisibleRef.current = isPromptVisible;
-        onCafePromptVisibilityChange(isPromptVisible);
-      }
+      setPromptVisible(dist >= 3 && dist < 25);
 
       // 카페 스팟 매쉬 도달시
       if (dist < 3) {

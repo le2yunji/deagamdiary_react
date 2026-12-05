@@ -9,6 +9,7 @@ import { Bakery } from "../components/Bakery";
 import { BakeryGamza } from "../components/BakeryGamza";
 import { BamGoguma } from "../components/BamGoguma";
 import { useSpotTexture } from "../hooks/useSceneTexture";
+import { useScenePrompt } from "../hooks/useScenePrompt";
 import ManualAudioPlayer from "../utils/ManualAudioPlayer";
 import { getAssetUrl } from "../utils/assetUrl";
 
@@ -35,7 +36,9 @@ export default function BakeryScene({
   animateCamera,
   restoreMainCamera,
   setInitialCameraPose,
+  onPromptVisibilityChange,
 }) {
+  const setPromptVisible = useScenePrompt("bakery", onPromptVisibilityChange);
   const group = useRef();
   const { scene } = useThree();
   const clock = new THREE.Clock();
@@ -175,12 +178,6 @@ export default function BakeryScene({
         .clone()
         .setY(0)
         .distanceTo(BakerySpotMeshPosition);
-      const bakeryScript = document.getElementById("bakery-script");
-      bakeryScript.style.display = "none";
-
-      if (dist < 15) {
-        bakeryScript.style.display = "block";
-      }
 
       if (dist < 3.5) {
         const bakery = bakeryRef.current;
@@ -193,9 +190,12 @@ export default function BakeryScene({
         if (
           !bakery || !bakeryGamza || !bamGoguma ||
           !bakeryAnim || !bakeryGamzaAnim || !bamGogumaAnim
-        ) return;
+        ) {
+          setPromptVisible(true);
+          return;
+        }
 
-        bakeryScript.style.display = "none";
+        setPromptVisible(false);
 
         triggered.current = true;
         disappearPlayer(playerRef);
@@ -303,6 +303,8 @@ export default function BakeryScene({
           restoreMainCamera(setCameraActive, setUseSceneCamera);
           restorePlayerAfterBakery();
         }, 35000);
+      } else {
+        setPromptVisible(dist < 15);
       }
     }
   });

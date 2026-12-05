@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { gsap } from 'gsap';
 import { NomoneyGamza } from '../components/NomoneyGamza';
 import { useSpotTexture } from '../hooks/useSceneTexture';
+import { useScenePrompt } from '../hooks/useScenePrompt';
 import ManualAudioPlayer from '../utils/ManualAudioPlayer';
 import { getAssetUrl } from '../utils/assetUrl';
 
@@ -33,8 +34,10 @@ export default function NomoneyScene({
   activateSceneCamera,
   animateCamera,
   restoreMainCamera,
-  setInitialCameraPose
+  setInitialCameraPose,
+  onPromptVisibilityChange,
 }) {
+  const setPromptVisible = useScenePrompt('nomoney', onPromptVisibilityChange);
   const group = useRef();
 
   const nomoneyGamzaRef = useRef()
@@ -165,16 +168,10 @@ const nomneyZzal = useRef();
       const spotPosXZ = new Vector3(NomoneySpotMeshPosition.x, 0, NomoneySpotMeshPosition.z);
       const dist = playerPosXZ.distanceTo(spotPosXZ);
 
-      const nomoneyScript = document.getElementById('nomoney-script')
-      nomoneyScript.style.display = 'none'
-
-      if (dist < 20 && !triggered) {
-        nomoneyScript.style.display = 'block'
-      }
+      setPromptVisible(dist >= 3 && dist < 20);
    
       // 일정 거리 이내에 도달하면 이벤트 트리거
       if (dist < 3) {
-        nomoneyScript.style.display = 'none'
         bbongAudioRef.current?.play()
         setTriggered(true);
         setDisableMovement(true);

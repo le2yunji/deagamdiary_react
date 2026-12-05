@@ -11,7 +11,7 @@ export const Scene = ({
   setDestination,
   lockCamera,
   guideCompleted,
-  onCafePromptVisibilityChange,
+  onPromptVisibilityChange,
 }) => {
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -38,7 +38,7 @@ export const Scene = ({
         onPlayerArrived={onPlayerArrived}
         lockCamera={lockCamera}
         guideCompleted={guideCompleted}
-        onCafePromptVisibilityChange={onCafePromptVisibilityChange}
+        onPromptVisibilityChange={onPromptVisibilityChange}
       />
     </Canvas>
   );
