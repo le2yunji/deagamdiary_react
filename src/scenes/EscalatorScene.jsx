@@ -93,21 +93,18 @@ export default function EscalatorScene({
         escalatorSpotRef.current.visible = false;
 
         const gotoendAudio = document.getElementById("bg-audio2");
-        if (gotoendAudio) {
+        if (gotoendAudio instanceof HTMLAudioElement) {
           gotoendAudio.volume = 0.15;
-          const soundPlayBtn = document.getElementById("sound-off");
 
-          if (soundPlayBtn?.style.display === "block") {
-            gotoendAudio.pause();
-          } else {
-            const bgAudio = document.getElementById("bg-audio");
-            gotoendAudio
-              .play()
-              .then(() => bgAudio?.pause())
-              .catch((error) =>
-                console.warn("Ending BGM playback failed:", error),
-              );
-          }
+          const bgAudio = document.getElementById("bg-audio");
+          void gotoendAudio
+            .play()
+            .then(() => {
+              if (bgAudio instanceof HTMLAudioElement) bgAudio.pause();
+            })
+            .catch((error) => {
+              console.warn("Ending BGM playback failed:", error);
+            });
         }
 
         setTimeout(() => {
