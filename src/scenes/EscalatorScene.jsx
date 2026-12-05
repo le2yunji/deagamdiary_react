@@ -6,6 +6,7 @@ import * as THREE from "three";
 import CloudEffect from "../components/CloudEffect";
 import { Escalator } from "../components/Escalator";
 import { useSpotTexture } from "../hooks/useSceneTexture";
+import { useScenePrompt } from "../hooks/useScenePrompt";
 import ManualAudioPlayer from "../utils/ManualAudioPlayer";
 import { getAssetUrl } from "../utils/assetUrl";
 
@@ -23,7 +24,9 @@ export default function EscalatorScene({
   activateSceneCamera,
   animateCamera,
   setInitialCameraPose,
+  onPromptVisibilityChange,
 }) {
+  const setPromptVisible = useScenePrompt("house", onPromptVisibilityChange);
   const group = useRef();
   const gamzaRef = useRef();
   const gamRef = useRef();
@@ -74,17 +77,11 @@ export default function EscalatorScene({
         .setY(0)
         .distanceTo(EscalatorSpotMeshPosition);
 
-      const houseScript = document.getElementById("house-script");
-      houseScript.style.display = "none";
-
-      if (dist < 50 && !triggered) {
-        houseScript.style.display = "block";
-      }
+      setPromptVisible(dist >= 3.5 && dist < 50);
 
       if (dist < 3.5) {
         bbongAudioRef.current?.play();
 
-        houseScript.style.display = "none";
         setTriggered(true);
         triggerCloudEffect();
         disappearPlayer(playerRef);

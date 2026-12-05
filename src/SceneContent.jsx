@@ -20,7 +20,7 @@ import {
   NomoneyScene,
 } from "./scenes";
 
-/** 장면별 이동·카메라 제어와 카페 자막 콜백을 연결하고 플레이어 위치에 따라 조명을 조절한다. */
+/** 장면별 이동·카메라 제어와 자막 콜백을 연결하고 플레이어 위치에 따라 조명을 조절한다. */
 export default function SceneContent({
   playerRef,
   destination,
@@ -28,7 +28,7 @@ export default function SceneContent({
   setDestination,
   lockCamera,
   guideCompleted,
-  onCafePromptVisibilityChange,
+  onPromptVisibilityChange,
 }) {
   const [disableMovement, setDisableMovement] = useState(false);
   const cameraRef = useRef();
@@ -213,10 +213,11 @@ export default function SceneContent({
         restoreMainCamera={restoreMainCamera}
         animateCamera={animateCamera}
         setInitialCameraPose={setInitialCameraPose}
-        onCafePromptVisibilityChange={onCafePromptVisibilityChange}
+        onPromptVisibilityChange={onPromptVisibilityChange}
       />
 
       <ClassroomScene
+        onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
         setCameraTarget={(pos) => setDestination(pos)}
         setDisableMovement={setDisableMovement}
@@ -229,6 +230,7 @@ export default function SceneContent({
       />
 
       <NomoneyScene
+        onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
         setCameraTarget={(pos) => setDestination(pos)}
         setDisableMovement={setDisableMovement}
@@ -241,6 +243,7 @@ export default function SceneContent({
       />
 
       <AlbaScene
+        onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
         setCameraTarget={(pos) => setDestination(pos)}
         setDisableMovement={setDisableMovement}
@@ -253,6 +256,7 @@ export default function SceneContent({
       />
 
       <BakeryScene
+        onPromptVisibilityChange={onPromptVisibilityChange}
         guideCompleted={guideCompleted}
         playerRef={playerRef}
         setCameraTarget={(pos) => setDestination(pos)}
@@ -266,6 +270,7 @@ export default function SceneContent({
       />
 
       <ChatGPTScene
+        onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
         setCameraTarget={(pos) => setDestination(pos)}
         setDisableMovement={setDisableMovement}
@@ -278,12 +283,14 @@ export default function SceneContent({
       />
 
       <MailScene
+        onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
         setCameraTarget={(pos) => setDestination(pos)}
         setDisableMovement={setDisableMovement}
       />
 
       <EscalatorScene
+        onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
         setDisableMovement={setDisableMovement}
         setUseSceneCamera={setUseSceneCamera}

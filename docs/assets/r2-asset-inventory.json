@@ -297,7 +297,7 @@
       "size": 28996,
       "sha256": "41287b2ad9cbf4506da42a275f94e1c5144b28d6299ab476d1ab99360de286b0",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/scenePrompts.ts"]
     },
     {
       "sourcePath": "public/assets/images/bakeryTrigger.png",
@@ -317,7 +317,7 @@
       "size": 29185,
       "sha256": "df3f6bdebfd11def3adbd58b2d07a7c859ef4ca897dcc3f19a2b0feea9743292",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/scenePrompts.ts"]
     },
     {
       "sourcePath": "public/assets/images/bakery_zzal.png",
@@ -357,7 +357,7 @@
       "size": 26466,
       "sha256": "c70055ee7e7203ca1d36a0674ff6095e052587ff19293bcbfaf1723e16225e30",
       "gitTracked": false,
-      "references": ["src/AppWithStartScreen.tsx"]
+      "references": ["src/scenePrompts.ts"]
     },
     {
       "sourcePath": "public/assets/images/cafe_zzal.png",
@@ -407,7 +407,7 @@
       "size": 35058,
       "sha256": "02f05efde53169363f790c104058359732916a86c9f8f7439590e2c2a2e25a68",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/scenePrompts.ts"]
     },
     {
       "sourcePath": "public/assets/images/click_poster.png",
@@ -507,7 +507,7 @@
       "size": 31065,
       "sha256": "0d1dd8d0145107a69b1ed05579e8f9d4ad3da3e7dcc7221d7bf409899f15e4a1",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/scenePrompts.ts"]
     },
     {
       "sourcePath": "public/assets/images/gpt_zzal.png",
@@ -577,7 +577,7 @@
       "size": 30917,
       "sha256": "b7313a7445859e514546aee35f48f3efe2effaf277a22820f8409997525ca814",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/scenePrompts.ts"]
     },
     {
       "sourcePath": "public/assets/images/mailTrigger.png",
@@ -597,7 +597,7 @@
       "size": 25312,
       "sha256": "a2a3ad99030c0331e7e0708a336fec646e8442fb813df8866dc45d2c76b48116",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/scenePrompts.ts"]
     },
     {
       "sourcePath": "public/assets/images/mail_zzal.png",
@@ -657,7 +657,7 @@
       "size": 33499,
       "sha256": "61f26584bf2cde3f7e0305ae24642dc8e3aada851ffb637ea3910e6706b01c60",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": ["src/scenePrompts.ts"]
     },
     {
       "sourcePath": "public/assets/images/nomoney_talk.webp",

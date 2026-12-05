@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useSpotTexture } from "../hooks/useSceneTexture";
+import { useScenePrompt } from "../hooks/useScenePrompt";
 import {
   PlaneGeometry,
   MeshBasicMaterial,
@@ -57,7 +58,9 @@ export default function ClassroomScene({
   animateCamera,
   restoreMainCamera,
   setInitialCameraPose,
+  onPromptVisibilityChange,
 }) {
+  const setPromptVisible = useScenePrompt("classroom", onPromptVisibilityChange);
   const { scene } = useThree();
   const group = useRef();
   const classroomSpotRef = useRef();
@@ -405,22 +408,15 @@ export default function ClassroomScene({
 
   // ✅ 클래스룸 스팟 매쉬 도달 시 / 시작
   useFrame(() => {
-    const classroomScript = document.getElementById("classroom-script");
-    if (!triggered.current && playerRef.current)
-      classroomScript.style.display = "none";
-
     if (!playerRef.current || triggered.current) return;
     const dist = playerRef.current.position
       .clone()
       .setY(0)
       .distanceTo(ClassroomSpotMeshPosition);
 
-    if (dist < 25 && !triggered.current) {
-      classroomScript.style.display = "block";
-    }
+    setPromptVisible(dist >= 3 && dist < 25);
 
     if (dist < 3 && !triggered.current) {
-      classroomScript.style.display = "none";
       bbyongAudioRef.current?.play();
 
       if (bgAudio) bgAudio.pause(); //📢

@@ -117,23 +117,23 @@ useEffect(() => {
 
 ## 4. 카페부터 장면 대사를 `ScenePrompt.tsx`로 옮기기
 
-- [x] 카페 대사를 [ScenePrompt.tsx](../../../src/components/ScenePrompt.tsx)로 옮겼다. 앱이 열리면 이미지를 요청하고, `visible`에 맞춰 기존 `.script` 스타일로 자막을 표시한다.
-- [x] [CafeScene.jsx의 거리 감지](../../../src/scenes/CafeScene.jsx#L194)는 자막 표시 여부가 바뀔 때만 `onCafePromptVisibilityChange`를 호출한다. 자막은 거리 3 이상 25 미만에서 보인다. `AppWithStartScreen → Scene → SceneContent → CafeScene` 순서로 콜백을 전달하고, 앱은 자막을 `Canvas` 옆에 렌더링한다.
+- [x] 8개 장면 자막을 [ScenePrompt.tsx](../../../src/components/ScenePrompt.tsx)로 옮겼다. [자막 이미지와 이름 목록](../../../src/scenePrompts.ts)의 이미지를 앱이 열릴 때 요청하고, 표시 상태에 맞춰 기존 CSS를 적용한다.
+- [x] 장면마다 [useScenePrompt](../../../src/hooks/useScenePrompt.ts)로 상태가 바뀔 때만 알린다. 앱은 각 장면의 상태를 받아 `Canvas` 바깥에서 자막을 표시한다.
+- [x] 빵집 자막은 가이드 완료 후 15 미만에서 보인다. 플레이어가 연출 반경에 들어와도 모델이 준비될 때까지 자막을 표시하고, 연출이 시작되면 숨긴다.
 
-- [ ] 카페에서 검증한 뒤 같은 방식으로 아래 대사를 옮긴다. 각 씬의 현재 표시 거리와 연출 시작 거리를 사용하고, 빵집은 가이드 완료와 모델 준비 조건을 함께 확인한다.
+| 장면 | 기본 표시 거리 | 거리 감지 코드 |
+| --- | --- | --- |
+| 카페 | 3 이상 25 미만 | [CafeScene.jsx](../../../src/scenes/CafeScene.jsx) |
+| 클래스룸 | 3 이상 25 미만 | [ClassroomScene.jsx](../../../src/scenes/ClassroomScene.jsx) |
+| 노머니 | 3 이상 20 미만 | [NomoneyScene.jsx](../../../src/scenes/NomoneyScene.jsx) |
+| 알바 | 2 이상 15 미만 | [AlbaScene.jsx](../../../src/scenes/AlbaScene.jsx) |
+| 베이커리 | 3.5 이상 15 미만 | [BakeryScene.jsx](../../../src/scenes/BakeryScene.jsx) |
+| 지피티 | 3 이상 25 미만 | [ChatGPTScene.jsx](../../../src/scenes/ChatGPTScene.jsx) |
+| 메일 | 1.5 이상 15 미만 | [MailScene.jsx](../../../src/scenes/MailScene.jsx) |
+| 하우스 | 3.5 이상 50 미만 | [EscalatorScene.jsx](../../../src/scenes/EscalatorScene.jsx) |
 
-| HTML 대사 ID | 표시 여부를 바꾸는 코드 |
-| --- | --- |
-| `classroom-script` | [ClassroomScene.jsx, 대사 요소 조회](../../../src/scenes/ClassroomScene.jsx#L408) |
-| `nomoney-script` | [NomoneyScene.jsx, 대사 요소 조회](../../../src/scenes/NomoneyScene.jsx#L168) |
-| `alba-script` | [AlbaScene.jsx, 대사 요소 조회](../../../src/scenes/AlbaScene.jsx#L277) |
-| `bakery-script` | [BakeryScene.jsx, 대사 요소 조회](../../../src/scenes/BakeryScene.jsx#L178) |
-| `gpt-script` | [ChatGPTScene.jsx, 대사 요소 조회](../../../src/scenes/ChatGPTScene.jsx#L183) |
-| `mail-script` | [MailScene.jsx, 대사 요소 조회](../../../src/scenes/MailScene.jsx#L139) |
-| `house-script` | [EscalatorScene.jsx, 대사 요소 조회](../../../src/scenes/EscalatorScene.jsx#L77) |
-
-- [ ] [NomoneyScene.jsx, `gifOverlay2` 조회](../../../src/scenes/NomoneyScene.jsx#L120)는 대상 요소가 어디서 만들어지는지 먼저 확인한다. 현재 저장소에서 확인한 것은 조회 코드다. 실제 화면에서 쓰는 오버레이로 확인되면 표시 상태와 3초 타이머를 같은 방식으로 옮긴다.
-- [ ] **완료 기준** 가까이 가면 대사가 보이고, 물러나거나 연출이 시작되면 사라진다. 같은 거리 범위에 머무는 동안 표시 상태 업데이트는 한 번만 발생한다. 해당 장면의 카메라·이동·배경음악 연출도 끝까지 재생한다.
+- [x] `gifOverlay2`는 [NomoneyScene.jsx](../../../src/scenes/NomoneyScene.jsx)에 조회 코드만 있고 활성 HTML 요소는 없다.
+- **완료 기준** 가까이 가면 자막이 보이고, 물러나거나 연출이 시작되면 사라진다. 표시 상태가 바뀌는 순간에만 앱 상태를 갱신한다. 해당 장면의 카메라·이동·배경음악 연출도 끝까지 재생한다.
 
 ## 5. 알바 포스터는 선택 상태 하나로 표시하기
 

@@ -5,9 +5,8 @@ import StartScreen from "./components/StartScreen";
 import StartGuide from "./components/StartGuide";
 import SoundControls from "./components/SoundControls";
 import ScenePrompt from "./components/ScenePrompt";
+import { scenePrompts, type ScenePromptId } from "./scenePrompts";
 import { getAssetUrl } from "./utils/assetUrl";
-
-const CAFE_PROMPT_URL = getAssetUrl("/assets/images/cafe_script.png");
 
 type GuideStep = "hidden" | "preparing" | 1 | 2 | "completed";
 
@@ -26,7 +25,9 @@ export default function AppWithStartScreen() {
     undefined,
   );
   const [soundEnabled, setSoundEnabled] = useState(true);
-  const [cafePromptVisible, setCafePromptVisible] = useState(false);
+  const [visiblePrompts, setVisiblePrompts] = useState<
+    Partial<Record<ScenePromptId, boolean>>
+  >({});
   const bgAudioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
@@ -81,6 +82,14 @@ export default function AppWithStartScreen() {
     guideTimerRef.current = setTimeout(() => setGuideStep(1), 2000);
   }, []);
 
+  /** 각각의 장면이 보낸 표시 상태를 저장해 HTML 자막을 갱신한다. */
+  const handlePromptVisibilityChange = useCallback(
+    (id: ScenePromptId, visible: boolean) => {
+      setVisiblePrompts((previous) => ({ ...previous, [id]: visible }));
+    },
+    [],
+  );
+
   /** 첫 안내를 넘기거나 마지막 안내를 닫고 소리 버튼을 표시한다. */
   const handleGuideNext = () => {
     if (guideStep === 1) {
@@ -113,7 +122,7 @@ export default function AppWithStartScreen() {
           destination={destination}
           setDestination={setDestination}
           onPlayerArrived={handlePlayerArrived}
-          onCafePromptVisibilityChange={setCafePromptVisible}
+          onPromptVisibilityChange={handlePromptVisibilityChange}
         />
       </div>
       {showStartScreen && (
@@ -131,11 +140,14 @@ export default function AppWithStartScreen() {
           onToggle={() => setSoundEnabled((enabled) => !enabled)}
         />
       )}
-      <ScenePrompt
-        src={CAFE_PROMPT_URL}
-        alt="카페 자막"
-        visible={cafePromptVisible}
-      />
+      {scenePrompts.map(({ id, src, alt }) => (
+        <ScenePrompt
+          key={id}
+          src={src}
+          alt={alt}
+          visible={visiblePrompts[id] ?? false}
+        />
+      ))}
     </>
   );
 }

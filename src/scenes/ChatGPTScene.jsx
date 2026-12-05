@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { gsap } from "gsap";
 import { ChatGPT } from "../components/ChatGPT";
 import { useSpotTexture } from "../hooks/useSceneTexture";
+import { useScenePrompt } from "../hooks/useScenePrompt";
 import ManualAudioPlayer from "../utils/ManualAudioPlayer";
 import { getAssetUrl } from "../utils/assetUrl";
 
@@ -28,7 +29,9 @@ export default function ChatGPTScene({
   animateCamera,
   restoreMainCamera,
   setInitialCameraPose,
+  onPromptVisibilityChange,
 }) {
+  const setPromptVisible = useScenePrompt("gpt", onPromptVisibilityChange);
   const group = useRef();
   const gamzaRef = useRef();
 
@@ -180,15 +183,9 @@ export default function ChatGPTScene({
         new Vector3(ChatGPTSpotMeshPosition.x, 0, ChatGPTSpotMeshPosition.z),
       );
 
-      const gptScript = document.getElementById("gpt-script");
-      gptScript.style.display = "none";
-
-      if (dist < 25 && !triggered) {
-        gptScript.style.display = "block";
-      }
+      setPromptVisible(dist >= 3 && dist < 25);
 
       if (dist < 3) {
-        gptScript.style.display = "none";
         bbongAudioRef.current?.play();
 
         setTriggered(true);

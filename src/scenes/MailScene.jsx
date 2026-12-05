@@ -5,6 +5,7 @@ import { Vector3 } from "three";
 import * as THREE from "three";
 import { gsap } from "gsap";
 import { useSpotTexture } from "../hooks/useSceneTexture";
+import { useScenePrompt } from "../hooks/useScenePrompt";
 import { Html } from "@react-three/drei";
 
 import { MailBox } from "../components/MailBox";
@@ -26,7 +27,9 @@ export default function MailScene({
   playerRef, // 감자 모델 참조
   setCameraTarget, // 카메라가 다시 따라가야 할 타겟
   setDisableMovement,
+  onPromptVisibilityChange,
 }) {
+  const setPromptVisible = useScenePrompt("mail", onPromptVisibilityChange);
   const group = useRef();
   const [triggered, setTriggered] = useState(false); // 씬 시작됐는지 여부
 
@@ -136,16 +139,9 @@ export default function MailScene({
       );
       const dist = playerPosXZ.distanceTo(spotPosXZ);
 
-      const mailScript = document.getElementById("mail-script");
-      mailScript.style.display = "none";
-
-      if (dist < 15 && !triggered) {
-        mailScript.style.display = "block";
-      }
+      setPromptVisible(dist >= 1.5 && dist < 15);
       // 일정 거리 이내에 도달하면 이벤트 트리거
       if (dist < 1.5) {
-        mailScript.style.display = "none";
-
         bbongAudioRef.current?.play();
 
         setTriggered(true);
