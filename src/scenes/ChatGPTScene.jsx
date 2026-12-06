@@ -20,6 +20,7 @@ const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
 
 /** GPT 상담 장면의 모델·카메라·이미지·오디오 진행을 제어한다. */
 export default function ChatGPTScene({
+  onBackgroundMusicChange,
   playerRef,
   setCameraTarget,
   setDisableMovement,
@@ -44,7 +45,6 @@ export default function ChatGPTScene({
 
   const { scene } = useThree();
   const chatGptSpotRef = useRef();
-  const bgAudio = document.getElementById("bg-audio");
   const gptAudioRef = useRef();
 
   const bbongAudioRef = useRef();
@@ -129,7 +129,7 @@ export default function ChatGPTScene({
     setTimeout(() => setCloudPosition(null), 1500);
   };
 
-  // 씬 완료
+  /** 장면을 마치고 플레이어와 배경음악을 복귀시킨다. */
   const restorePlayerAfterChatGPT = () => {
     if (chatGptFinished) {
       // ✅ 감자만 scale 줄이기
@@ -165,7 +165,7 @@ export default function ChatGPTScene({
       setDisableMovement(false);
 
       gptAudioRef.current?.stop();
-      if (bgAudio) bgAudio.play(); //📢
+      onBackgroundMusicChange({ type: "play-main" });
 
       setCameraTarget(new Vector3(87.5, 0, 3));
     }
@@ -191,7 +191,7 @@ export default function ChatGPTScene({
         setTriggered(true);
         disappearPlayer(playerRef);
         setDisableMovement(true);
-        if (bgAudio) bgAudio.pause();
+        onBackgroundMusicChange({ type: "pause-main" });
 
         setTimeout(() => {
           gptAudioRef.current?.play();

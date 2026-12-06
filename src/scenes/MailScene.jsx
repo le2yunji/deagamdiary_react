@@ -24,6 +24,7 @@ const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
 
 /** 우편 장면의 모델·카메라·축하 이미지·오디오 진행을 제어한다. */
 export default function MailScene({
+  onBackgroundMusicChange,
   playerRef, // 감자 모델 참조
   setCameraTarget, // 카메라가 다시 따라가야 할 타겟
   setDisableMovement,
@@ -49,8 +50,6 @@ export default function MailScene({
   const mailSpotRef = useRef();
 
   const [cloudPosition, setCloudPosition] = useState(null);
-  const bgAudio = document.getElementById("bg-audio");
-  const gotoendAudio = document.getElementById("bg-audio2");
 
   const mailAudioRef = useRef();
   const bbongAudioRef = useRef();
@@ -97,7 +96,7 @@ export default function MailScene({
     setTimeout(() => setCloudPosition(null), 1500);
   };
 
-  // 알바 구하기 이벤트 완료 후 감자 복귀
+  /** 우편함 연출을 마치고 플레이어를 복귀시키며 엔딩용 배경음악을 시작한다. */
   const restorePlayerAfterMail = () => {
     gsap.to(camera, {
       duration: 1,
@@ -115,8 +114,7 @@ export default function MailScene({
     // 카메라가 다시 감자를 따라가도록 플레이어 타겟 위치 설정
     setCameraTarget(new Vector3(99, 0, 25));
     setDisableMovement(false);
-    if (bgAudio) bgAudio.pause(); //📢
-    if (gotoendAudio) gotoendAudio.play(); //📢
+    onBackgroundMusicChange({ type: "play-ending-track" });
   };
 
   // 🎮 매 프레임마다 실행

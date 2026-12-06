@@ -21,6 +21,7 @@ const BBONG_AUDIO_URL = getAssetUrl('/assets/audio/bbong.mp3');
 
 /** 지하철 장면의 모델·카메라·이미지·오디오 진행을 제어한다. */
 export default function MetroScene({
+  onBackgroundMusicChange,
   playerRef,
   setDisableMovement,
   setCameraTarget,
@@ -40,7 +41,6 @@ export default function MetroScene({
   const [actions, setActions] = useState(null);
   const [triggered, setTriggered] = useState(false);
   const { scene, camera } = useThree();
-  const bgAudio = document.getElementById("bg-audio");
   const metroAudioRef = useRef();
 
   const bbongAudioRef = useRef();
@@ -90,13 +90,13 @@ export default function MetroScene({
   }, []);
 
 
-  // ✅ 씬 복귀
+  /** 장면을 마치고 플레이어와 배경음악을 복귀시킨다. */
   const restorePlayerAfterMetro = () => {
     playerRef.current.visible = true;
     playerRef.current.position.set(6.7, 0.3, -93);
     playerRef.current.scale.set(0.3, 0.3, 0.3);
     metroAudioRef.current?.stop();
-    if (bgAudio) bgAudio.play(); //📢
+    onBackgroundMusicChange({ type: "play-main" });
 
     // appearPlayer(playerRef, 0.8);
     setDisableMovement(false);
@@ -130,7 +130,7 @@ export default function MetroScene({
       const dist = playerPosXZ.distanceTo(spotPosXZ);
 
       if (dist < 1.5) {
-        if (bgAudio) bgAudio.pause(); //📢
+        onBackgroundMusicChange({ type: "pause-main" });
         metroAudioRef.current?.play();
         bbongAudioRef.current?.play()
 

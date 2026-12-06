@@ -14,6 +14,12 @@ import { getAssetUrl } from "./utils/assetUrl";
 
 type GuideStep = "hidden" | "preparing" | 1 | 2 | "completed";
 
+type BackgroundMusicAction =
+  | { type: "play-main"; volume?: number }
+  | { type: "pause-main" }
+  | { type: "set-main-volume"; volume: number }
+  | { type: "play-ending-track" };
+
 type PlayerHandle = Pick<THREE.Object3D, "position" | "scale" | "visible"> & {
   animations: Partial<Record<string, THREE.AnimationAction | null>> | null;
 };
@@ -75,20 +81,46 @@ export default function AppWithStartScreen() {
     audio.currentTime = 0;
   };
 
+  /** 장면이 원하는 배경음악 동작을 앱의 오디오 요소에 적용한다. */
+  const handleBackgroundMusicChange = useCallback(
+    (action: BackgroundMusicAction) => {
+      const audio = bgAudioRef.current;
+
+      switch (action.type) {
+        case "play-main":
+          if (!audio) return;
+          if (action.volume !== undefined) audio.volume = action.volume;
+          void audio.play().catch((error) => {
+            console.warn("Background audio playback failed:", error);
+          });
+          return;
+
+        case "pause-main":
+          audio?.pause();
+          return;
+
+        case "set-main-volume":
+          if (audio) audio.volume = action.volume;
+          return;
+
+        case "play-ending-track":
+          audio?.pause();
+          void endingAudioRef.current?.play().catch((error) => {
+            console.warn("Ending BGM playback failed:", error);
+          });
+          return;
+      }
+    },
+    [],
+  );
+
   /** 시작 화면을 닫고 감자를 첫 목적지로 이동시킨다. */
   const handleEnter = () => {
     setShowStartScreen(false);
     setLockCamera(true);
     setDestination(new THREE.Vector3(8, 0, -112));
 
-    const bgAudio = bgAudioRef.current;
-
-    if (bgAudio) {
-      bgAudio.volume = 0.2;
-      void bgAudio.play().catch((error) => {
-        console.warn("Background audio playback failed:", error);
-      });
-    }
+    handleBackgroundMusicChange({ type: "play-main", volume: 0.2 });
   };
 
   /** 첫 목적지에 도착하면 카메라 잠금을 풀고 2초 뒤 안내를 연다. */
@@ -135,14 +167,12 @@ export default function AppWithStartScreen() {
   return (
     <>
       <audio
-        id="bg-audio"
         ref={bgAudioRef}
         src={getAssetUrl("/assets/audio/ending_bgm.mp3")}
         loop
         muted={!soundEnabled}
       />
       <audio
-        id="bg-audio2"
         ref={endingAudioRef}
         src={getAssetUrl("/assets/audio/gotoend.mp3")}
         loop
@@ -162,6 +192,7 @@ export default function AppWithStartScreen() {
           onSelectAlbaPoster={handleSelectAlbaPoster}
           onAlbaPostersActiveChange={handleAlbaPostersActiveChange}
           onEndingStart={handleEndingStart}
+          onBackgroundMusicChange={handleBackgroundMusicChange}
         />
       </div>
       {showStartScreen && (
