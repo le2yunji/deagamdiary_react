@@ -15,6 +15,7 @@ import {
   disappearPlayer,
   appearPlayer,
 } from '../utils/Common';
+import { useSceneControls } from "../sceneControls";
 
 const NOMONEY_TRIGGER_URL = getAssetUrl('/assets/images/noMoneyTrigger.png');
 const NOMONEY_ZZAL_URL = getAssetUrl('/assets/images/nomoney_zzal.png');
@@ -28,16 +29,16 @@ const BBONG_AUDIO_URL = getAssetUrl('/assets/audio/bbong.mp3');
 export default function NomoneyScene({
   onBackgroundMusicChange,
   playerRef,
-  setCameraTarget,
-  setDisableMovement,
-  setCameraActive,
-  setUseSceneCamera,
-  activateSceneCamera,
-  animateCamera,
-  restoreMainCamera,
-  setInitialCameraPose,
   onPromptVisibilityChange,
 }) {
+  const {
+    setCameraTarget,
+    setDisableMovement,
+    activateSceneCamera,
+    animateCamera,
+    restoreMainCamera,
+    setInitialCameraPose,
+  } = useSceneControls();
   const setPromptVisible = useScenePrompt('nomoney', onPromptVisibilityChange);
   const group = useRef();
 
@@ -202,7 +203,7 @@ const nomneyZzal = useRef();
         setTimeout(() => {
           // 카메라 설정
 
-          activateSceneCamera(setCameraActive, setUseSceneCamera);
+          activateSceneCamera();
 
           setInitialCameraPose({
             position: [-90, 12, -1.5],
@@ -275,7 +276,7 @@ const nomneyZzal = useRef();
             duration: 0.3,
             ease: "expo.inOut"
           })
-          restoreMainCamera(setCameraActive, setUseSceneCamera);
+          restoreMainCamera();
 
         }, 11000);
 

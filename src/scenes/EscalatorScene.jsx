@@ -11,6 +11,7 @@ import ManualAudioPlayer from "../utils/ManualAudioPlayer";
 import { getAssetUrl } from "../utils/assetUrl";
 
 import { disappearPlayer } from "../utils/Common";
+import { useSceneControls } from "../sceneControls";
 
 const HOUSE_TRIGGER_URL = getAssetUrl("/assets/images/houseTrigger.png");
 const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
@@ -18,15 +19,15 @@ const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
 /** 에스컬레이터의 3D 연출을 시작하고 앱에 엔딩 시작을 알린다. */
 export default function EscalatorScene({
   playerRef,
-  setDisableMovement,
-  setCameraActive,
-  setUseSceneCamera,
-  activateSceneCamera,
-  animateCamera,
-  setInitialCameraPose,
   onPromptVisibilityChange,
   onEndingStart,
 }) {
+  const {
+    setDisableMovement,
+    activateSceneCamera,
+    animateCamera,
+    setInitialCameraPose,
+  } = useSceneControls();
   const setPromptVisible = useScenePrompt("house", onPromptVisibilityChange);
   const group = useRef();
   const gamzaRef = useRef();
@@ -120,7 +121,7 @@ export default function EscalatorScene({
         }, 2500);
 
         setTimeout(() => {
-          activateSceneCamera(setCameraActive, setUseSceneCamera);
+          activateSceneCamera();
 
           setInitialCameraPose({
             position: [28, 10, 150],

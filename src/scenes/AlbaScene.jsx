@@ -14,6 +14,7 @@ import ManualAudioPlayer from "../utils/ManualAudioPlayer";
 import { getAssetUrl } from "../utils/assetUrl";
 
 import { disappearPlayer, appearPlayer } from "../utils/Common";
+import { useSceneControls } from "../sceneControls";
 
 const ALBA_TRIGGER_URL = getAssetUrl("/assets/images/albaTrigger.png");
 const TULIP_URL = getAssetUrl("/assets/images/tulip.webp");
@@ -27,20 +28,20 @@ const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
 export default function AlbaScene({
   onBackgroundMusicChange,
   playerRef,
-  setCameraTarget,
-  setCameraActive,
-  setUseSceneCamera,
-  setDisableMovement,
-  activateSceneCamera,
-  animateCamera,
-  restoreMainCamera,
-  setInitialCameraPose,
   onPromptVisibilityChange,
   postersActive,
   selectedPoster,
   onSelectPoster,
   onPostersActiveChange,
 }) {
+  const {
+    setCameraTarget,
+    setDisableMovement,
+    activateSceneCamera,
+    animateCamera,
+    restoreMainCamera,
+    setInitialCameraPose,
+  } = useSceneControls();
   const setPromptVisible = useScenePrompt("alba", onPromptVisibilityChange);
   const group = useRef();
   const albaGamzaRef = useRef();
@@ -272,7 +273,7 @@ export default function AlbaScene({
         if (albaSpotRef.current) albaSpotRef.current.visible = false;
 
         // 💡 카메라 전환 (씬 전용 카메라 활성화)
-        activateSceneCamera(setCameraActive, setUseSceneCamera);
+        activateSceneCamera();
 
         setInitialCameraPose({
           position: [-25, 7, -9],
@@ -315,7 +316,7 @@ export default function AlbaScene({
           }
           timers.restorePlayer = setTimeout(() => {
             onPostersActiveChange(false);
-            restoreMainCamera(setCameraActive, setUseSceneCamera);
+            restoreMainCamera();
             restorePlayerAfterAlba();
           }, 1000);
         }, 25000);

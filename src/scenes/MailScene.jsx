@@ -15,6 +15,7 @@ import ManualAudioPlayer from "../utils/ManualAudioPlayer";
 import { getAssetUrl } from "../utils/assetUrl";
 
 import { returnCameraY, disappearPlayer, appearPlayer } from "../utils/Common";
+import { useSceneControls } from "../sceneControls";
 
 const MAIL_TRIGGER_URL = getAssetUrl("/assets/images/mailTrigger.png");
 const MAIL_ZZAL_URL = getAssetUrl("/assets/images/mail_zzal.png");
@@ -26,10 +27,9 @@ const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
 export default function MailScene({
   onBackgroundMusicChange,
   playerRef, // 감자 모델 참조
-  setCameraTarget, // 카메라가 다시 따라가야 할 타겟
-  setDisableMovement,
   onPromptVisibilityChange,
 }) {
+  const { setCameraTarget, setDisableMovement } = useSceneControls();
   const setPromptVisible = useScenePrompt("mail", onPromptVisibilityChange);
   const group = useRef();
   const [triggered, setTriggered] = useState(false); // 씬 시작됐는지 여부

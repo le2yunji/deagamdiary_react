@@ -14,6 +14,7 @@ import ManualAudioPlayer from "../utils/ManualAudioPlayer";
 import { getAssetUrl } from "../utils/assetUrl";
 
 import { disappearPlayer, appearPlayer } from "../utils/Common";
+import { useSceneControls } from "../sceneControls";
 
 const BAKERY_TRIGGER_URL = getAssetUrl("/assets/images/bakeryTrigger.png");
 const BAKERY_ZZAL_URL = getAssetUrl("/assets/images/bakery_zzal.png");
@@ -29,16 +30,16 @@ export default function BakeryScene({
   onBackgroundMusicChange,
   guideCompleted,
   playerRef,
-  setDisableMovement,
-  setCameraTarget,
-  setCameraActive,
-  setUseSceneCamera,
-  activateSceneCamera,
-  animateCamera,
-  restoreMainCamera,
-  setInitialCameraPose,
   onPromptVisibilityChange,
 }) {
+  const {
+    setCameraTarget,
+    setDisableMovement,
+    activateSceneCamera,
+    animateCamera,
+    restoreMainCamera,
+    setInitialCameraPose,
+  } = useSceneControls();
   const setPromptVisible = useScenePrompt("bakery", onPromptVisibilityChange);
   const group = useRef();
   const { scene } = useThree();
@@ -206,7 +207,7 @@ export default function BakeryScene({
         bakeryAudioRef.current?.play();
 
         setTimeout(() => {
-          activateSceneCamera(setCameraActive, setUseSceneCamera);
+          activateSceneCamera();
 
           setInitialCameraPose({
             position: [30, 8, -30],
@@ -300,7 +301,7 @@ export default function BakeryScene({
         }, 30000);
 
         setTimeout(() => {
-          restoreMainCamera(setCameraActive, setUseSceneCamera);
+          restoreMainCamera();
           restorePlayerAfterBakery();
         }, 35000);
       } else {
