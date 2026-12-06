@@ -13,6 +13,7 @@ import {
   disappearPlayer,
   returnCameraY,
 } from '../utils/Common';
+import { useSceneControls } from "../sceneControls";
 
 const METRO_TRIGGER_URL = getAssetUrl('/assets/images/metroTrigger.png');
 const METRO_ZZAL_URL = getAssetUrl('/assets/images/metro_zzal.png');
@@ -23,15 +24,15 @@ const BBONG_AUDIO_URL = getAssetUrl('/assets/audio/bbong.mp3');
 export default function MetroScene({
   onBackgroundMusicChange,
   playerRef,
-  setDisableMovement,
-  setCameraTarget,
-  setCameraActive,
-  setUseSceneCamera,
-  activateSceneCamera,
-  animateCamera,
-  restoreMainCamera,
-  setInitialCameraPose
 }) {
+  const {
+    setCameraTarget,
+    setDisableMovement,
+    activateSceneCamera,
+    animateCamera,
+    restoreMainCamera,
+    setInitialCameraPose,
+  } = useSceneControls();
   const group = useRef();
   const metroSpotRef = useRef();
   const lightRef = useRef();
@@ -147,7 +148,7 @@ export default function MetroScene({
         }, 1000);
 
         setTimeout(() => {
-          activateSceneCamera(setCameraActive, setUseSceneCamera);
+          activateSceneCamera();
 
           setInitialCameraPose({
             position: [2, 10, -65],
@@ -158,7 +159,6 @@ export default function MetroScene({
         }, 300)
       
         setTimeout(() => {
-          // activateSceneCamera(setCameraActive, setUseSceneCamera);
 
           setInitialCameraPose({
             position: [-28, 10, -124],
@@ -188,7 +188,7 @@ export default function MetroScene({
     
         setTimeout(() => {
           if (!hasRestoredRef.current) {
-            restoreMainCamera(setCameraActive, setUseSceneCamera);
+            restoreMainCamera();
             restorePlayerAfterMetro();
             hasRestoredRef.current = true;
           }

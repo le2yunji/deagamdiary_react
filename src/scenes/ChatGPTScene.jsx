@@ -11,6 +11,7 @@ import ManualAudioPlayer from "../utils/ManualAudioPlayer";
 import { getAssetUrl } from "../utils/assetUrl";
 
 import { disappearPlayer, appearPlayer } from "../utils/Common";
+import { useSceneControls } from "../sceneControls";
 
 const GPT_TRIGGER_URL = getAssetUrl("/assets/images/gptTrigger.png");
 const GPT_ZZAL_URL = getAssetUrl("/assets/images/gpt_zzal.png");
@@ -22,16 +23,16 @@ const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
 export default function ChatGPTScene({
   onBackgroundMusicChange,
   playerRef,
-  setCameraTarget,
-  setDisableMovement,
-  setCameraActive,
-  setUseSceneCamera,
-  activateSceneCamera,
-  animateCamera,
-  restoreMainCamera,
-  setInitialCameraPose,
   onPromptVisibilityChange,
 }) {
+  const {
+    setCameraTarget,
+    setDisableMovement,
+    activateSceneCamera,
+    animateCamera,
+    restoreMainCamera,
+    setInitialCameraPose,
+  } = useSceneControls();
   const setPromptVisible = useScenePrompt("gpt", onPromptVisibilityChange);
   const group = useRef();
   const gamzaRef = useRef();
@@ -159,7 +160,7 @@ export default function ChatGPTScene({
 
         playerRef.current.scale.set(0.3, 0.3, 0.3);
         appearPlayer(playerRef, 1.2);
-        restoreMainCamera(setCameraActive, setUseSceneCamera);
+        restoreMainCamera();
       }, 1000);
 
       setDisableMovement(false);
@@ -202,7 +203,7 @@ export default function ChatGPTScene({
         if (chatGptSpotRef.current) chatGptSpotRef.current.visible = false;
 
         // 💡 카메라 전환 (씬 전용 카메라 활성화)
-        activateSceneCamera(setCameraActive, setUseSceneCamera);
+        activateSceneCamera();
 
         setInitialCameraPose({
           position: [93, 12, 10],

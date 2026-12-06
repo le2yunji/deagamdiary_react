@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import { OrthographicCamera } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 
@@ -7,6 +7,7 @@ import Ground from "./components/Ground";
 import PlayerController from "./components/PlayerController";
 import SceneCameraManager from "./components/SceneCameraManager";
 import useCameraSwitcher from "./hooks/useCameraSwitcher";
+import { SceneControlsContext } from "./sceneControls";
 
 import {
   AlbaScene,
@@ -38,8 +39,6 @@ export default function SceneContent({
 }) {
   const [disableMovement, setDisableMovement] = useState(false);
   const cameraRef = useRef();
-  const [useSceneCamera, setUseSceneCamera] = useState(false);
-  const [, setCameraActive] = useState(true);
   const { scene } = useThree();
 
   const directionalLightRef = useRef();
@@ -47,17 +46,37 @@ export default function SceneContent({
 
   const {
     sceneCameraRef,
+    isSceneCameraActive,
     activateSceneCamera,
     restoreMainCamera,
     animateCamera,
     setInitialCameraPose,
   } = useCameraSwitcher();
 
+  const sceneControls = useMemo(
+    () => ({
+      setCameraTarget: setDestination,
+      setDisableMovement,
+      activateSceneCamera,
+      restoreMainCamera,
+      animateCamera,
+      setInitialCameraPose,
+    }),
+    [
+      setDestination,
+      setDisableMovement,
+      activateSceneCamera,
+      restoreMainCamera,
+      animateCamera,
+      setInitialCameraPose,
+    ],
+  );
+
   const hasArrived = useRef(false);
 
   useEffect(() => {
     if (!lockCamera) return;
-    activateSceneCamera(setCameraActive, setUseSceneCamera);
+    activateSceneCamera();
 
     setInitialCameraPose({
       position: [12.3, 12.9, -90.5],
@@ -68,7 +87,7 @@ export default function SceneContent({
 
   useEffect(() => {
     if (!guideCompleted || !hasArrived.current) return;
-    restoreMainCamera(setCameraActive, setUseSceneCamera);
+    restoreMainCamera();
   }, [guideCompleted, restoreMainCamera]);
 
   // 감자가 목적지에 도달하면 콜백 실행
@@ -148,7 +167,7 @@ export default function SceneContent({
   });
 
   return (
-    <>
+    <SceneControlsContext.Provider value={sceneControls}>
       {/* 메인 카메라 */}
       <SceneCameraManager
         position={[1, 5, 5]}
@@ -161,7 +180,7 @@ export default function SceneContent({
       {/* 씬 카메라 */}
       <OrthographicCamera
         ref={sceneCameraRef}
-        makeDefault={useSceneCamera} // 상태에 따라 전환
+        makeDefault={isSceneCameraActive}
         zoom={40}
         near={0.1}
         far={100}
@@ -200,27 +219,11 @@ export default function SceneContent({
       <MetroScene
         onBackgroundMusicChange={onBackgroundMusicChange}
         playerRef={playerRef}
-        setCameraTarget={(pos) => setDestination(pos)}
-        setDisableMovement={setDisableMovement}
-        setUseSceneCamera={setUseSceneCamera}
-        setCameraActive={setCameraActive}
-        activateSceneCamera={activateSceneCamera}
-        restoreMainCamera={restoreMainCamera}
-        animateCamera={animateCamera}
-        setInitialCameraPose={setInitialCameraPose}
       />
 
       <CafeScene
         onBackgroundMusicChange={onBackgroundMusicChange}
         playerRef={playerRef}
-        setCameraTarget={(pos) => setDestination(pos)}
-        setDisableMovement={setDisableMovement}
-        setUseSceneCamera={setUseSceneCamera}
-        setCameraActive={setCameraActive}
-        activateSceneCamera={activateSceneCamera}
-        restoreMainCamera={restoreMainCamera}
-        animateCamera={animateCamera}
-        setInitialCameraPose={setInitialCameraPose}
         onPromptVisibilityChange={onPromptVisibilityChange}
       />
 
@@ -228,28 +231,12 @@ export default function SceneContent({
         onBackgroundMusicChange={onBackgroundMusicChange}
         onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
-        setCameraTarget={(pos) => setDestination(pos)}
-        setDisableMovement={setDisableMovement}
-        setUseSceneCamera={setUseSceneCamera}
-        setCameraActive={setCameraActive}
-        activateSceneCamera={activateSceneCamera}
-        restoreMainCamera={restoreMainCamera}
-        animateCamera={animateCamera}
-        setInitialCameraPose={setInitialCameraPose}
       />
 
       <NomoneyScene
         onBackgroundMusicChange={onBackgroundMusicChange}
         onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
-        setCameraTarget={(pos) => setDestination(pos)}
-        setDisableMovement={setDisableMovement}
-        setUseSceneCamera={setUseSceneCamera}
-        setCameraActive={setCameraActive}
-        activateSceneCamera={activateSceneCamera}
-        restoreMainCamera={restoreMainCamera}
-        animateCamera={animateCamera}
-        setInitialCameraPose={setInitialCameraPose}
       />
 
       <AlbaScene
@@ -260,14 +247,6 @@ export default function SceneContent({
         onSelectPoster={onSelectAlbaPoster}
         onPostersActiveChange={onAlbaPostersActiveChange}
         playerRef={playerRef}
-        setCameraTarget={(pos) => setDestination(pos)}
-        setDisableMovement={setDisableMovement}
-        setUseSceneCamera={setUseSceneCamera}
-        setCameraActive={setCameraActive}
-        activateSceneCamera={activateSceneCamera}
-        restoreMainCamera={restoreMainCamera}
-        animateCamera={animateCamera}
-        setInitialCameraPose={setInitialCameraPose}
       />
 
       <BakeryScene
@@ -275,49 +254,25 @@ export default function SceneContent({
         onPromptVisibilityChange={onPromptVisibilityChange}
         guideCompleted={guideCompleted}
         playerRef={playerRef}
-        setCameraTarget={(pos) => setDestination(pos)}
-        setDisableMovement={setDisableMovement}
-        setUseSceneCamera={setUseSceneCamera}
-        setCameraActive={setCameraActive}
-        activateSceneCamera={activateSceneCamera}
-        restoreMainCamera={restoreMainCamera}
-        animateCamera={animateCamera}
-        setInitialCameraPose={setInitialCameraPose}
       />
 
       <ChatGPTScene
         onBackgroundMusicChange={onBackgroundMusicChange}
         onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
-        setCameraTarget={(pos) => setDestination(pos)}
-        setDisableMovement={setDisableMovement}
-        setUseSceneCamera={setUseSceneCamera}
-        setCameraActive={setCameraActive}
-        activateSceneCamera={activateSceneCamera}
-        restoreMainCamera={restoreMainCamera}
-        animateCamera={animateCamera}
-        setInitialCameraPose={setInitialCameraPose}
       />
 
       <MailScene
         onBackgroundMusicChange={onBackgroundMusicChange}
         onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
-        setCameraTarget={(pos) => setDestination(pos)}
-        setDisableMovement={setDisableMovement}
       />
 
       <EscalatorScene
         onEndingStart={onEndingStart}
         onPromptVisibilityChange={onPromptVisibilityChange}
         playerRef={playerRef}
-        setDisableMovement={setDisableMovement}
-        setUseSceneCamera={setUseSceneCamera}
-        setCameraActive={setCameraActive}
-        activateSceneCamera={activateSceneCamera}
-        animateCamera={animateCamera}
-        setInitialCameraPose={setInitialCameraPose}
       />
-    </>
+    </SceneControlsContext.Provider>
   );
 }

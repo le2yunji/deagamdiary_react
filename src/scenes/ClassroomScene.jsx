@@ -20,6 +20,7 @@ import { Onion } from "../components/Onion";
 import { ClassroomGamza } from "../components/ClassroomGamza";
 import ManualAudioPlayer from "../utils/ManualAudioPlayer";
 import { getAssetUrl } from "../utils/assetUrl";
+import { useSceneControls } from "../sceneControls";
 
 const slidePaths = [
   getAssetUrl("/assets/images/ppt1.webp"),
@@ -51,16 +52,16 @@ const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
 export default function ClassroomScene({
   onBackgroundMusicChange,
   playerRef,
-  setDisableMovement,
-  setCameraTarget,
-  setCameraActive,
-  setUseSceneCamera,
-  activateSceneCamera,
-  animateCamera,
-  restoreMainCamera,
-  setInitialCameraPose,
   onPromptVisibilityChange,
 }) {
+  const {
+    setCameraTarget,
+    setDisableMovement,
+    activateSceneCamera,
+    animateCamera,
+    restoreMainCamera,
+    setInitialCameraPose,
+  } = useSceneControls();
   const setPromptVisible = useScenePrompt("classroom", onPromptVisibilityChange);
   const { scene } = useThree();
   const group = useRef();
@@ -392,7 +393,7 @@ export default function ClassroomScene({
     bbongAudioRef.current.stop();
     presentAudioRef.current.stop();
 
-    restoreMainCamera(setCameraActive, setUseSceneCamera);
+    restoreMainCamera();
     playerRef.current.visible = true;
 
     appearPlayer(playerRef, 1.2);
@@ -480,7 +481,7 @@ export default function ClassroomScene({
       animation.reset().play();
 
       setTimeout(() => {
-        activateSceneCamera(setCameraActive, setUseSceneCamera);
+        activateSceneCamera();
 
         setInitialCameraPose({
           position: [-95, 6, -60],

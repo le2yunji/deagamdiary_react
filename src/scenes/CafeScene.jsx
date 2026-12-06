@@ -22,6 +22,7 @@ import {
   disappearPlayer,
   appearPlayer,
 } from '../utils/Common';
+import { useSceneControls } from "../sceneControls";
 
 const CAFE_TRIGGER_URL = getAssetUrl('/assets/images/cafeTrigger.png');
 const CAFE_ZZAL_URL = getAssetUrl('/assets/images/cafe_zzal.png');
@@ -37,16 +38,16 @@ const CAFE_AUDIO_URL = getAssetUrl('/assets/audio/cafeScene.mp3');
 export default function CafeScene({
   onBackgroundMusicChange,
   playerRef,
-  setCameraTarget,
-  setDisableMovement,
-  setCameraActive,
-  setUseSceneCamera,
-  activateSceneCamera,
-  animateCamera,
-  restoreMainCamera,
-  setInitialCameraPose,
   onPromptVisibilityChange,
 }) {
+  const {
+    setCameraTarget,
+    setDisableMovement,
+    activateSceneCamera,
+    animateCamera,
+    restoreMainCamera,
+    setInitialCameraPose,
+  } = useSceneControls();
   const setPromptVisible = useScenePrompt('cafe', onPromptVisibilityChange);
   const group = useRef();
 
@@ -246,7 +247,7 @@ export default function CafeScene({
 
         setTimeout(() => {
           // 💡 카메라 전환 (씬 전용 카메라 활성화)
-          activateSceneCamera(setCameraActive, setUseSceneCamera);
+          activateSceneCamera();
 
           setInitialCameraPose({
             position: [-30, 12, -75],
@@ -285,7 +286,7 @@ export default function CafeScene({
 
           setTimeout(()=>{
             if (!hasRestoredRef.current) {
-              restoreMainCamera(setCameraActive, setUseSceneCamera);
+              restoreMainCamera();
               restorePlayerAfterCafe();
               hasRestoredRef.current = true;
             }
