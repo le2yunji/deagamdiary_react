@@ -16,6 +16,7 @@ import useKeyboardControls from "../hooks/useKeyboardControls";
 import * as THREE from "three";
 import { gsap } from "gsap";
 import { getAssetUrl } from "../utils/assetUrl";
+import { getPlayerMovementStep } from "../utils/playerMovement";
 
 const textureLoader = new TextureLoader();
 const WALK_SOUND_URL = getAssetUrl("/assets/audio/walk_sound.mp3");
@@ -26,7 +27,6 @@ const PlayerController = forwardRef(
   ({ destination, cameraRef, disableMovement = false, scene }, ref) => {
     const playerRef = useRef();
     const cameraOffset = new Vector3(1, 3, 5);
-    const speed = 0.25;
     const isMovingRef = useRef(false);
     const currentActionRef = useRef(null);
     const lastInputRef = useRef("none");
@@ -79,8 +79,11 @@ const PlayerController = forwardRef(
       }
     }, [destination]);
 
-    useFrame(() => {
+    useFrame((_, delta) => {
       if (!playerRef.current || !cameraRef.current) return;
+
+      const movementStep = getPlayerMovementStep(delta);
+      if (movementStep === 0) return;
 
       const player = playerRef.current;
       const playerPos = player.position;
@@ -97,7 +100,7 @@ const PlayerController = forwardRef(
       const hasMoved = moveVec.length() > 0;
 
       if (hasMoved) {
-        moveVec.normalize().multiplyScalar(speed);
+        moveVec.normalize().multiplyScalar(movementStep);
         playerPos.add(moveVec);
 
         playerPos.x = Math.max(-150, Math.min(150, playerPos.x));
@@ -122,12 +125,12 @@ const PlayerController = forwardRef(
           isMovingRef.current = false;
         } else {
           const angle = Math.atan2(dz, dx);
-          if (distance < speed) {
+          if (distance <= movementStep) {
             playerPos.x = destination.x;
             playerPos.z = destination.z;
           } else {
-            playerPos.x += Math.cos(angle) * speed;
-            playerPos.z += Math.sin(angle) * speed;
+            playerPos.x += Math.cos(angle) * movementStep;
+            playerPos.z += Math.sin(angle) * movementStep;
           }
           playerPos.x = Math.max(-150, Math.min(150, playerPos.x));
           playerPos.z = Math.max(-150, Math.min(150, playerPos.z));
