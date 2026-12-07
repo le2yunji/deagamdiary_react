@@ -335,30 +335,32 @@ export default function BakeryScene({
               }}
             />
           </Suspense>
+          <Suspense fallback={null}>
+            <BamGoguma
+              ref={bamGogumaRef}
+              position={[30.3, 0, -35.5]}
+              rotation={[0, THREE.MathUtils.degToRad(30), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ actions, mixer }) => {
+                bamGogumaActions.current = actions;
+                bamGogumaMixer.current = mixer;
+              }}
+            />
+          </Suspense>
+          <Suspense fallback={null}>
+            <BakeryGamza
+              ref={bakeryGamzaRef}
+              position={[30, 0, -38]}
+              rotation={[0, THREE.MathUtils.degToRad(45), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ actions, mixer }) => {
+                bakeryGamzaActions.current = actions;
+                bakeryGamzaMixer.current = mixer;
+              }}
+            />
+          </Suspense>
         </SceneModelBoundary>
       )}
-
-      <BamGoguma
-        ref={bamGogumaRef}
-        position={[30.3, 0, -35.5]}
-        rotation={[0, THREE.MathUtils.degToRad(30), 0]}
-        scale={[0, 0, 0]}
-        onLoaded={({ actions, mixer }: AnimatedSceneModel) => {
-          bamGogumaActions.current = actions;
-          bamGogumaMixer.current = mixer;
-        }}
-      />
-
-      <BakeryGamza
-        ref={bakeryGamzaRef}
-        position={[30, 0, -38]}
-        rotation={[0, THREE.MathUtils.degToRad(45), 0]}
-        scale={[0, 0, 0]}
-        onLoaded={({ actions, mixer }: AnimatedSceneModel) => {
-          bakeryGamzaActions.current = actions;
-          bakeryGamzaMixer.current = mixer;
-        }}
-      />
 
       <ManualAudioPlayer
         ref={bakeryAudioRef}

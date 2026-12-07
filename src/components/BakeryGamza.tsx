@@ -1,4 +1,3 @@
-// components/BakeryGamza.jsx
 import {
   useEffect,
   useRef,
@@ -9,27 +8,36 @@ import { useGLTF, useAnimations } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
 import { useGraph } from "@react-three/fiber";
+import type { SceneModelProps } from "../sceneModels";
 import { getAssetUrl } from "../utils/assetUrl";
 
 const BAKERY_GAMZA_MODEL_URL = getAssetUrl(
   "/assets/models/BakeryGamza-draco.glb",
 );
 
+type BakeryGamzaNodes = Record<string, THREE.Object3D> &
+  Record<"mesh_0" | `mesh_0_${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9}`, THREE.SkinnedMesh>;
+
 /** 베이커리 감자 GLB의 애니메이션과 외부 제어 ref를 연결한다. */
-export function BakeryGamza({ ref, onLoaded, ...props }) {
-  const group = useRef();
+export function BakeryGamza({ ref, onLoaded, ...props }: SceneModelProps) {
+  const group = useRef<THREE.Group>(null);
   const { scene, animations } = useGLTF(BAKERY_GAMZA_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
-  const { nodes, materials } = useGraph(clone);
+  const { nodes: graphNodes, materials } = useGraph(clone);
+  const nodes = graphNodes as BakeryGamzaNodes;
   const { actions, mixer } = useAnimations(animations, group);
 
-  useImperativeHandle(ref, () => group.current);
+  useImperativeHandle<THREE.Group | null, THREE.Group | null>(
+    ref,
+    () => group.current,
+  );
 
   // 외부에서 액션, mixer 접근 가능하게 전달 + 반복 없이 재생 설정
   useEffect(() => {
     if (onLoaded && group.current) {
       // 애니메이션 반복 없이 설정
       Object.values(actions).forEach((action) => {
+        if (!action) return;
         action.setLoop(THREE.LoopOnce, 1);
         action.clampWhenFinished = true;
       });
@@ -41,7 +49,7 @@ export function BakeryGamza({ ref, onLoaded, ...props }) {
   useEffect(() => {
     if (group.current) {
       group.current.traverse((child) => {
-        if (child.isMesh) child.castShadow = true;
+        if (child instanceof THREE.Mesh) child.castShadow = true;
       });
     }
   }, []);
@@ -156,5 +164,3 @@ export function BakeryGamza({ ref, onLoaded, ...props }) {
     </group>
   );
 }
-
-useGLTF.preload(BAKERY_GAMZA_MODEL_URL);
