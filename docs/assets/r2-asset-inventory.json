@@ -81,7 +81,7 @@
       "gitTracked": true,
       "references": [
         "src/scenes/AlbaScene.jsx",
-        "src/scenes/ChatGPTScene.jsx",
+        "src/scenes/ChatGPTScene.tsx",
         "src/scenes/ClassroomScene.tsx",
         "src/scenes/EscalatorScene.tsx",
         "src/scenes/MailScene.jsx",
@@ -177,7 +177,7 @@
       "size": 561756,
       "sha256": "825806f309dbdb3f1267ae8c3b9e6ebe5c23c1de99335213b5c74f6a95e4f759",
       "gitTracked": true,
-      "references": ["src/scenes/ChatGPTScene.jsx"]
+      "references": ["src/scenes/ChatGPTScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/mail.mp3",
@@ -497,7 +497,7 @@
       "size": 406197,
       "sha256": "c16f5ca5248c4d2bf56d846ce7b9d5a137b6c611bf0fecb97dd62a5457384c0f",
       "gitTracked": false,
-      "references": ["src/scenes/ChatGPTScene.jsx"]
+      "references": ["src/scenes/ChatGPTScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/gpt_script.png",
@@ -517,7 +517,7 @@
       "size": 201529,
       "sha256": "0f4a1a8ee78c8e2e4087b158099cbac88de2c2af48a01ae0deeeedb608ef952c",
       "gitTracked": false,
-      "references": ["src/scenes/ChatGPTScene.jsx"]
+      "references": ["src/scenes/ChatGPTScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/guide1.webp",
@@ -1087,7 +1087,7 @@
       "size": 3646708,
       "sha256": "a5950cd7c9c4c4acba6e016a379a573388d20a4b33cd75919a3843e256df38dc",
       "gitTracked": true,
-      "references": ["src/components/ChatGPT.jsx"]
+      "references": ["src/components/ChatGPT.tsx"]
     },
     {
       "sourcePath": "public/assets/video/ending.mp4",

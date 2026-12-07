@@ -128,7 +128,7 @@ useEffect(() => {
 | 노머니 | 3 이상 20 미만 | [NomoneyScene.jsx](../../../src/scenes/NomoneyScene.jsx) |
 | 알바 | 2 이상 15 미만 | [AlbaScene.jsx](../../../src/scenes/AlbaScene.jsx) |
 | 베이커리 | 3.5 이상 15 미만 | [BakeryScene.tsx](../../../src/scenes/BakeryScene.tsx) |
-| 지피티 | 3 이상 25 미만 | [ChatGPTScene.jsx](../../../src/scenes/ChatGPTScene.jsx) |
+| 지피티 | 3 이상 25 미만 | [ChatGPTScene.tsx](../../../src/scenes/ChatGPTScene.tsx) |
 | 메일 | 1.5 이상 15 미만 | [MailScene.jsx](../../../src/scenes/MailScene.jsx) |
 | 하우스 | 3.5 이상 50 미만 | [EscalatorScene.tsx](../../../src/scenes/EscalatorScene.tsx) |
 

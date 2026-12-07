@@ -3,49 +3,132 @@ import {
   useEffect,
   useMemo,
   useImperativeHandle,
+  type Ref,
 } from "react";
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
 import { useGraph } from "@react-three/fiber";
+import type { SceneModelProps } from "../sceneModels";
 import { getAssetUrl } from "../utils/assetUrl";
 
 const CHAT_GPT_MODEL_URL = getAssetUrl("/assets/models/gpt3.glb");
 
+type ChatGPTProps = SceneModelProps & {
+  gamzaRef?: Ref<THREE.Group>;
+};
+
+type MeshName =
+  | "GptBubble1"
+  | "GptBubble2"
+  | "Chair_Gamza"
+  | "Chair_GPT"
+  | "Cube015"
+  | "Cube016"
+  | "Cube017"
+  | "Cube018"
+  | "Cube019"
+  | "Cube020"
+  | "Cube021"
+  | "Cube022"
+  | "Cube023"
+  | "Cube024"
+  | "Cube025"
+  | "Cube026"
+  | "Cube027"
+  | "Monitor_Window"
+  | "Cube011"
+  | "Cube011_1"
+  | "Cube013"
+  | "Cube013_1"
+  | "Cube016_1"
+  | "Cube016_2"
+  | "Cube001_1"
+  | "Cube001_2"
+  | "Cube001_3"
+  | "Cube006_1"
+  | "Cube006_2"
+  | "Cube014"
+  | "Cube014_1"
+  | "Cube029_1"
+  | "Cube029_2"
+  | "Cube030"
+  | "Cube030_1"
+  | "Minitor_GPT"
+  | "Monitor_Window001"
+  | "Monitor_Window002"
+  | "Icosphere"
+  | "Icosphere001"
+  | "Icosphere002"
+  | "Icosphere003";
+
+type SkinnedMeshName =
+  | "Cube002_1"
+  | "Cube002_2"
+  | "Cube002_3"
+  | "Cube002_4"
+  | "Cube002_5"
+  | "Cube002_6"
+  | "Cube002_7"
+  | "Cube002_8"
+  | "Cube002_9"
+  | "Cube002_10"
+  | "Cube002_11"
+  | "Cube002_12"
+  | "Cube003"
+  | "Cube006"
+  | "Cube008"
+  | "Cylinder001"
+  | "Cylinder001_1"
+  | "Cylinder001_2"
+  | "Cylinder001_3"
+  | "Cylinder001_4"
+  | "Cylinder001_5";
+
+type ChatGPTNodes = Record<string, THREE.Object3D> &
+  Record<MeshName, THREE.Mesh> &
+  Record<SkinnedMeshName, THREE.SkinnedMesh>;
+
 /** GPT 장면 GLB와 감자 애니메이션을 외부 장면 제어에 연결한다. */
-export function ChatGPT({ ref, onLoaded, onGamzaRef, ...props }) {
-  const group = useRef();
-  const gamzaRef = useRef();
+export function ChatGPT({ ref, onLoaded, gamzaRef, ...props }: ChatGPTProps) {
+  const group = useRef<THREE.Group>(null);
+  const gamzaGroup = useRef<THREE.Group>(null);
   const { scene, animations } = useGLTF(CHAT_GPT_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
-  const { nodes, materials } = useGraph(clone);
+  const { nodes: graphNodes, materials } = useGraph(clone);
+  const nodes = graphNodes as ChatGPTNodes;
   const { actions, mixer } = useAnimations(animations, group);
 
-  useImperativeHandle(ref, () => group.current);
+  useImperativeHandle<THREE.Group | null, THREE.Group | null>(
+    ref,
+    () => group.current,
+  );
+  useImperativeHandle<THREE.Group | null, THREE.Group | null>(
+    gamzaRef,
+    () => gamzaGroup.current,
+  );
 
   useEffect(() => {
     if (group.current) {
       group.current.traverse((child) => {
-        if (child.isMesh || child.isSkinnedMesh) {
+        if (child instanceof THREE.Mesh) {
           child.castShadow = true;
           child.receiveShadow = true;
-        }
-        if (child.material) {
-          child.material.side = THREE.FrontSide;
+          if (!Array.isArray(child.material)) {
+            child.material.side = THREE.FrontSide;
+          }
         }
       });
 
       Object.values(actions).forEach((action) => {
+        if (!action) return;
         action.setLoop(THREE.LoopOnce, 1);
         action.clampWhenFinished = true;
       });
 
       onLoaded?.({ ref: group.current, mixer, actions });
-      if (onGamzaRef && gamzaRef.current) {
-        onGamzaRef(gamzaRef.current);
-      }
     }
-  }, [actions, mixer, onLoaded, onGamzaRef]);
+  }, [actions, mixer, onLoaded]);
 
   return (
     <group ref={group} {...props} dispose={null}>
@@ -57,7 +140,7 @@ export function ChatGPT({ ref, onLoaded, onGamzaRef, ...props }) {
             rotation={[Math.PI, 0, Math.PI]}
           >
             <group
-              ref={gamzaRef}
+              ref={gamzaGroup}
               name="B_Gamza"
               position={[0.322, 0.325, -0.539]}
               rotation={[0, 1.157, 0]}
@@ -572,5 +655,3 @@ export function ChatGPT({ ref, onLoaded, onGamzaRef, ...props }) {
     </group>
   );
 }
-
-useGLTF.preload(CHAT_GPT_MODEL_URL);
