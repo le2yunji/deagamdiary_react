@@ -59,7 +59,7 @@
       "size": 707161,
       "sha256": "daabc7fad237111029e2ed3e410501da43d9293afafcd2ffa5d7f91035198d50",
       "gitTracked": true,
-      "references": ["src/scenes/BakeryScene.jsx"]
+      "references": ["src/scenes/BakeryScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/bakeryScene_sorry.mp3",
@@ -69,7 +69,7 @@
       "size": 188257,
       "sha256": "a5714d7c7fb8d5f1d7ae43c95e5d8c561b57b9119bc9a0247b066cc39dbe66fa",
       "gitTracked": true,
-      "references": ["src/scenes/BakeryScene.jsx"]
+      "references": ["src/scenes/BakeryScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/bbong.mp3",
@@ -82,8 +82,8 @@
       "references": [
         "src/scenes/AlbaScene.jsx",
         "src/scenes/ChatGPTScene.jsx",
-        "src/scenes/ClassroomScene.jsx",
-        "src/scenes/EscalatorScene.jsx",
+        "src/scenes/ClassroomScene.tsx",
+        "src/scenes/EscalatorScene.tsx",
         "src/scenes/MailScene.jsx",
         "src/scenes/MetroScene.jsx",
         "src/scenes/NomoneyScene.jsx"
@@ -107,7 +107,7 @@
       "size": 744987,
       "sha256": "f7fcd28e4c248ae322afe0e0b8add44a9e053c80ade2b50805546e583756c64d",
       "gitTracked": true,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/classScene_daegam_talk.mp3",
@@ -117,7 +117,7 @@
       "size": 388602,
       "sha256": "01faf6cde4db3d4c65c65bac26ae4c924c9802889d901003ddbf3b04a8e14cf0",
       "gitTracked": true,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/classScene_onion_daegam.mp3",
@@ -127,7 +127,7 @@
       "size": 7974,
       "sha256": "b5fa7b0df18ebc4a1318ee6aef5ca5d645ad71bacffcfb5f8840c1ebbc4c6969",
       "gitTracked": true,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/ending_bgm.mp3",
@@ -147,7 +147,7 @@
       "size": null,
       "sha256": null,
       "gitTracked": false,
-      "references": ["src/scenes/EscalatorScene.jsx"]
+      "references": ["src/scenes/EscalatorScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/gogumi.mp3",
@@ -157,7 +157,7 @@
       "size": 474745,
       "sha256": "92162648061d80c9b626aedab0310e835843c8bc5e0cdd713043a79a486c68bb",
       "gitTracked": true,
-      "references": ["src/scenes/BakeryScene.jsx"]
+      "references": ["src/scenes/BakeryScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/gotoend.mp3",
@@ -307,7 +307,7 @@
       "size": 167775,
       "sha256": "858c42c17464639c30529446f20bbe2aabcc83ca7e1ff482d7a720fd4a14c0ed",
       "gitTracked": false,
-      "references": ["src/scenes/BakeryScene.jsx"]
+      "references": ["src/scenes/BakeryScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/bakery_script.png",
@@ -327,7 +327,7 @@
       "size": 92847,
       "sha256": "8478db6f3248a84098f080622ec7bce6c5da20d9a9263b7da48d9e2c104d4d82",
       "gitTracked": false,
-      "references": ["src/scenes/BakeryScene.jsx"]
+      "references": ["src/scenes/BakeryScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/bakery_zzal2.png",
@@ -337,7 +337,7 @@
       "size": 175239,
       "sha256": "038aa44cbab09b9c95cabc752ef637ce73d3ca14acf7158f0edd3e6ab7dbf367",
       "gitTracked": false,
-      "references": ["src/scenes/BakeryScene.jsx"]
+      "references": ["src/scenes/BakeryScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/cafeTrigger.png",
@@ -377,7 +377,7 @@
       "size": 385030,
       "sha256": "aaa53a3e8ff08ff311c0f7589d13bd86f3680e3fc89a41c2bff6b6676d71a110",
       "gitTracked": false,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/class_zzal.png",
@@ -387,7 +387,7 @@
       "size": 379566,
       "sha256": "e2e17a96891994596f1a2f8640909bdb991d53b8b44f5b91e5cd554abd63daa2",
       "gitTracked": false,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/class_zzal2.png",
@@ -397,7 +397,7 @@
       "size": 273465,
       "sha256": "c8a79ffeb5f21860cc9ec91fef7a26edded46d64ee277a4e3603338fd73b26c3",
       "gitTracked": false,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/classroom_script.png",
@@ -567,7 +567,7 @@
       "size": 357141,
       "sha256": "6486ac2532f3bceb2d6bc007e201a2bebeba3392ad12ba93efa7466d5c0cd18d",
       "gitTracked": false,
-      "references": ["src/scenes/EscalatorScene.jsx"]
+      "references": ["src/scenes/EscalatorScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/house_script.png",
@@ -707,7 +707,7 @@
       "size": 665504,
       "sha256": "13e44c67dd8a5289296a95ec2a97b27e9df0c124948bc7d6c32a1fb98c64aeb5",
       "gitTracked": true,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/ppt2.webp",
@@ -717,7 +717,7 @@
       "size": 235832,
       "sha256": "c6f0cdf5ab2cf1514395beacb1d356c0941127dd73274608a7b12130de5c4dc4",
       "gitTracked": true,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/ppt3.webp",
@@ -727,7 +727,7 @@
       "size": 429786,
       "sha256": "735dd20cdc0b7e7a4f59f52fd8c1dce3ab9449d4095319001b563d8eb2ef1b0a",
       "gitTracked": true,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/ppt4.webp",
@@ -737,7 +737,7 @@
       "size": 53414,
       "sha256": "e780ca66ed57d283f85f555bcac3555493fb260dcce4a7c168abc936e5230169",
       "gitTracked": true,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/ppt5.webp",
@@ -747,7 +747,7 @@
       "size": 422918,
       "sha256": "b00ac3b224eec6a6b258156d706744eb4f7047b62d77084ce67fd7893b83e32c",
       "gitTracked": true,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/ppt_click.png",
@@ -757,7 +757,7 @@
       "size": 26388,
       "sha256": "3f78c66423dac12f86a49b9627b451792002cdea5b5174c52ed20ef0025b7594",
       "gitTracked": false,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "src/assets/images/redsun.png",
@@ -817,7 +817,7 @@
       "size": 2976,
       "sha256": "8bace47e723b897c84a7df74a118582fa7b2956835c050037562b75290a6d49e",
       "gitTracked": true,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/talk2.webp",
@@ -827,7 +827,7 @@
       "size": 3348,
       "sha256": "fad9b557b07c389f8252b8ebd16d19ba61d7abb68ff1abc0b1f7a5caa4d8ff1a",
       "gitTracked": true,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/talk3.webp",
@@ -837,7 +837,7 @@
       "size": 3736,
       "sha256": "77c5699722556e0115ff8ee34d6354a5a1b27cabd92c809146bb11086d1cb0ae",
       "gitTracked": true,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/talk4.webp",
@@ -847,7 +847,7 @@
       "size": 4132,
       "sha256": "fdc3a31aee5e34f0f8712003058f8c64a80c285bb94309cbee20869fd8bf0aff",
       "gitTracked": true,
-      "references": ["src/scenes/ClassroomScene.jsx"]
+      "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "src/assets/images/yellowsun.png",
@@ -917,7 +917,7 @@
       "size": 5187604,
       "sha256": "9a6d34a4cb829ab3ff27e186b88fc0fa6709c48d17787d63f7c3ecff85221a42",
       "gitTracked": false,
-      "references": ["src/components/ClassroomGamza.jsx"]
+      "references": ["src/components/ClassroomGamza.tsx"]
     },
     {
       "sourcePath": "public/assets/models/ClassroomOnionAnim.glb",
@@ -927,7 +927,7 @@
       "size": 3851984,
       "sha256": "3b623d471a11f9e2316bb412d9bcccab739d6fdcbad383d281833f9b4fda02c8",
       "gitTracked": false,
-      "references": ["src/components/Onion.jsx"]
+      "references": ["src/components/Onion.tsx"]
     },
     {
       "sourcePath": "public/assets/models/Classroomscene-draco.glb",
@@ -937,7 +937,7 @@
       "size": 9458452,
       "sha256": "cbb20d98ec79df60c248da1b6c27fc2e5bc71fc70e7367af20ed479f696df67c",
       "gitTracked": false,
-      "references": ["src/components/Classroom.jsx"]
+      "references": ["src/components/Classroom.tsx"]
     },
     {
       "sourcePath": "public/assets/models/DokseoMemo.glb",

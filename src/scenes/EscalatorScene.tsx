@@ -12,7 +12,12 @@ import ManualAudioPlayer from "../utils/ManualAudioPlayer";
 import { getAssetUrl } from "../utils/assetUrl";
 
 import { disappearPlayer } from "../utils/Common";
-import { useSceneControls } from "../sceneControls";
+import {
+  useSceneControls,
+  type SceneAudioHandle,
+  type SceneInteractionProps,
+} from "../sceneControls";
+import type { AnimatedSceneModel } from "../sceneModels";
 
 const HOUSE_TRIGGER_URL = getAssetUrl("/assets/images/houseTrigger.png");
 const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
@@ -24,7 +29,7 @@ export default function EscalatorScene({
   playerRef,
   onPromptVisibilityChange,
   onEndingStart,
-}) {
+}: SceneInteractionProps & { onEndingStart: () => void }) {
   const {
     setDisableMovement,
     activateSceneCamera,
@@ -32,22 +37,22 @@ export default function EscalatorScene({
     setInitialCameraPose,
   } = useSceneControls();
   const setPromptVisible = useScenePrompt("house", onPromptVisibilityChange);
-  const group = useRef();
-  const gamzaRef = useRef();
-  const gamRef = useRef();
+  const group = useRef<THREE.Group>(null);
+  const gamzaRef = useRef<THREE.Group>(null);
+  const gamRef = useRef<THREE.Group>(null);
 
   const { scene } = useThree();
   const clock = new THREE.Clock();
 
-  const escalatorMixer = useRef();
-  const escalatorActions = useRef();
+  const escalatorMixer = useRef<THREE.AnimationMixer>(null);
+  const escalatorActions = useRef<AnimatedSceneModel["actions"]>(null);
 
-  const escalatorSpotRef = useRef();
-  const bbongAudioRef = useRef();
+  const escalatorSpotRef = useRef<THREE.Mesh>(null);
+  const bbongAudioRef = useRef<SceneAudioHandle>(null);
 
   const triggered = useRef(false);
   const [shouldLoadModel, setShouldLoadModel] = useState(false);
-  const [cloudPosition, setCloudPosition] = useState(null);
+  const [cloudPosition, setCloudPosition] = useState<THREE.Vector3Tuple | null>(null);
 
   const EscalatorSpotMeshPosition = new Vector3(43.5, 0.005, 120);
   const escalatorTexture = useSpotTexture(HOUSE_TRIGGER_URL);
@@ -77,8 +82,9 @@ export default function EscalatorScene({
       }
 
       const escalatorAnim = escalatorActions.current?.Scene;
-      const canStartEnding =
-        escalatorAnim && gamzaRef.current && gamRef.current;
+      const gamza = gamzaRef.current;
+      const gam = gamRef.current;
+      const canStartEnding = escalatorAnim && gamza && gam;
 
       setPromptVisible(
         dist < ESCALATOR_LOAD_DISTANCE &&
@@ -91,30 +97,21 @@ export default function EscalatorScene({
         triggerCloudEffect();
         disappearPlayer(playerRef);
         setDisableMovement(true);
-        scene.remove(scene.getObjectByName("escalatorSpot"));
-        escalatorSpotRef.current.visible = false;
+        const escalatorSpot = escalatorSpotRef.current;
+        if (escalatorSpot) {
+          scene.remove(escalatorSpot);
+          escalatorSpot.visible = false;
+        }
 
         onEndingStart();
 
         setTimeout(() => {
-          if (gamzaRef.current) {
-            gamzaRef.current.visible = true;
-            gamRef.current.visible = true;
-
-            gamzaRef.current.traverse((child) => {
-              if (child.isMesh) {
+          for (const character of [gamza, gam]) {
+            character.visible = true;
+            character.traverse((child) => {
+              if (child instanceof THREE.Mesh) {
                 child.visible = true;
-                if (child.material) {
-                  child.material.opacity = 1;
-                  child.material.transparent = false;
-                }
-              }
-            });
-
-            gamRef.current.traverse((child) => {
-              if (child.isMesh) {
-                child.visible = true;
-                if (child.material) {
+                if (!Array.isArray(child.material)) {
                   child.material.opacity = 1;
                   child.material.transparent = false;
                 }
@@ -192,16 +189,16 @@ export default function EscalatorScene({
         <SceneModelBoundary>
           <Suspense fallback={null}>
             <Escalator
-              onGamzaRef={(ref) => {
+              onGamzaRef={(ref: THREE.Group | null) => {
                 gamzaRef.current = ref;
               }}
-              onGamRef={(ref) => {
+              onGamRef={(ref: THREE.Group | null) => {
                 gamRef.current = ref;
               }}
               position={[24, 6.2, 143]}
               rotation={[0, THREE.MathUtils.degToRad(-45), 0]}
               scale={[8, 8, 8]}
-              onLoaded={({ actions, mixer }) => {
+              onLoaded={({ actions, mixer }: AnimatedSceneModel) => {
                 escalatorActions.current = actions;
                 escalatorMixer.current = mixer;
               }}

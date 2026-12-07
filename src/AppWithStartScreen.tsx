@@ -16,6 +16,7 @@ import PosterOverlay from "./components/PosterOverlay";
 import EndingScreen from "./components/EndingScreen";
 import { useEndingSequence } from "./hooks/useEndingSequence";
 import type { AlbaPosterName } from "./albaPosters";
+import type { BackgroundMusicAction } from "./sceneControls";
 import { scenePrompts, type ScenePromptId } from "./scenePrompts";
 import { getAssetUrl } from "./utils/assetUrl";
 
@@ -25,12 +26,6 @@ const Scene = lazy(() =>
 );
 
 type GuideStep = "hidden" | "preparing" | 1 | 2 | "completed";
-
-type BackgroundMusicAction =
-  | { type: "play-main"; volume?: number }
-  | { type: "pause-main" }
-  | { type: "set-main-volume"; volume: number }
-  | { type: "play-ending-track" };
 
 /** 시작 영상과 3D 입장 순서를 조율하고 자막·포스터·엔딩을 표시한다. */
 export default function AppWithStartScreen() {
