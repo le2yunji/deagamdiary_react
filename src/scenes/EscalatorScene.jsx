@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { Component, Suspense, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import * as THREE from "three";
@@ -15,8 +15,10 @@ import { useSceneControls } from "../sceneControls";
 
 const HOUSE_TRIGGER_URL = getAssetUrl("/assets/images/houseTrigger.png");
 const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
+const ESCALATOR_LOAD_DISTANCE = 50;
+const ESCALATOR_TRIGGER_DISTANCE = 3.5;
 
-/** 에스컬레이터의 3D 연출을 시작하고 앱에 엔딩 시작을 알린다. */
+/** 플레이어가 가까워지면 모델을 불러오고, 준비된 뒤 엔딩 연출을 시작한다. */
 export default function EscalatorScene({
   playerRef,
   onPromptVisibilityChange,
@@ -43,6 +45,7 @@ export default function EscalatorScene({
   const bbongAudioRef = useRef();
 
   const triggered = useRef(false);
+  const [shouldLoadModel, setShouldLoadModel] = useState(false);
   const [cloudPosition, setCloudPosition] = useState(null);
 
   const EscalatorSpotMeshPosition = new Vector3(43.5, 0.005, 120);
@@ -57,15 +60,6 @@ export default function EscalatorScene({
     setTimeout(() => setCloudPosition(null), 500);
   };
 
-  useEffect(() => {
-    if (gamzaRef.current) {
-      gamzaRef.current.visible = false; // 처음엔 안 보이게
-    }
-    if (gamRef.current) {
-      gamRef.current.visible = false; // 처음엔 안 보이게
-    }
-  }, []);
-
   // ✅ 플레이어 도달 → 초기 애니메이션 재생
   useFrame(() => {
     const delta = clock.getDelta();
@@ -77,9 +71,20 @@ export default function EscalatorScene({
         .setY(0)
         .distanceTo(EscalatorSpotMeshPosition);
 
-      setPromptVisible(dist >= 3.5 && dist < 50);
+      if (dist < ESCALATOR_LOAD_DISTANCE && !shouldLoadModel) {
+        setShouldLoadModel(true);
+      }
 
-      if (dist < 3.5) {
+      const escalatorAnim = escalatorActions.current?.Scene;
+      const canStartEnding =
+        escalatorAnim && gamzaRef.current && gamRef.current;
+
+      setPromptVisible(
+        dist < ESCALATOR_LOAD_DISTANCE &&
+          (dist >= ESCALATOR_TRIGGER_DISTANCE || !canStartEnding),
+      );
+
+      if (dist < ESCALATOR_TRIGGER_DISTANCE && canStartEnding) {
         triggered.current = true;
         bbongAudioRef.current?.play();
         triggerCloudEffect();
@@ -115,7 +120,6 @@ export default function EscalatorScene({
               }
             });
           }
-          const escalatorAnim = escalatorActions.current?.["Scene"];
           escalatorAnim.reset().play();
           escalatorAnim.timeScale = 0.3;
         }, 2500);
@@ -183,21 +187,27 @@ export default function EscalatorScene({
 
   return (
     <group ref={group}>
-      <Escalator
-        onGamzaRef={(ref) => {
-          gamzaRef.current = ref;
-        }}
-        onGamRef={(ref) => {
-          gamRef.current = ref;
-        }}
-        position={[24, 6.2, 143]}
-        rotation={[0, THREE.MathUtils.degToRad(-45), 0]}
-        scale={[8, 8, 8]}
-        onLoaded={({ actions, mixer }) => {
-          escalatorActions.current = actions;
-          escalatorMixer.current = mixer;
-        }}
-      />
+      {shouldLoadModel && (
+        <EscalatorModelBoundary>
+          <Suspense fallback={null}>
+            <Escalator
+              onGamzaRef={(ref) => {
+                gamzaRef.current = ref;
+              }}
+              onGamRef={(ref) => {
+                gamRef.current = ref;
+              }}
+              position={[24, 6.2, 143]}
+              rotation={[0, THREE.MathUtils.degToRad(-45), 0]}
+              scale={[8, 8, 8]}
+              onLoaded={({ actions, mixer }) => {
+                escalatorActions.current = actions;
+                escalatorMixer.current = mixer;
+              }}
+            />
+          </Suspense>
+        </EscalatorModelBoundary>
+      )}
 
       {cloudPosition && <CloudEffect position={cloudPosition} />}
       <ManualAudioPlayer
@@ -226,4 +236,19 @@ export default function EscalatorScene({
       </mesh>
     </group>
   );
+}
+
+/** 모델 요청이 실패해도 플레이어 이동과 나머지 장면을 유지한다. */
+class EscalatorModelBoundary extends Component {
+  state = { failed: false };
+
+  /** 모델 오류가 나면 해당 모델의 표시를 중단한다. */
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  /** 모델이 정상일 때만 자식 모델을 표시한다. */
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
 }

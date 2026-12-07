@@ -1,4 +1,4 @@
-import { useEffect, useRef, useMemo } from "react";
+import { useEffect, useLayoutEffect, useRef, useMemo } from "react";
 import { useGraph } from "@react-three/fiber";
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
@@ -16,6 +16,11 @@ export const Escalator = ({ onLoaded, onGamzaRef, onGamRef, ...props }) => {
   const { actions, mixer } = useAnimations(animations, group);
   const gamzaRef = useRef();
   const gamRef = useRef();
+
+  useLayoutEffect(() => {
+    if (gamzaRef.current) gamzaRef.current.visible = false;
+    if (gamRef.current) gamRef.current.visible = false;
+  }, []);
 
   useEffect(() => {
     if (group.current) {
@@ -465,5 +470,3 @@ export const Escalator = ({ onLoaded, onGamzaRef, onGamRef, ...props }) => {
     </group>
   );
 };
-
-useGLTF.preload(ESCALATOR_MODEL_URL);
