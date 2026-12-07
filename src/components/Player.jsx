@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useGraph } from "@react-three/fiber";
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
@@ -7,7 +7,7 @@ import { getAssetUrl } from "../utils/assetUrl";
 const PLAYER_MODEL_URL = getAssetUrl("/assets/models/Gamza_cycle.glb");
 
 /** 플레이어 GLB를 R2에서 불러와 이동 애니메이션을 외부 ref에 연결한다. */
-export const Player = forwardRef((props, ref) => {
+export function Player({ ref, ...props }) {
   const { scene, animations } = useGLTF(PLAYER_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
   const { nodes, materials } = useGraph(clone);
@@ -26,7 +26,7 @@ export const Player = forwardRef((props, ref) => {
   }, [scene]);
 
   useEffect(() => {
-    if (ref.current) {
+    if (ref?.current) {
       ref.current.animations = actions; // ✅ 외부에서 제어할 수 있게 저장
     }
   }, [actions, ref]);
@@ -124,6 +124,6 @@ export const Player = forwardRef((props, ref) => {
       </group>
     </group>
   );
-});
+}
 
 useGLTF.preload(PLAYER_MODEL_URL);

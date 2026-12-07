@@ -266,7 +266,6 @@ export default function MailScene({
           position={[114, 0, 23.5]}
           rotation={[0, THREE.MathUtils.degToRad(40), 0]}
           //   rotation={[0, THREE.MathUtils.degToRad(-90), 0]}
-          onLoaded={({ ref }) => (mailBoxRef.current = ref)}
         />
 
         <MailGamza

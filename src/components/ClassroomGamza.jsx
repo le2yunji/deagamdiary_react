@@ -3,7 +3,6 @@
 import {
   useEffect,
   useImperativeHandle,
-  forwardRef,
   useRef,
   useMemo,
 } from "react";
@@ -17,7 +16,7 @@ const CLASSROOM_GAMZA_MODEL_URL = getAssetUrl(
 );
 
 /** 교실 감자 GLB를 복제하고 단발 애니메이션을 장면에 제공한다. */
-export const ClassroomGamza = forwardRef(({ onLoaded, ...props }, ref) => {
+export function ClassroomGamza({ ref, onLoaded, ...props }) {
   const group = useRef();
   const { scene, animations } = useGLTF(CLASSROOM_GAMZA_MODEL_URL);
 
@@ -52,6 +51,6 @@ export const ClassroomGamza = forwardRef(({ onLoaded, ...props }, ref) => {
       <primitive object={clonedScene} />
     </group>
   );
-});
+}
 
 useGLTF.preload(CLASSROOM_GAMZA_MODEL_URL);

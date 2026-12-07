@@ -1,7 +1,6 @@
 // components/CafeGamza.jsx
 import {
   useEffect,
-  forwardRef,
   useRef,
   useMemo,
   useImperativeHandle,
@@ -15,7 +14,7 @@ import { getAssetUrl } from "../utils/assetUrl";
 const CAFE_GAMZA_MODEL_URL = getAssetUrl("/assets/models/Gamza_Coffee.glb");
 
 /** 카페 감자 GLB와 단발 애니메이션을 장면 제어 코드에 연결한다. */
-export const CafeGamza = forwardRef(({ onLoaded, ...props }, ref) => {
+export function CafeGamza({ ref, onLoaded, ...props }) {
   const group = useRef();
   const { scene, animations } = useGLTF(CAFE_GAMZA_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
@@ -191,6 +190,6 @@ export const CafeGamza = forwardRef(({ onLoaded, ...props }, ref) => {
       </group>
     </group>
   );
-});
+}
 
 useGLTF.preload(CAFE_GAMZA_MODEL_URL);

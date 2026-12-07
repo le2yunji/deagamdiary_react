@@ -1,7 +1,6 @@
 // components/BakeryGamza.jsx
 import {
   useEffect,
-  forwardRef,
   useRef,
   useMemo,
   useImperativeHandle,
@@ -17,7 +16,7 @@ const BAKERY_GAMZA_MODEL_URL = getAssetUrl(
 );
 
 /** 베이커리 감자 GLB의 애니메이션과 외부 제어 ref를 연결한다. */
-export const BakeryGamza = forwardRef(({ onLoaded, ...props }, ref) => {
+export function BakeryGamza({ ref, onLoaded, ...props }) {
   const group = useRef();
   const { scene, animations } = useGLTF(BAKERY_GAMZA_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
@@ -156,6 +155,6 @@ export const BakeryGamza = forwardRef(({ onLoaded, ...props }, ref) => {
       </group>
     </group>
   );
-});
+}
 
 useGLTF.preload(BAKERY_GAMZA_MODEL_URL);
