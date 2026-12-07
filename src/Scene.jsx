@@ -3,11 +3,12 @@ import SceneContent from "./SceneContent";
 import { useEffect } from "react";
 import { shouldPreventPageScroll } from "./utils/keyboard";
 
-/** 앱의 화면 상태와 콜백을 3D 장면에 전달하고 키보드 스크롤을 막는다. */
+/** 3D 화면을 만들고 장면 상태와 준비 알림을 연결한다. */
 export const Scene = ({
   playerRef,
   destination,
   onPlayerArrived,
+  onSceneReady,
   setDestination,
   lockCamera,
   guideCompleted,
@@ -42,6 +43,7 @@ export const Scene = ({
         destination={destination}
         setDestination={setDestination}
         onPlayerArrived={onPlayerArrived}
+        onSceneReady={onSceneReady}
         lockCamera={lockCamera}
         guideCompleted={guideCompleted}
         onPromptVisibilityChange={onPromptVisibilityChange}

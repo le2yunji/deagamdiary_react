@@ -21,11 +21,12 @@ import {
   NomoneyScene,
 } from "./scenes";
 
-/** 장면별 이동·카메라 제어와 화면 콜백을 연결하고 플레이어 위치에 따라 조명을 조절한다. */
+/** 3D 장면을 구성하고 메인 카메라와 플레이어가 준비되면 앱에 알린다. */
 export default function SceneContent({
   playerRef,
   destination,
   onPlayerArrived,
+  onSceneReady,
   setDestination,
   lockCamera,
   guideCompleted,
@@ -73,6 +74,12 @@ export default function SceneContent({
   );
 
   const hasArrived = useRef(false);
+
+  useEffect(() => {
+    if (cameraRef.current && playerRef.current) {
+      onSceneReady();
+    }
+  }, [onSceneReady, playerRef]);
 
   useEffect(() => {
     if (!lockCamera) return;
