@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { Suspense, useRef, useState, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useSpotTexture } from "../hooks/useSceneTexture";
 import { useScenePrompt } from "../hooks/useScenePrompt";
@@ -15,6 +15,7 @@ import { gsap } from "gsap";
 import { disappearPlayer, appearPlayer } from "../utils/Common";
 
 import CloudEffect from "../components/CloudEffect";
+import SceneModelBoundary from "../components/SceneModelBoundary";
 import { Classroom } from "../components/Classroom";
 import { Onion } from "../components/Onion";
 import { ClassroomGamza } from "../components/ClassroomGamza";
@@ -47,8 +48,11 @@ const CLASS_ONION_AUDIO_URL = getAssetUrl(
   "/assets/audio/classScene_onion_daegam.mp3",
 );
 const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
+const CLASSROOM_LOAD_DISTANCE = 50;
+const CLASSROOM_PROMPT_DISTANCE = 25;
+const CLASSROOM_TRIGGER_DISTANCE = 3;
 
-/** 교실 발표 장면의 슬라이드·대화·모델·카메라·오디오 진행을 제어한다. */
+/** 플레이어가 교실에 가까워지면 모델을 불러오고, 준비된 모델로 발표를 시작한다. */
 export default function ClassroomScene({
   onBackgroundMusicChange,
   playerRef,
@@ -80,6 +84,7 @@ export default function ClassroomScene({
   const onionMixer = useRef();
 
   const talkInterval = useRef(null);
+  const [shouldLoadModels, setShouldLoadModels] = useState(false);
   const [cloudPosition, setCloudPosition] = useState(null);
   const slidesRef = useRef([]);
   const talksRef = useRef([]);
@@ -415,9 +420,27 @@ export default function ClassroomScene({
       .setY(0)
       .distanceTo(ClassroomSpotMeshPosition);
 
-    setPromptVisible(dist >= 3 && dist < 25);
+    if (dist < CLASSROOM_LOAD_DISTANCE && !shouldLoadModels) {
+      setShouldLoadModels(true);
+    }
 
-    if (dist < 3 && !triggered.current) {
+    if (dist < CLASSROOM_TRIGGER_DISTANCE) {
+      const classroom = classroomRef.current;
+      const gamza = classroomGamzaRef.current;
+      const onion = onionRef.current;
+      const animation = classroomActions.current?.Scene;
+      const gamzaAnimation = classroomGamzaActions.current?.Scene;
+      const onionAnimation = onionActions.current?.Scene;
+
+      if (
+        !classroom || !gamza || !onion ||
+        !animation || !gamzaAnimation || !onionAnimation
+      ) {
+        setPromptVisible(true);
+        return;
+      }
+
+      setPromptVisible(false);
       bbyongAudioRef.current?.play();
 
       onBackgroundMusicChange({ type: "pause-main" });
@@ -430,7 +453,7 @@ export default function ClassroomScene({
       scene.remove(scene.getObjectByName("classroomSpot"));
       if (classroomSpotRef.current) classroomSpotRef.current.visible = false;
 
-      gsap.to(classroomRef.current.scale, {
+      gsap.to(classroom.scale, {
         x: 5.5,
         y: 5.5,
         z: 5.5,
@@ -440,7 +463,7 @@ export default function ClassroomScene({
 
       setTimeout(() => {
         bbongAudioRef.current?.play();
-        gsap.to(classroomGamzaRef.current.scale, {
+        gsap.to(gamza.scale, {
           x: 5.6,
           y: 5.6,
           z: 5.6,
@@ -449,7 +472,7 @@ export default function ClassroomScene({
         });
         setTimeout(() => {
           bbongAudioRef.current?.play();
-          gsap.to(onionRef.current.scale, {
+          gsap.to(onion.scale, {
             x: 5.6,
             y: 5.6,
             z: 5.6,
@@ -458,11 +481,9 @@ export default function ClassroomScene({
           });
         }, 500);
 
-        const onionAnimation = onionActions.current["Scene"];
         onionAnimation.timeScale = 0.65;
         onionAnimation.reset().play();
 
-        const gamzaAnimation = classroomGamzaActions.current["Scene"];
         gamzaAnimation.timeScale = 0.65;
         gamzaAnimation.reset().play();
 
@@ -476,7 +497,6 @@ export default function ClassroomScene({
         }, 1000); // 1초
       }, 500);
 
-      const animation = classroomActions.current["Scene"];
       animation.timeScale = 0.7;
       animation.reset().play();
 
@@ -528,6 +548,8 @@ export default function ClassroomScene({
           });
         }, 500);
       }, 2000);
+    } else {
+      setPromptVisible(dist < CLASSROOM_PROMPT_DISTANCE);
     }
   });
 
@@ -555,39 +577,47 @@ export default function ClassroomScene({
     <group ref={group}>
       {cloudPosition && <CloudEffect position={cloudPosition} />}
 
-      <Onion
-        ref={onionRef}
-        position={[-96, 0.8, -66]}
-        rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
-        scale={[0, 0, 0]}
-        // scale={[1, 1, 1]}
-        onLoaded={({ mixer, actions }) => {
-          onionMixer.current = mixer;
-          onionActions.current = actions;
-        }}
-      />
-
-      <ClassroomGamza
-        ref={classroomGamzaRef}
-        position={[-95.5, 0.8, -66.3]}
-        rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
-        scale={[0, 0, 0]}
-        onLoaded={({ mixer, actions }) => {
-          classroomGamzaMixer.current = mixer;
-          classroomGamzaActions.current = actions;
-        }}
-      />
-      <Classroom
-        ref={classroomRef}
-        position={[-96, 0.8, -66]}
-        rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
-        scale={[0, 0, 0]}
-        onLoaded={({ mixer, actions }) => {
-          classroomMixer.current = mixer;
-          classroomActions.current = actions;
-        }}
-        onClick={handleClassroomClick}
-      />
+      {shouldLoadModels && (
+        <SceneModelBoundary>
+          <Suspense fallback={null}>
+            <Onion
+              ref={onionRef}
+              position={[-96, 0.8, -66]}
+              rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ mixer, actions }) => {
+                onionMixer.current = mixer;
+                onionActions.current = actions;
+              }}
+            />
+          </Suspense>
+          <Suspense fallback={null}>
+            <ClassroomGamza
+              ref={classroomGamzaRef}
+              position={[-95.5, 0.8, -66.3]}
+              rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ mixer, actions }) => {
+                classroomGamzaMixer.current = mixer;
+                classroomGamzaActions.current = actions;
+              }}
+            />
+          </Suspense>
+          <Suspense fallback={null}>
+            <Classroom
+              ref={classroomRef}
+              position={[-96, 0.8, -66]}
+              rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ mixer, actions }) => {
+                classroomMixer.current = mixer;
+                classroomActions.current = actions;
+              }}
+              onClick={handleClassroomClick}
+            />
+          </Suspense>
+        </SceneModelBoundary>
+      )}
 
       <ManualAudioPlayer
         ref={classAudioRef}

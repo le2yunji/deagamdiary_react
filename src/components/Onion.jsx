@@ -48,5 +48,3 @@ export function Onion({ ref, onLoaded, ...props }) {
     </group>
   );
 }
-
-useGLTF.preload(ONION_MODEL_URL);

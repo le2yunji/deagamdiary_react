@@ -1,10 +1,11 @@
-import { Component, Suspense, useRef, useState, useEffect } from "react";
+import { Suspense, useRef, useState, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import * as THREE from "three";
 import { gsap } from "gsap";
 
 import CloudEffect from "../components/CloudEffect";
+import SceneModelBoundary from "../components/SceneModelBoundary";
 import { Bakery } from "../components/Bakery";
 import { BakeryGamza } from "../components/BakeryGamza";
 import { BamGoguma } from "../components/BamGoguma";
@@ -313,7 +314,7 @@ export default function BakeryScene({
   return (
     <group ref={group}>
       {guideCompleted && (
-        <BakeryModelBoundary>
+        <SceneModelBoundary>
           <Suspense fallback={null}>
             <Bakery
               ref={bakeryRef}
@@ -326,7 +327,7 @@ export default function BakeryScene({
               }}
             />
           </Suspense>
-        </BakeryModelBoundary>
+        </SceneModelBoundary>
       )}
 
       <BamGoguma
@@ -394,19 +395,4 @@ export default function BakeryScene({
       </mesh>
     </group>
   );
-}
-
-/** 빵집 모델을 불러오지 못해도 나머지 맵과 이동을 유지한다. */
-class BakeryModelBoundary extends Component {
-  state = { failed: false };
-
-  /** 모델 로더가 실패하면 빵집 모델을 표시할 수 없음을 기록한다. */
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  /** 모델을 불러올 수 있는 동안에만 자식 모델을 표시한다. */
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
 }

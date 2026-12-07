@@ -52,5 +52,3 @@ export function ClassroomGamza({ ref, onLoaded, ...props }) {
     </group>
   );
 }
-
-useGLTF.preload(CLASSROOM_GAMZA_MODEL_URL);

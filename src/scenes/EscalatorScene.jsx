@@ -1,9 +1,10 @@
-import { Component, Suspense, useRef, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import * as THREE from "three";
 
 import CloudEffect from "../components/CloudEffect";
+import SceneModelBoundary from "../components/SceneModelBoundary";
 import { Escalator } from "../components/Escalator";
 import { useSpotTexture } from "../hooks/useSceneTexture";
 import { useScenePrompt } from "../hooks/useScenePrompt";
@@ -188,7 +189,7 @@ export default function EscalatorScene({
   return (
     <group ref={group}>
       {shouldLoadModel && (
-        <EscalatorModelBoundary>
+        <SceneModelBoundary>
           <Suspense fallback={null}>
             <Escalator
               onGamzaRef={(ref) => {
@@ -206,7 +207,7 @@ export default function EscalatorScene({
               }}
             />
           </Suspense>
-        </EscalatorModelBoundary>
+        </SceneModelBoundary>
       )}
 
       {cloudPosition && <CloudEffect position={cloudPosition} />}
@@ -236,19 +237,4 @@ export default function EscalatorScene({
       </mesh>
     </group>
   );
-}
-
-/** 모델 요청이 실패해도 플레이어 이동과 나머지 장면을 유지한다. */
-class EscalatorModelBoundary extends Component {
-  state = { failed: false };
-
-  /** 모델 오류가 나면 해당 모델의 표시를 중단한다. */
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  /** 모델이 정상일 때만 자식 모델을 표시한다. */
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
 }

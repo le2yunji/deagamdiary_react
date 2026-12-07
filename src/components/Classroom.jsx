@@ -70,5 +70,3 @@ export function Classroom({ ref, onLoaded, ...props }) {
     </group>
   );
 }
-
-useGLTF.preload(CLASSROOM_MODEL_URL);
