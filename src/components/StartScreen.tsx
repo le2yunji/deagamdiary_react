@@ -5,14 +5,16 @@ const START_WEBM_URL = getAssetUrl("/assets/video/start.webm");
 const START_MP4_URL = getAssetUrl("/assets/video/start.mp4");
 
 type StartScreenProps = {
+  sceneReady: boolean;
   onIntroStart: () => void;
   onEnter: () => void;
 };
 
 type StartPhase = "waiting" | "playing" | "ready";
 
-/** 시작 영상을 재생하고 11초 뒤 입장 버튼을 표시한다. */
+/** 시작 영상을 재생하고 영상 재생 시간과 3D 준비 상태에 맞춰 입장 버튼을 표시한다. */
 export default function StartScreen({
+  sceneReady,
   onIntroStart,
   onEnter,
 }: StartScreenProps) {
@@ -72,7 +74,13 @@ export default function StartScreen({
           <source src={START_MP4_URL} type="video/mp4" />
         </video>
 
-        {phase === "ready" && (
+        {phase === "ready" && !sceneReady && (
+          <p className="start-scene-status" role="status">
+            3D 장면 준비 중…
+          </p>
+        )}
+
+        {phase === "ready" && sceneReady && (
           <button
             id="start-button"
             className="blinking"

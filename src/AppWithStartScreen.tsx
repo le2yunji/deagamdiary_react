@@ -1,6 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import * as THREE from "three";
-import { Scene } from "./Scene";
 import type { PlayerHandle } from "./components/PlayerController";
 import StartScreen from "./components/StartScreen";
 import StartGuide from "./components/StartGuide";
@@ -13,6 +19,11 @@ import type { AlbaPosterName } from "./albaPosters";
 import { scenePrompts, type ScenePromptId } from "./scenePrompts";
 import { getAssetUrl } from "./utils/assetUrl";
 
+/** 시작 영상을 재생할 때 3D 장면과 모델 선로딩 코드를 불러온다. */
+const Scene = lazy(() =>
+  import("./Scene").then(({ Scene }) => ({ default: Scene })),
+);
+
 type GuideStep = "hidden" | "preparing" | 1 | 2 | "completed";
 
 type BackgroundMusicAction =
@@ -21,13 +32,14 @@ type BackgroundMusicAction =
   | { type: "set-main-volume"; volume: number }
   | { type: "play-ending-track" };
 
-/** 시작 흐름과 3D 장면을 연결하고 자막·포스터·엔딩을 표시한다. */
+/** 시작 영상과 3D 입장 순서를 조율하고 자막·포스터·엔딩을 표시한다. */
 export default function AppWithStartScreen() {
   const playerRef = useRef<PlayerHandle | null>(null);
   const [destination, setDestination] = useState<THREE.Vector3 | null>(null); // 🎯 목적지 상태
   const [lockCamera, setLockCamera] = useState(false);
   const [showStartScreen, setShowStartScreen] = useState(true);
   const [guideStep, setGuideStep] = useState<GuideStep>("hidden");
+  const [sceneReady, setSceneReady] = useState(false);
   const guideTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
@@ -111,6 +123,11 @@ export default function AppWithStartScreen() {
     [],
   );
 
+  /** 카메라와 플레이어가 준비되면 첫 입장을 허용한다. */
+  const handleSceneReady = useCallback(() => {
+    setSceneReady(true);
+  }, []);
+
   /** 시작 화면을 닫고 감자를 첫 목적지로 이동시킨다. */
   const handleEnter = () => {
     setShowStartScreen(false);
@@ -176,24 +193,30 @@ export default function AppWithStartScreen() {
         muted={!soundEnabled}
       />
       <div className="scene-wrapper">
-        <Scene
-          lockCamera={lockCamera}
-          guideCompleted={guideStep === "completed"}
-          playerRef={playerRef}
-          destination={destination}
-          setDestination={setDestination}
-          onPlayerArrived={handlePlayerArrived}
-          onPromptVisibilityChange={handlePromptVisibilityChange}
-          albaPostersActive={albaPosters !== null}
-          selectedAlbaPoster={albaPosters?.selected ?? null}
-          onSelectAlbaPoster={handleSelectAlbaPoster}
-          onAlbaPostersActiveChange={handleAlbaPostersActiveChange}
-          onEndingStart={handleEndingStart}
-          onBackgroundMusicChange={handleBackgroundMusicChange}
-        />
+        {guideStep !== "hidden" && (
+          <Suspense fallback={null}>
+            <Scene
+              lockCamera={lockCamera}
+              guideCompleted={guideStep === "completed"}
+              playerRef={playerRef}
+              destination={destination}
+              setDestination={setDestination}
+              onPlayerArrived={handlePlayerArrived}
+              onSceneReady={handleSceneReady}
+              onPromptVisibilityChange={handlePromptVisibilityChange}
+              albaPostersActive={albaPosters !== null}
+              selectedAlbaPoster={albaPosters?.selected ?? null}
+              onSelectAlbaPoster={handleSelectAlbaPoster}
+              onAlbaPostersActiveChange={handleAlbaPostersActiveChange}
+              onEndingStart={handleEndingStart}
+              onBackgroundMusicChange={handleBackgroundMusicChange}
+            />
+          </Suspense>
+        )}
       </div>
       {showStartScreen && (
         <StartScreen
+          sceneReady={sceneReady}
           onIntroStart={() => setGuideStep("preparing")}
           onEnter={handleEnter}
         />

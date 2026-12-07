@@ -79,6 +79,17 @@ body,
   height: 100%;
   object-fit: cover;
 }
+.start-scene-status {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  margin: 0;
+  padding: 10px 14px;
+  background: white;
+  color: #111111;
+  border-radius: 8px;
+}
+
 /* 시작 버튼 */
 #start-button {
   /* margin: 0 auto; */
