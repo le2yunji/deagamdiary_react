@@ -1,5 +1,4 @@
 import {
-  forwardRef,
   useImperativeHandle,
   useRef,
   useMemo,
@@ -14,7 +13,7 @@ import { getAssetUrl } from "../utils/assetUrl";
 const CAFE_MODEL_URL = getAssetUrl("/assets/models/CafeScene.glb");
 
 /** 카페 배경 GLB를 복제하고 장면 애니메이션 제어 정보를 전달한다. */
-export const Cafe = forwardRef(({ onLoaded, ...props }, ref) => {
+export function Cafe({ ref, onLoaded, ...props }) {
   const group = useRef();
   const { scene, animations } = useGLTF(CAFE_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
@@ -365,6 +364,6 @@ export const Cafe = forwardRef(({ onLoaded, ...props }, ref) => {
       </group>
     </group>
   );
-});
+}
 
 useGLTF.preload(CAFE_MODEL_URL);

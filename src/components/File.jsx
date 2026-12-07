@@ -1,4 +1,4 @@
-import { useEffect, forwardRef, useRef, useImperativeHandle } from "react";
+import { useEffect, useRef, useImperativeHandle } from "react";
 import { useGLTF, useAnimations } from "@react-three/drei";
 import * as THREE from "three";
 import { getAssetUrl } from "../utils/assetUrl";
@@ -6,7 +6,7 @@ import { getAssetUrl } from "../utils/assetUrl";
 const FILE_MODEL_URL = getAssetUrl("/assets/models/File.glb");
 
 /** 알바 장면 파일 GLB와 단발 애니메이션을 장면 제어에 연결한다. */
-export const File = forwardRef(({ onLoaded, ...props }, ref) => {
+export function File({ ref, onLoaded, ...props }) {
   const group = useRef();
   const { nodes, materials, animations } = useGLTF(FILE_MODEL_URL);
   const { actions, mixer } = useAnimations(animations, group);
@@ -21,17 +21,9 @@ export const File = forwardRef(({ onLoaded, ...props }, ref) => {
         action.clampWhenFinished = true;
       });
 
-      // ref 전달
-      if (ref) {
-        if (typeof ref === "function") {
-          ref(group.current);
-        } else {
-          ref.current = group.current;
-        }
-      }
       onLoaded({ ref: group.current, mixer, actions }); // ✅ ref 전달
     }
-  }, [onLoaded, mixer, actions, ref]);
+  }, [onLoaded, mixer, actions]);
 
   // 그림자 설정
   useEffect(() => {
@@ -56,6 +48,6 @@ export const File = forwardRef(({ onLoaded, ...props }, ref) => {
       </group>
     </group>
   );
-});
+}
 
 useGLTF.preload(FILE_MODEL_URL);

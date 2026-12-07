@@ -4,7 +4,6 @@ import {
   useEffect,
   useRef,
   useMemo,
-  forwardRef,
   useImperativeHandle,
 } from "react";
 import { useGLTF, useAnimations } from "@react-three/drei";
@@ -15,7 +14,7 @@ import { getAssetUrl } from "../utils/assetUrl";
 const ONION_MODEL_URL = getAssetUrl("/assets/models/ClassroomOnionAnim.glb");
 
 /** 양파 GLB를 복제하고 교실 장면의 단발 애니메이션을 연결한다. */
-export const Onion = forwardRef(({ onLoaded, ...props }, ref) => {
+export function Onion({ ref, onLoaded, ...props }) {
   const group = useRef();
   const { scene, animations } = useGLTF(ONION_MODEL_URL);
 
@@ -48,6 +47,6 @@ export const Onion = forwardRef(({ onLoaded, ...props }, ref) => {
       <primitive object={clonedScene} />
     </group>
   );
-});
+}
 
 useGLTF.preload(ONION_MODEL_URL);

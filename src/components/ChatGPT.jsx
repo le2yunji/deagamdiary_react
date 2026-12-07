@@ -2,7 +2,6 @@ import {
   useRef,
   useEffect,
   useMemo,
-  forwardRef,
   useImperativeHandle,
 } from "react";
 import { useGLTF, useAnimations } from "@react-three/drei";
@@ -14,7 +13,7 @@ import { getAssetUrl } from "../utils/assetUrl";
 const CHAT_GPT_MODEL_URL = getAssetUrl("/assets/models/gpt3.glb");
 
 /** GPT 장면 GLB와 감자 애니메이션을 외부 장면 제어에 연결한다. */
-export const ChatGPT = forwardRef(({ onLoaded, onGamzaRef, ...props }, ref) => {
+export function ChatGPT({ ref, onLoaded, onGamzaRef, ...props }) {
   const group = useRef();
   const gamzaRef = useRef();
   const { scene, animations } = useGLTF(CHAT_GPT_MODEL_URL);
@@ -572,6 +571,6 @@ export const ChatGPT = forwardRef(({ onLoaded, onGamzaRef, ...props }, ref) => {
       </group>
     </group>
   );
-});
+}
 
 useGLTF.preload(CHAT_GPT_MODEL_URL);

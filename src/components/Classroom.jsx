@@ -3,7 +3,6 @@
 import {
   useRef,
   useEffect,
-  forwardRef,
   useImperativeHandle,
   useMemo,
 } from "react";
@@ -17,7 +16,7 @@ const CLASSROOM_MODEL_URL = getAssetUrl(
 );
 
 /** 교실 배경 GLB를 복제하고 재질·그림자·애니메이션을 설정한다. */
-export const Classroom = forwardRef(({ onLoaded, ...props }, ref) => {
+export function Classroom({ ref, onLoaded, ...props }) {
   const group = useRef();
   const { scene, animations } = useGLTF(CLASSROOM_MODEL_URL);
   const { actions, mixer } = useAnimations(animations, group);
@@ -70,6 +69,6 @@ export const Classroom = forwardRef(({ onLoaded, ...props }, ref) => {
       <primitive object={clonedScene} />
     </group>
   );
-});
+}
 
 useGLTF.preload(CLASSROOM_MODEL_URL);

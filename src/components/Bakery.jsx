@@ -1,5 +1,4 @@
 import {
-  forwardRef,
   useRef,
   useMemo,
   useEffect,
@@ -13,7 +12,7 @@ import { getAssetUrl } from "../utils/assetUrl";
 const BAKERY_MODEL_URL = getAssetUrl("/assets/models/Bakery.glb");
 
 /** 빵집 배경이 화면에 추가될 때 모델을 불러와 장면에 필요한 애니메이션을 제공한다. */
-export const Bakery = forwardRef(({ onLoaded, ...props }, ref) => {
+export function Bakery({ ref, onLoaded, ...props }) {
   const group = useRef();
   const { scene, animations } = useGLTF(BAKERY_MODEL_URL);
   const cloned = useMemo(() => SkeletonUtils.clone(scene), [scene]);
@@ -41,4 +40,4 @@ export const Bakery = forwardRef(({ onLoaded, ...props }, ref) => {
   }, [actions, mixer, onLoaded]);
 
   return <primitive ref={group} object={cloned} {...props} />;
-});
+}

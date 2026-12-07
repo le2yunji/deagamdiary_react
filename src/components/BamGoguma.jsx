@@ -1,6 +1,5 @@
 import {
   useEffect,
-  forwardRef,
   useRef,
   useMemo,
   useImperativeHandle,
@@ -14,7 +13,7 @@ import { getAssetUrl } from "../utils/assetUrl";
 const BAM_GOGUMA_MODEL_URL = getAssetUrl("/assets/models/BamGoguma.glb");
 
 /** 밤고구마 GLB를 복제하고 단발 애니메이션을 장면에 제공한다. */
-export const BamGoguma = forwardRef(({ onLoaded, ...props }, ref) => {
+export function BamGoguma({ ref, onLoaded, ...props }) {
   const group = useRef();
   const { scene, animations } = useGLTF(BAM_GOGUMA_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
@@ -158,6 +157,6 @@ export const BamGoguma = forwardRef(({ onLoaded, ...props }, ref) => {
       </group>
     </group>
   );
-});
+}
 
 useGLTF.preload(BAM_GOGUMA_MODEL_URL);

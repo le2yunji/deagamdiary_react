@@ -1,4 +1,4 @@
-import { useEffect, forwardRef, useRef, useMemo } from "react";
+import { useEffect, useImperativeHandle, useRef, useMemo } from "react";
 import { useGraph } from "@react-three/fiber";
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
@@ -7,15 +7,14 @@ import { getAssetUrl } from "../utils/assetUrl";
 const ALBA_GAMZA_MODEL_URL = getAssetUrl("/assets/models/Gamza_Board.glb");
 
 /** 알바 장면 감자 GLB와 애니메이션을 장면 제어 코드에 연결한다. */
-export const AlbaGamza = forwardRef(function AlbaGamza(
-  { onLoaded, ...props },
-  ref,
-) {
+export function AlbaGamza({ ref, onLoaded, ...props }) {
   const group = useRef();
   const { scene, animations } = useGLTF(ALBA_GAMZA_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
   const { nodes, materials } = useGraph(clone);
   const { actions, mixer } = useAnimations(animations, group);
+
+  useImperativeHandle(ref, () => group.current);
 
   // 외부에서 액션, mixer 접근 가능하게 전달 + 반복 없이 재생 설정
   useEffect(() => {
@@ -24,17 +23,9 @@ export const AlbaGamza = forwardRef(function AlbaGamza(
         action.clampWhenFinished = true;
       });
 
-      // ref 전달
-      if (ref) {
-        if (typeof ref === "function") {
-          ref(group.current);
-        } else {
-          ref.current = group.current;
-        }
-      }
       onLoaded({ ref: group.current, mixer, actions }); // ✅ ref 전달
     }
-  }, [onLoaded, mixer, actions, ref]);
+  }, [onLoaded, mixer, actions]);
 
   // 모든 mesh에 castShadow 적용
   useEffect(() => {
@@ -143,6 +134,6 @@ export const AlbaGamza = forwardRef(function AlbaGamza(
       </group>
     </group>
   );
-});
+}
 
 useGLTF.preload(ALBA_GAMZA_MODEL_URL);

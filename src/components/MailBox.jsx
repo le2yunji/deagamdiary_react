@@ -3,7 +3,6 @@
 import {
   useRef,
   useEffect,
-  forwardRef,
   useImperativeHandle,
   useMemo,
 } from "react";
@@ -15,7 +14,7 @@ import { getAssetUrl } from "../utils/assetUrl";
 const MAIL_BOX_MODEL_URL = getAssetUrl("/assets/models/MailBox.glb");
 
 /** 우편함 GLB를 복제하고 메시 그림자를 설정해 장면에 제공한다. */
-export const MailBox = forwardRef(({ onLoaded, ...props }, ref) => {
+export function MailBox({ ref, onLoaded, ...props }) {
   const group = useRef();
   const { scene } = useGLTF(MAIL_BOX_MODEL_URL);
   const clonedScene = useMemo(() => SkeletonUtils.clone(scene), [scene]);
@@ -41,6 +40,6 @@ export const MailBox = forwardRef(({ onLoaded, ...props }, ref) => {
       <primitive object={clonedScene} />
     </group>
   );
-});
+}
 
 useGLTF.preload(MAIL_BOX_MODEL_URL);

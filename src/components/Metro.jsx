@@ -2,7 +2,6 @@
 
 import {
   useEffect,
-  forwardRef,
   useRef,
   useMemo,
   useImperativeHandle,
@@ -15,7 +14,7 @@ import { getAssetUrl } from "../utils/assetUrl";
 const METRO_MODEL_URL = getAssetUrl("/assets/models/Metro-draco.glb");
 
 /** 지하철 GLB를 복제하고 장면 애니메이션 제어 정보를 전달한다. */
-export const Metro = forwardRef(({ onLoaded, ...props }, ref) => {
+export function Metro({ ref, onLoaded, ...props }) {
   const group = useRef();
   const { scene, animations } = useGLTF(METRO_MODEL_URL);
 
@@ -49,6 +48,6 @@ export const Metro = forwardRef(({ onLoaded, ...props }, ref) => {
       <primitive object={clonedScene} />
     </group>
   );
-});
+}
 
 useGLTF.preload(METRO_MODEL_URL);
