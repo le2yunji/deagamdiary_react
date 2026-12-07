@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { Scene } from "./Scene";
+import type { PlayerHandle } from "./components/PlayerController";
 import StartScreen from "./components/StartScreen";
 import StartGuide from "./components/StartGuide";
 import SoundControls from "./components/SoundControls";
@@ -19,10 +20,6 @@ type BackgroundMusicAction =
   | { type: "pause-main" }
   | { type: "set-main-volume"; volume: number }
   | { type: "play-ending-track" };
-
-type PlayerHandle = Pick<THREE.Object3D, "position" | "scale" | "visible"> & {
-  animations: Partial<Record<string, THREE.AnimationAction | null>> | null;
-};
 
 /** 시작 흐름과 3D 장면을 연결하고 자막·포스터·엔딩을 표시한다. */
 export default function AppWithStartScreen() {
