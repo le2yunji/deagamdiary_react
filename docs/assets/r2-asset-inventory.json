@@ -877,7 +877,7 @@
       "size": 346420,
       "sha256": "a3f78c300dfe1792aa746ec8586c974b28fd96b9c059db67ec70ac770671573a",
       "gitTracked": false,
-      "references": ["src/components/BakeryGamza.jsx"]
+      "references": ["src/components/BakeryGamza.tsx"]
     },
     {
       "sourcePath": "public/assets/models/BakeryMemo.glb",
@@ -897,7 +897,7 @@
       "size": 2202228,
       "sha256": "73031966e5914334f56a411858306d89c3dc189f67f493f1a30371d409503c5c",
       "gitTracked": false,
-      "references": ["src/components/BamGoguma.jsx"]
+      "references": ["src/components/BamGoguma.tsx"]
     },
     {
       "sourcePath": "public/assets/models/CafeScene.glb",
