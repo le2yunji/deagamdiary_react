@@ -97,7 +97,7 @@
       "size": 512560,
       "sha256": "b6f7a41509c2aebcaf4c13cc528bad4ad862d1e655bf1ddb4f5e7580188eed16",
       "gitTracked": true,
-      "references": ["src/scenes/CafeScene.jsx"]
+      "references": ["src/scenes/CafeScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/classScene_bgm.mp3",
@@ -347,7 +347,7 @@
       "size": 351985,
       "sha256": "d5f2de1e25a0c5616a2078fc4034a02e075bfdf97ee062a99da1f75464f46ca2",
       "gitTracked": false,
-      "references": ["src/scenes/CafeScene.jsx"]
+      "references": ["src/scenes/CafeScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/cafe_script.png",
@@ -367,7 +367,7 @@
       "size": 141227,
       "sha256": "1d2bfd98663419c8499e3ffba99bf479a0e685136ea3968c8f2a6cc43bc4aef6",
       "gitTracked": false,
-      "references": ["src/scenes/CafeScene.jsx"]
+      "references": ["src/scenes/CafeScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/classTrigger.png",
@@ -427,7 +427,7 @@
       "size": 493468,
       "sha256": "7afaaa93a113e4e93d77ff1ace37bb12a75344c7ce2f54717750651cc15353f6",
       "gitTracked": false,
-      "references": ["src/scenes/CafeScene.jsx"]
+      "references": ["src/scenes/CafeScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/coffee2.webp",
@@ -437,7 +437,7 @@
       "size": 506180,
       "sha256": "45ce07c99763ebd0203429f3a4ce051deec7970694e31dbba1d6ca0eed23cb36",
       "gitTracked": false,
-      "references": ["src/scenes/CafeScene.jsx"]
+      "references": ["src/scenes/CafeScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/coffee3.webp",
@@ -447,7 +447,7 @@
       "size": 432720,
       "sha256": "c0efb90b7ef8d64ce55a1a786ebf8ff49fb6b926dfaf62c574d6cc6937dfe7b8",
       "gitTracked": false,
-      "references": ["src/scenes/CafeScene.jsx"]
+      "references": ["src/scenes/CafeScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/coffee4.webp",
@@ -457,7 +457,7 @@
       "size": 398946,
       "sha256": "a48da02a7560342da12d65b0836e285a3fbc746a371575629e81291295abf4a7",
       "gitTracked": false,
-      "references": ["src/scenes/CafeScene.jsx"]
+      "references": ["src/scenes/CafeScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/firecracker.gif",
@@ -907,7 +907,7 @@
       "size": 4576648,
       "sha256": "964a39a77b2a306d5f097a560ff09936d5be8b17bfce1a3591e33793783e6293",
       "gitTracked": false,
-      "references": ["src/components/Cafe.jsx"]
+      "references": ["src/components/Cafe.tsx"]
     },
     {
       "sourcePath": "public/assets/models/ClassroomGamAnim.glb",
@@ -987,7 +987,7 @@
       "size": 1239584,
       "sha256": "7cb556adf7572e9b482a852459903ddd55de85fe93488c950a3231f9818cb18a",
       "gitTracked": true,
-      "references": ["src/components/CafeGamza.jsx"]
+      "references": ["src/components/CafeGamza.tsx"]
     },
     {
       "sourcePath": "public/assets/models/Gamza_Nomoney.glb",

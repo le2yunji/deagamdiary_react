@@ -21,7 +21,7 @@
 | 1 | `StartGuide.tsx` 연결 마무리, 확인 후 `AppWithStartScreen.tsx` 전환 | 안내 준비, 1장, 2장, 완료 | [AppWithStartScreen.jsx, 가이드 상태와 이벤트](../../../src/AppWithStartScreen.jsx#L11) · [SceneContent.jsx, 카메라 복귀](../../../src/SceneContent.jsx#L62) |
 | 2 | `StartScreen.tsx` 추가 | 시작 전, 영상 재생, 입장 버튼 표시, 입장 | [index.html, 시작 버튼과 영상](../../../index.html#L43) · [AppWithStartScreen.jsx, 11초 타이머](../../../src/AppWithStartScreen.jsx#L104) |
 | 3 | `SoundControls.tsx` 추가, 배경음악 제어 정리 | 사용자의 소리 설정과 현재 배경음악 | [index.html, 오디오와 버튼](../../../index.html#L62) · [EscalatorScene.tsx, 엔딩 음악 선택](../../../src/scenes/EscalatorScene.tsx#L95) |
-| 4 | `ScenePrompt.tsx` 추가 | 현재 표시할 장면 대사 | [ScenePrompt.tsx, 자막 표시](../../../src/components/ScenePrompt.tsx) · [CafeScene.jsx, 거리 감지](../../../src/scenes/CafeScene.jsx#L194) |
+| 4 | `ScenePrompt.tsx` 추가 | 현재 표시할 장면 대사 | [ScenePrompt.tsx, 자막 표시](../../../src/components/ScenePrompt.tsx) · [CafeScene.tsx, 거리 감지](../../../src/scenes/CafeScene.tsx) |
 | 5 | `PosterOverlay.tsx` 추가, `AlbaPosters.tsx` 연결 | 선택한 포스터와 포스터 클릭 안내 | [AlbaPosters.tsx, 포스터 클릭](../../../src/components/AlbaPosters.tsx) · [PosterOverlay.tsx, 포스터 표시와 닫기](../../../src/components/PosterOverlay.tsx) |
 | 6 | `EndingScreen.tsx` 추가 | 로딩 준비, 암전, 페이드, 후일담 | [EndingScreen.tsx, 암전과 영상](../../../src/components/EndingScreen.tsx) · [EscalatorScene.tsx, 엔딩 시작](../../../src/scenes/EscalatorScene.tsx) |
 
@@ -112,7 +112,7 @@ useEffect(() => {
 + if (!soundEnabled) {
 ```
 
-- [ ] `soundEnabled`와 배경음악의 재생·일시 정지·곡 전환은 앱 쪽에서 한곳에 둔다. 사용하는 장면은 `Scene.jsx`와 `SceneContent.jsx`를 거쳐 필요한 값이나 콜백을 받는다. `bg-audio`, `bg-audio2`를 React의 오디오 요소로 옮길 때 [엘리베이터](../../../src/scenes/EscalatorScene.tsx#L95), [우편함](../../../src/scenes/MailScene.jsx#L49), [카페](../../../src/scenes/CafeScene.jsx#L65), [알바](../../../src/scenes/AlbaScene.jsx#L162)처럼 두 ID를 읽는 장면을 검색해 함께 연결한다. 실제 재생 상태와 사용자의 소리 설정은 별개 값이다. 장면 때문에 잠깐 멈춘 배경음악은 소리 설정을 끈 상태와 구별한다.
+- [ ] `soundEnabled`와 배경음악의 재생·일시 정지·곡 전환은 앱 쪽에서 한곳에 둔다. 사용하는 장면은 `Scene.jsx`와 `SceneContent.jsx`를 거쳐 필요한 값이나 콜백을 받는다. `bg-audio`, `bg-audio2`를 React의 오디오 요소로 옮길 때 [엘리베이터](../../../src/scenes/EscalatorScene.tsx#L95), [우편함](../../../src/scenes/MailScene.jsx#L49), [카페](../../../src/scenes/CafeScene.tsx), [알바](../../../src/scenes/AlbaScene.jsx#L162)처럼 두 ID를 읽는 장면을 검색해 함께 연결한다. 실제 재생 상태와 사용자의 소리 설정은 별개 값이다. 장면 때문에 잠깐 멈춘 배경음악은 소리 설정을 끈 상태와 구별한다.
 - [ ] **완료 기준** 토글 아이콘과 재생 상태가 맞는다. 소리를 끄고 엘리베이터에 타면 엔딩 쪽 배경음악도 조용하다. 소리를 켠 상태에서는 새 곡으로 전환되고, 일반 장면이 끝나면 사용자 설정에 맞춰 재개된다.
 
 ## 4. 카페부터 장면 대사를 `ScenePrompt.tsx`로 옮기기
@@ -123,7 +123,7 @@ useEffect(() => {
 
 | 장면 | 기본 표시 거리 | 거리 감지 코드 |
 | --- | --- | --- |
-| 카페 | 3 이상 25 미만 | [CafeScene.jsx](../../../src/scenes/CafeScene.jsx) |
+| 카페 | 3 이상 25 미만 | [CafeScene.tsx](../../../src/scenes/CafeScene.tsx) |
 | 클래스룸 | 3 이상 25 미만 | [ClassroomScene.tsx](../../../src/scenes/ClassroomScene.tsx) |
 | 노머니 | 3 이상 20 미만 | [NomoneyScene.jsx](../../../src/scenes/NomoneyScene.jsx) |
 | 알바 | 2 이상 15 미만 | [AlbaScene.jsx](../../../src/scenes/AlbaScene.jsx) |

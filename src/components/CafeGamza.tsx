@@ -1,4 +1,3 @@
-// components/CafeGamza.jsx
 import {
   useEffect,
   useRef,
@@ -9,31 +8,42 @@ import { useGLTF, useAnimations } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
 import { useGraph } from "@react-three/fiber";
+import type { SceneModelProps } from "../sceneModels";
 import { getAssetUrl } from "../utils/assetUrl";
 
 const CAFE_GAMZA_MODEL_URL = getAssetUrl("/assets/models/Gamza_Coffee.glb");
 
+type CafeGamzaNodes = Record<string, THREE.Object3D> &
+  Record<`Cube001_${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15}`, THREE.SkinnedMesh>;
+
 /** 카페 감자 GLB와 단발 애니메이션을 장면 제어 코드에 연결한다. */
-export function CafeGamza({ ref, onLoaded, ...props }) {
-  const group = useRef();
+export function CafeGamza({ ref, onLoaded, ...props }: SceneModelProps) {
+  const group = useRef<THREE.Group>(null);
   const { scene, animations } = useGLTF(CAFE_GAMZA_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
-  const { nodes, materials } = useGraph(clone);
+  const { nodes: graphNodes, materials } = useGraph(clone);
+  const nodes = graphNodes as CafeGamzaNodes;
   const { actions, mixer } = useAnimations(animations, group);
 
-  useImperativeHandle(ref, () => group.current);
+  useImperativeHandle<THREE.Group | null, THREE.Group | null>(
+    ref,
+    () => group.current,
+  );
 
   useEffect(() => {
     if (group.current) {
       group.current.traverse((child) => {
-        if (child.isMesh || child.isSkinnedMesh) {
+        if (child instanceof THREE.Mesh) {
           child.castShadow = true;
           child.receiveShadow = true;
-          child.material.side = THREE.FrontSide;
+          if (!Array.isArray(child.material)) {
+            child.material.side = THREE.FrontSide;
+          }
         }
       });
 
       Object.values(actions).forEach((action) => {
+        if (!action) return;
         action.setLoop(THREE.LoopOnce, 1);
         action.clampWhenFinished = true;
       });
@@ -191,5 +201,3 @@ export function CafeGamza({ ref, onLoaded, ...props }) {
     </group>
   );
 }
-
-useGLTF.preload(CAFE_GAMZA_MODEL_URL);

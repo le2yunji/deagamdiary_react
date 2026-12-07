@@ -8,31 +8,62 @@ import { useGraph } from "@react-three/fiber";
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
+import type { SceneModelProps } from "../sceneModels";
 import { getAssetUrl } from "../utils/assetUrl";
 
 const CAFE_MODEL_URL = getAssetUrl("/assets/models/CafeScene.glb");
 
+type CafeMeshName =
+  | "Gamza003"
+  | "Cylinder004"
+  | "Cylinder004_1"
+  | "Cylinder004_2"
+  | "Cube003"
+  | "Cube003_1"
+  | "Cube051"
+  | "Cube051_1"
+  | "Cube051_2"
+  | "Cylinder_1"
+  | "Cylinder_2"
+  | "Cylinder_3";
+
+type CafeSkinnedMeshName =
+  | `Sphere_${1 | 2}`
+  | `Cube023_${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8}`
+  | `Cube044_${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16}`;
+
+type CafeNodes = Record<string, THREE.Object3D> &
+  Record<CafeMeshName, THREE.Mesh> &
+  Record<CafeSkinnedMeshName, THREE.SkinnedMesh>;
+
 /** 카페 배경 GLB를 복제하고 장면 애니메이션 제어 정보를 전달한다. */
-export function Cafe({ ref, onLoaded, ...props }) {
-  const group = useRef();
+export function Cafe({ ref, onLoaded, ...props }: SceneModelProps) {
+  const group = useRef<THREE.Group>(null);
   const { scene, animations } = useGLTF(CAFE_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
-  const { nodes, materials } = useGraph(clone);
+  const { nodes: graphNodes, materials } = useGraph(clone);
+  const nodes = graphNodes as CafeNodes;
   const { actions, mixer } = useAnimations(animations, group);
 
-  useImperativeHandle(ref, () => group.current);
+  useImperativeHandle<THREE.Group | null, THREE.Group | null>(
+    ref,
+    () => group.current,
+  );
 
   useEffect(() => {
     if (group.current) {
       group.current.traverse((child) => {
-        if (child.isMesh || child.isSkinnedMesh) {
+        if (child instanceof THREE.Mesh) {
           child.castShadow = true;
           child.receiveShadow = true;
-          child.material.side = THREE.FrontSide;
+          if (!Array.isArray(child.material)) {
+            child.material.side = THREE.FrontSide;
+          }
         }
       });
 
       Object.values(actions).forEach((action) => {
+        if (!action) return;
         action.setLoop(THREE.LoopOnce, 1);
         action.clampWhenFinished = true;
       });
@@ -365,5 +396,3 @@ export function Cafe({ ref, onLoaded, ...props }) {
     </group>
   );
 }
-
-useGLTF.preload(CAFE_MODEL_URL);
