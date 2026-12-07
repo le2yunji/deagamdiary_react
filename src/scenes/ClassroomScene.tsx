@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { Suspense, useRef, useState, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useSpotTexture } from "../hooks/useSceneTexture";
 import { useScenePrompt } from "../hooks/useScenePrompt";
@@ -15,12 +15,18 @@ import { gsap } from "gsap";
 import { disappearPlayer, appearPlayer } from "../utils/Common";
 
 import CloudEffect from "../components/CloudEffect";
+import SceneModelBoundary from "../components/SceneModelBoundary";
 import { Classroom } from "../components/Classroom";
 import { Onion } from "../components/Onion";
 import { ClassroomGamza } from "../components/ClassroomGamza";
 import ManualAudioPlayer from "../utils/ManualAudioPlayer";
 import { getAssetUrl } from "../utils/assetUrl";
-import { useSceneControls } from "../sceneControls";
+import {
+  useSceneControls,
+  type SceneAudioHandle,
+  type SceneMusicProps,
+} from "../sceneControls";
+import type { AnimatedSceneModel } from "../sceneModels";
 
 const slidePaths = [
   getAssetUrl("/assets/images/ppt1.webp"),
@@ -47,13 +53,16 @@ const CLASS_ONION_AUDIO_URL = getAssetUrl(
   "/assets/audio/classScene_onion_daegam.mp3",
 );
 const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
+const CLASSROOM_LOAD_DISTANCE = 50;
+const CLASSROOM_PROMPT_DISTANCE = 25;
+const CLASSROOM_TRIGGER_DISTANCE = 3;
 
-/** 교실 발표 장면의 슬라이드·대화·모델·카메라·오디오 진행을 제어한다. */
+/** 플레이어가 교실에 가까워지면 모델을 불러오고, 준비된 모델로 발표를 시작한다. */
 export default function ClassroomScene({
   onBackgroundMusicChange,
   playerRef,
   onPromptVisibilityChange,
-}) {
+}: SceneMusicProps) {
   const {
     setCameraTarget,
     setDisableMovement,
@@ -64,38 +73,39 @@ export default function ClassroomScene({
   } = useSceneControls();
   const setPromptVisible = useScenePrompt("classroom", onPromptVisibilityChange);
   const { scene } = useThree();
-  const group = useRef();
-  const classroomSpotRef = useRef();
+  const group = useRef<THREE.Group>(null);
+  const classroomSpotRef = useRef<THREE.Mesh>(null);
 
-  const classroomRef = useRef();
-  const classroomActions = useRef();
-  const classroomMixer = useRef();
+  const classroomRef = useRef<THREE.Group>(null);
+  const classroomActions = useRef<AnimatedSceneModel["actions"]>(null);
+  const classroomMixer = useRef<THREE.AnimationMixer>(null);
 
-  const classroomGamzaRef = useRef();
-  const classroomGamzaActions = useRef();
-  const classroomGamzaMixer = useRef();
+  const classroomGamzaRef = useRef<THREE.Group>(null);
+  const classroomGamzaActions = useRef<AnimatedSceneModel["actions"]>(null);
+  const classroomGamzaMixer = useRef<THREE.AnimationMixer>(null);
 
-  const onionRef = useRef();
-  const onionActions = useRef();
-  const onionMixer = useRef();
+  const onionRef = useRef<THREE.Group>(null);
+  const onionActions = useRef<AnimatedSceneModel["actions"]>(null);
+  const onionMixer = useRef<THREE.AnimationMixer>(null);
 
-  const talkInterval = useRef(null);
-  const [cloudPosition, setCloudPosition] = useState(null);
-  const slidesRef = useRef([]);
-  const talksRef = useRef([]);
+  const talkInterval = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [shouldLoadModels, setShouldLoadModels] = useState(false);
+  const [cloudPosition, setCloudPosition] = useState<THREE.Vector3Tuple | null>(null);
+  const slidesRef = useRef<THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>[]>([]);
+  const talksRef = useRef<THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>[]>([]);
   const slideStarted = useRef(false);
 
-  const classAudioRef = useRef();
-  const presentAudioRef = useRef();
-  const bbongAudioRef = useRef();
-  const bbyongAudioRef = useRef();
+  const classAudioRef = useRef<SceneAudioHandle>(null);
+  const presentAudioRef = useRef<SceneAudioHandle>(null);
+  const bbongAudioRef = useRef<SceneAudioHandle>(null);
+  const bbyongAudioRef = useRef<SceneAudioHandle>(null);
 
-  const cloudRef = useRef();
+  const cloudRef = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.Material>>(null);
 
   const ClassroomSpotMeshPosition = new Vector3(-99, 0.005, -70);
   const classTexture = useSpotTexture(CLASS_TRIGGER_URL);
 
-  const classZzal = useRef();
+  const classZzal = useRef<THREE.Mesh>(null);
 
   useEffect(() => {
     const loader = new THREE.TextureLoader();
@@ -152,7 +162,7 @@ export default function ClassroomScene({
     });
   }, [scene]);
 
-  const pptClickRef = useRef();
+  const pptClickRef = useRef<THREE.Mesh>(null);
   const pptClickMeshPosition = new Vector3(-92.1, 6.8, -69.5);
   const pptClickTexture = useSpotTexture(PPT_CLICK_URL);
 
@@ -212,7 +222,7 @@ export default function ClassroomScene({
       slidesRef.current = [];
       for (const mesh of meshes) {
         scene.remove(mesh);
-        mesh.material.map.dispose();
+        mesh.material.map?.dispose();
         mesh.material.dispose();
       }
       geometry.dispose();
@@ -247,12 +257,12 @@ export default function ClassroomScene({
     talksRef.current = meshes;
 
     return () => {
-      clearInterval(talkInterval.current);
+      clearInterval(talkInterval.current ?? undefined);
       talkInterval.current = null;
       talksRef.current = [];
       for (const mesh of meshes) {
         scene.remove(mesh);
-        mesh.material.map.dispose();
+        mesh.material.map?.dispose();
         mesh.material.dispose();
       }
       geometry.dispose();
@@ -296,9 +306,10 @@ export default function ClassroomScene({
     if (!slides.length) return;
     classAudioRef.current?.play();
     presentAudioRef.current?.play();
-    pptClickRef.current.visible = false;
+    if (pptClickRef.current) pptClickRef.current.visible = false;
     animateTalkBubbles();
     let index = 0;
+    /** 현재 슬라이드를 띄우고 전환이 끝나면 다음 장으로 넘어간다. */
     const animateSlide = () => {
       const slide = slides[index];
       if (!slide) return;
@@ -327,25 +338,30 @@ export default function ClassroomScene({
               }
               if (index >= slides.length) {
                 triggerCloudEffect();
-                gsap.to(classroomGamzaRef.current.position, {
-                  x: -90,
-                  y: 2,
-                  z: -68,
-                  duration: 0.3,
-                  ease: "power3.inOut",
-                });
+                const gamza = classroomGamzaRef.current;
+                if (gamza) {
+                  gsap.to(gamza.position, {
+                    x: -90,
+                    y: 2,
+                    z: -68,
+                    duration: 0.3,
+                    ease: "power3.inOut",
+                  });
 
-                gsap.to(classroomGamzaRef.current.scale, {
-                  x: 0,
-                  y: 0,
-                  z: 0,
-                  duration: 0.3,
-                  ease: "power3.inOut",
-                });
+                  gsap.to(gamza.scale, {
+                    x: 0,
+                    y: 0,
+                    z: 0,
+                    duration: 0.3,
+                    ease: "power3.inOut",
+                  });
+                }
 
-                const onionAnimation = onionActions.current["Scene"];
-                onionAnimation.timeScale = 0.65;
-                onionAnimation.play();
+                const onionAnimation = onionActions.current?.Scene;
+                if (onionAnimation) {
+                  onionAnimation.timeScale = 0.65;
+                  onionAnimation.play();
+                }
 
                 setTimeout(() => {
                   animateCamera({
@@ -367,9 +383,12 @@ export default function ClassroomScene({
                     });
                   }, 1000);
                 }, 1000);
-                playerRef.current.visible = false;
-                playerRef.current.position.set(-94, 0, -48);
-                playerRef.current.scale.set(0.3, 0.3, 0.3);
+                const player = playerRef.current;
+                if (player) {
+                  player.visible = false;
+                  player.position.set(-94, 0, -48);
+                  player.scale.set(0.3, 0.3, 0.3);
+                }
 
                 setTimeout(() => {
                   restorePlayerAfterClass();
@@ -389,12 +408,12 @@ export default function ClassroomScene({
 
   /** 장면을 마치고 플레이어와 배경음악을 복귀시킨다. */
   const restorePlayerAfterClass = () => {
-    classAudioRef.current.stop();
-    bbongAudioRef.current.stop();
-    presentAudioRef.current.stop();
+    classAudioRef.current?.stop();
+    bbongAudioRef.current?.stop();
+    presentAudioRef.current?.stop();
 
     restoreMainCamera();
-    playerRef.current.visible = true;
+    if (playerRef.current) playerRef.current.visible = true;
 
     appearPlayer(playerRef, 1.2);
     setCameraTarget(new Vector3(-99.5, 0, -35.5));
@@ -404,8 +423,8 @@ export default function ClassroomScene({
   };
 
   const triggered = useRef(false); // ✅ 상태를 즉시 바꾸고 반영되도록
-  const pausedGamzaAction = useRef(null); // 👉 현재 일시정지한 액션 저장용
-  const pausedOnionAction = useRef(null); // 👉 현재 일시정지한 액션 저장용
+  const pausedGamzaAction = useRef<THREE.AnimationAction>(null); // 👉 현재 일시정지한 액션 저장용
+  const pausedOnionAction = useRef<THREE.AnimationAction>(null); // 👉 현재 일시정지한 액션 저장용
 
   // ✅ 클래스룸 스팟 매쉬 도달 시 / 시작
   useFrame(() => {
@@ -415,9 +434,27 @@ export default function ClassroomScene({
       .setY(0)
       .distanceTo(ClassroomSpotMeshPosition);
 
-    setPromptVisible(dist >= 3 && dist < 25);
+    if (dist < CLASSROOM_LOAD_DISTANCE && !shouldLoadModels) {
+      setShouldLoadModels(true);
+    }
 
-    if (dist < 3 && !triggered.current) {
+    if (dist < CLASSROOM_TRIGGER_DISTANCE) {
+      const classroom = classroomRef.current;
+      const gamza = classroomGamzaRef.current;
+      const onion = onionRef.current;
+      const animation = classroomActions.current?.Scene;
+      const gamzaAnimation = classroomGamzaActions.current?.Scene;
+      const onionAnimation = onionActions.current?.Scene;
+
+      if (
+        !classroom || !gamza || !onion ||
+        !animation || !gamzaAnimation || !onionAnimation
+      ) {
+        setPromptVisible(true);
+        return;
+      }
+
+      setPromptVisible(false);
       bbyongAudioRef.current?.play();
 
       onBackgroundMusicChange({ type: "pause-main" });
@@ -427,10 +464,13 @@ export default function ClassroomScene({
       disappearPlayer(playerRef);
       triggerCloudEffect();
       setDisableMovement(true);
-      scene.remove(scene.getObjectByName("classroomSpot"));
-      if (classroomSpotRef.current) classroomSpotRef.current.visible = false;
+      const classroomSpot = classroomSpotRef.current;
+      if (classroomSpot) {
+        scene.remove(classroomSpot);
+        classroomSpot.visible = false;
+      }
 
-      gsap.to(classroomRef.current.scale, {
+      gsap.to(classroom.scale, {
         x: 5.5,
         y: 5.5,
         z: 5.5,
@@ -440,7 +480,7 @@ export default function ClassroomScene({
 
       setTimeout(() => {
         bbongAudioRef.current?.play();
-        gsap.to(classroomGamzaRef.current.scale, {
+        gsap.to(gamza.scale, {
           x: 5.6,
           y: 5.6,
           z: 5.6,
@@ -449,7 +489,7 @@ export default function ClassroomScene({
         });
         setTimeout(() => {
           bbongAudioRef.current?.play();
-          gsap.to(onionRef.current.scale, {
+          gsap.to(onion.scale, {
             x: 5.6,
             y: 5.6,
             z: 5.6,
@@ -458,11 +498,9 @@ export default function ClassroomScene({
           });
         }, 500);
 
-        const onionAnimation = onionActions.current["Scene"];
         onionAnimation.timeScale = 0.65;
         onionAnimation.reset().play();
 
-        const gamzaAnimation = classroomGamzaActions.current["Scene"];
         gamzaAnimation.timeScale = 0.65;
         gamzaAnimation.reset().play();
 
@@ -476,7 +514,6 @@ export default function ClassroomScene({
         }, 1000); // 1초
       }, 500);
 
-      const animation = classroomActions.current["Scene"];
       animation.timeScale = 0.7;
       animation.reset().play();
 
@@ -503,8 +540,11 @@ export default function ClassroomScene({
 
       setTimeout(() => {
         setTimeout(() => {
+          const pptClick = pptClickRef.current;
+          if (!pptClick) return;
+
           // 2. 등장 애니메이션 (0 → 1)
-          gsap.to(pptClickRef.current.scale, {
+          gsap.to(pptClick.scale, {
             duration: 0.5,
             x: 1,
             y: 1,
@@ -512,7 +552,7 @@ export default function ClassroomScene({
             ease: "expo.out",
             onComplete: () => {
               // 3. 깜빡임 애니메이션 (0.8 ↔ 1.1 반복)
-              gsap.to(pptClickRef.current.scale, {
+              gsap.to(pptClick.scale, {
                 duration: 0.6,
                 x: 0.8,
                 y: 0.8,
@@ -523,11 +563,13 @@ export default function ClassroomScene({
                 repeatDelay: 0.1,
               });
               // → 처음 값을 0.8로 낮추는 트릭
-              pptClickRef.current.scale.set(1.1, 1.1, 1.1);
+              pptClick.scale.set(1.1, 1.1, 1.1);
             },
           });
         }, 500);
       }, 2000);
+    } else {
+      setPromptVisible(dist < CLASSROOM_PROMPT_DISTANCE);
     }
   });
 
@@ -555,39 +597,47 @@ export default function ClassroomScene({
     <group ref={group}>
       {cloudPosition && <CloudEffect position={cloudPosition} />}
 
-      <Onion
-        ref={onionRef}
-        position={[-96, 0.8, -66]}
-        rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
-        scale={[0, 0, 0]}
-        // scale={[1, 1, 1]}
-        onLoaded={({ mixer, actions }) => {
-          onionMixer.current = mixer;
-          onionActions.current = actions;
-        }}
-      />
-
-      <ClassroomGamza
-        ref={classroomGamzaRef}
-        position={[-95.5, 0.8, -66.3]}
-        rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
-        scale={[0, 0, 0]}
-        onLoaded={({ mixer, actions }) => {
-          classroomGamzaMixer.current = mixer;
-          classroomGamzaActions.current = actions;
-        }}
-      />
-      <Classroom
-        ref={classroomRef}
-        position={[-96, 0.8, -66]}
-        rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
-        scale={[0, 0, 0]}
-        onLoaded={({ mixer, actions }) => {
-          classroomMixer.current = mixer;
-          classroomActions.current = actions;
-        }}
-        onClick={handleClassroomClick}
-      />
+      {shouldLoadModels && (
+        <SceneModelBoundary>
+          <Suspense fallback={null}>
+            <Onion
+              ref={onionRef}
+              position={[-96, 0.8, -66]}
+              rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ mixer, actions }) => {
+                onionMixer.current = mixer;
+                onionActions.current = actions;
+              }}
+            />
+          </Suspense>
+          <Suspense fallback={null}>
+            <ClassroomGamza
+              ref={classroomGamzaRef}
+              position={[-95.5, 0.8, -66.3]}
+              rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ mixer, actions }) => {
+                classroomGamzaMixer.current = mixer;
+                classroomGamzaActions.current = actions;
+              }}
+            />
+          </Suspense>
+          <Suspense fallback={null}>
+            <Classroom
+              ref={classroomRef}
+              position={[-96, 0.8, -66]}
+              rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ mixer, actions }) => {
+                classroomMixer.current = mixer;
+                classroomActions.current = actions;
+              }}
+              onClick={handleClassroomClick}
+            />
+          </Suspense>
+        </SceneModelBoundary>
+      )}
 
       <ManualAudioPlayer
         ref={classAudioRef}

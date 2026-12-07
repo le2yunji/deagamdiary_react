@@ -1,5 +1,3 @@
-// component/Classroom.jsx
-
 import {
   useRef,
   useEffect,
@@ -9,6 +7,7 @@ import {
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
+import type { SceneModelProps } from "../sceneModels";
 import { getAssetUrl } from "../utils/assetUrl";
 
 const CLASSROOM_MODEL_URL = getAssetUrl(
@@ -16,8 +15,8 @@ const CLASSROOM_MODEL_URL = getAssetUrl(
 );
 
 /** 교실 배경 GLB를 복제하고 재질·그림자·애니메이션을 설정한다. */
-export function Classroom({ ref, onLoaded, ...props }) {
-  const group = useRef();
+export function Classroom({ ref, onLoaded, ...props }: SceneModelProps) {
+  const group = useRef<THREE.Group>(null);
   const { scene, animations } = useGLTF(CLASSROOM_MODEL_URL);
   const { actions, mixer } = useAnimations(animations, group);
 
@@ -26,9 +25,13 @@ export function Classroom({ ref, onLoaded, ...props }) {
 
     // ✅ clone 하면서 mesh 단위로 직접 찾음
     clone.traverse((child) => {
-      if (child.isMesh) {
+      if (child instanceof THREE.Mesh) {
         // 💡 조건: 이름이 mesh_25이고, 재질 이름이 Black이면
-        if (child.name === "mesh_25" && child.material?.name === "Black") {
+        if (
+          child.name === "mesh_25" &&
+          !Array.isArray(child.material) &&
+          child.material.name === "Black"
+        ) {
           child.material = new THREE.MeshStandardMaterial({
             color: "white",
             side: THREE.DoubleSide,
@@ -43,19 +46,25 @@ export function Classroom({ ref, onLoaded, ...props }) {
     return clone;
   }, [scene]);
 
-  useImperativeHandle(ref, () => group.current);
+  useImperativeHandle<THREE.Group | null, THREE.Group | null>(
+    ref,
+    () => group.current,
+  );
 
   useEffect(() => {
     if (group.current) {
       group.current.traverse((child) => {
-        if (child.isMesh || child.isSkinnedMesh) {
+        if (child instanceof THREE.Mesh) {
           child.castShadow = true;
           child.receiveShadow = true;
-          child.material.side = THREE.FrontSide;
+          if (!Array.isArray(child.material)) {
+            child.material.side = THREE.FrontSide;
+          }
         }
       });
 
       Object.values(actions).forEach((action) => {
+        if (!action) return;
         action.setLoop(THREE.LoopOnce, 1);
         action.clampWhenFinished = true;
       });
@@ -70,5 +79,3 @@ export function Classroom({ ref, onLoaded, ...props }) {
     </group>
   );
 }
-
-useGLTF.preload(CLASSROOM_MODEL_URL);

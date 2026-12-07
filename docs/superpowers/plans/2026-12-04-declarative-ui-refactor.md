@@ -20,10 +20,10 @@
 | --- | --- | --- | --- |
 | 1 | `StartGuide.tsx` 연결 마무리, 확인 후 `AppWithStartScreen.tsx` 전환 | 안내 준비, 1장, 2장, 완료 | [AppWithStartScreen.jsx, 가이드 상태와 이벤트](../../../src/AppWithStartScreen.jsx#L11) · [SceneContent.jsx, 카메라 복귀](../../../src/SceneContent.jsx#L62) |
 | 2 | `StartScreen.tsx` 추가 | 시작 전, 영상 재생, 입장 버튼 표시, 입장 | [index.html, 시작 버튼과 영상](../../../index.html#L43) · [AppWithStartScreen.jsx, 11초 타이머](../../../src/AppWithStartScreen.jsx#L104) |
-| 3 | `SoundControls.tsx` 추가, 배경음악 제어 정리 | 사용자의 소리 설정과 현재 배경음악 | [index.html, 오디오와 버튼](../../../index.html#L62) · [EscalatorScene.jsx, 엔딩 음악 선택](../../../src/scenes/EscalatorScene.jsx#L95) |
+| 3 | `SoundControls.tsx` 추가, 배경음악 제어 정리 | 사용자의 소리 설정과 현재 배경음악 | [index.html, 오디오와 버튼](../../../index.html#L62) · [EscalatorScene.tsx, 엔딩 음악 선택](../../../src/scenes/EscalatorScene.tsx#L95) |
 | 4 | `ScenePrompt.tsx` 추가 | 현재 표시할 장면 대사 | [ScenePrompt.tsx, 자막 표시](../../../src/components/ScenePrompt.tsx) · [CafeScene.jsx, 거리 감지](../../../src/scenes/CafeScene.jsx#L194) |
 | 5 | `PosterOverlay.tsx` 추가, `AlbaPosters.tsx` 연결 | 선택한 포스터와 포스터 클릭 안내 | [AlbaPosters.tsx, 포스터 클릭](../../../src/components/AlbaPosters.tsx) · [PosterOverlay.tsx, 포스터 표시와 닫기](../../../src/components/PosterOverlay.tsx) |
-| 6 | `EndingScreen.tsx` 추가 | 로딩 준비, 암전, 페이드, 후일담 | [EndingScreen.tsx, 암전과 영상](../../../src/components/EndingScreen.tsx) · [EscalatorScene.jsx, 엔딩 시작](../../../src/scenes/EscalatorScene.jsx) |
+| 6 | `EndingScreen.tsx` 추가 | 로딩 준비, 암전, 페이드, 후일담 | [EndingScreen.tsx, 암전과 영상](../../../src/components/EndingScreen.tsx) · [EscalatorScene.tsx, 엔딩 시작](../../../src/scenes/EscalatorScene.tsx) |
 
 줄 번호는 조사 시점 기준이다. 파일을 편집한 뒤에는 링크 옆에 적힌 함수, 요소 ID 또는 JSX 속성으로 위치를 찾는다.
 
@@ -105,14 +105,14 @@ useEffect(() => {
 ## 3. 소리 버튼과 배경음악을 같은 상태에 연결하기
 
 - [ ] [index.html, `#sound-on`과 `#sound-off`](../../../index.html#L75)의 SVG와 버튼을 `src/components/SoundControls.tsx`로 옮긴다. 이 컴포넌트는 `enabled: boolean`과 `onToggle: () => void`를 받는다. 가이드가 끝난 뒤 부모가 이 컴포넌트를 렌더링하고, `enabled`에 맞는 아이콘을 그린다. [AppWithStartScreen.jsx의 두 클릭 리스너](../../../src/AppWithStartScreen.jsx#L89)와 1단계에서 연결한 소리 버튼의 `style.display`를 이때 정리한다.
-- [ ] [EscalatorScene.jsx, `sound-off`를 읽는 분기](../../../src/scenes/EscalatorScene.jsx#L95)에서 아래의 판단 근거를 바꾼다. 버튼 표시 여부는 UI의 결과다. 플레이어가 저장한 소리 설정을 음악 재생 판단에 쓰면, 엘리베이터가 버튼의 위치나 마크업을 알아야 할 이유가 사라진다.
+- [ ] [EscalatorScene.tsx, `sound-off`를 읽는 분기](../../../src/scenes/EscalatorScene.tsx#L95)에서 아래의 판단 근거를 바꾼다. 버튼 표시 여부는 UI의 결과다. 플레이어가 저장한 소리 설정을 음악 재생 판단에 쓰면, 엘리베이터가 버튼의 위치나 마크업을 알아야 할 이유가 사라진다.
 
 ```diff
 - if (soundPlayBtn?.style.display === "block") {
 + if (!soundEnabled) {
 ```
 
-- [ ] `soundEnabled`와 배경음악의 재생·일시 정지·곡 전환은 앱 쪽에서 한곳에 둔다. 사용하는 장면은 `Scene.jsx`와 `SceneContent.jsx`를 거쳐 필요한 값이나 콜백을 받는다. `bg-audio`, `bg-audio2`를 React의 오디오 요소로 옮길 때 [엘리베이터](../../../src/scenes/EscalatorScene.jsx#L95), [우편함](../../../src/scenes/MailScene.jsx#L49), [카페](../../../src/scenes/CafeScene.jsx#L65), [알바](../../../src/scenes/AlbaScene.jsx#L162)처럼 두 ID를 읽는 장면을 검색해 함께 연결한다. 실제 재생 상태와 사용자의 소리 설정은 별개 값이다. 장면 때문에 잠깐 멈춘 배경음악은 소리 설정을 끈 상태와 구별한다.
+- [ ] `soundEnabled`와 배경음악의 재생·일시 정지·곡 전환은 앱 쪽에서 한곳에 둔다. 사용하는 장면은 `Scene.jsx`와 `SceneContent.jsx`를 거쳐 필요한 값이나 콜백을 받는다. `bg-audio`, `bg-audio2`를 React의 오디오 요소로 옮길 때 [엘리베이터](../../../src/scenes/EscalatorScene.tsx#L95), [우편함](../../../src/scenes/MailScene.jsx#L49), [카페](../../../src/scenes/CafeScene.jsx#L65), [알바](../../../src/scenes/AlbaScene.jsx#L162)처럼 두 ID를 읽는 장면을 검색해 함께 연결한다. 실제 재생 상태와 사용자의 소리 설정은 별개 값이다. 장면 때문에 잠깐 멈춘 배경음악은 소리 설정을 끈 상태와 구별한다.
 - [ ] **완료 기준** 토글 아이콘과 재생 상태가 맞는다. 소리를 끄고 엘리베이터에 타면 엔딩 쪽 배경음악도 조용하다. 소리를 켠 상태에서는 새 곡으로 전환되고, 일반 장면이 끝나면 사용자 설정에 맞춰 재개된다.
 
 ## 4. 카페부터 장면 대사를 `ScenePrompt.tsx`로 옮기기
@@ -124,13 +124,13 @@ useEffect(() => {
 | 장면 | 기본 표시 거리 | 거리 감지 코드 |
 | --- | --- | --- |
 | 카페 | 3 이상 25 미만 | [CafeScene.jsx](../../../src/scenes/CafeScene.jsx) |
-| 클래스룸 | 3 이상 25 미만 | [ClassroomScene.jsx](../../../src/scenes/ClassroomScene.jsx) |
+| 클래스룸 | 3 이상 25 미만 | [ClassroomScene.tsx](../../../src/scenes/ClassroomScene.tsx) |
 | 노머니 | 3 이상 20 미만 | [NomoneyScene.jsx](../../../src/scenes/NomoneyScene.jsx) |
 | 알바 | 2 이상 15 미만 | [AlbaScene.jsx](../../../src/scenes/AlbaScene.jsx) |
-| 베이커리 | 3.5 이상 15 미만 | [BakeryScene.jsx](../../../src/scenes/BakeryScene.jsx) |
+| 베이커리 | 3.5 이상 15 미만 | [BakeryScene.tsx](../../../src/scenes/BakeryScene.tsx) |
 | 지피티 | 3 이상 25 미만 | [ChatGPTScene.jsx](../../../src/scenes/ChatGPTScene.jsx) |
 | 메일 | 1.5 이상 15 미만 | [MailScene.jsx](../../../src/scenes/MailScene.jsx) |
-| 하우스 | 3.5 이상 50 미만 | [EscalatorScene.jsx](../../../src/scenes/EscalatorScene.jsx) |
+| 하우스 | 3.5 이상 50 미만 | [EscalatorScene.tsx](../../../src/scenes/EscalatorScene.tsx) |
 
 - [x] `gifOverlay2`는 [NomoneyScene.jsx](../../../src/scenes/NomoneyScene.jsx)에 조회 코드만 있고 활성 HTML 요소는 없다.
 - **완료 기준** 가까이 가면 자막이 보이고, 물러나거나 연출이 시작되면 사라진다. 표시 상태가 바뀌는 순간에만 앱 상태를 갱신한다. 해당 장면의 카메라·이동·배경음악 연출도 끝까지 재생한다.

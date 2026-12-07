@@ -1,6 +1,28 @@
-import { createContext, useContext } from "react";
+import { createContext, useContext, type RefObject } from "react";
 import type { Vector3 } from "three";
+import type { PlayerHandle } from "./components/PlayerController";
 import type useCameraSwitcher from "./hooks/useCameraSwitcher";
+import type { ScenePromptId } from "./scenePrompts";
+
+export type BackgroundMusicAction =
+  | { type: "play-main"; volume?: number }
+  | { type: "pause-main" }
+  | { type: "set-main-volume"; volume: number }
+  | { type: "play-ending-track" };
+
+export type SceneInteractionProps = {
+  playerRef: RefObject<PlayerHandle | null>;
+  onPromptVisibilityChange: (id: ScenePromptId, visible: boolean) => void;
+};
+
+export type SceneMusicProps = SceneInteractionProps & {
+  onBackgroundMusicChange: (action: BackgroundMusicAction) => void;
+};
+
+export type SceneAudioHandle = {
+  play: () => void;
+  stop: () => void;
+};
 
 type SceneControls = Pick<
   ReturnType<typeof useCameraSwitcher>,
