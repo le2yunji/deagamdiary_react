@@ -1,4 +1,3 @@
-// components/MailGamza.jsx
 import {
   useEffect,
   useRef,
@@ -9,31 +8,56 @@ import { useGLTF, useAnimations } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
 import { useGraph } from "@react-three/fiber";
+import type { SceneModelProps } from "../sceneModels";
 import { getAssetUrl } from "../utils/assetUrl";
 
 const MAIL_GAMZA_MODEL_URL = getAssetUrl("/assets/models/Gamza_Post.glb");
 
+type MailGamzaSkinnedMeshName =
+  | "Cube044"
+  | "Cube044_1"
+  | "Cube044_2"
+  | "Cube044_3"
+  | "Cube044_4"
+  | "Cube044_5"
+  | "Cube044_6"
+  | "Cube044_7"
+  | "Cube044_8"
+  | "Cube044_9"
+  | "Cube044_10"
+  | "Cube044_11";
+
+type MailGamzaNodes = Record<string, THREE.Object3D> &
+  Record<MailGamzaSkinnedMeshName, THREE.SkinnedMesh>;
+
 /** 우편 장면 감자 GLB와 단발 애니메이션을 장면 제어에 연결한다. */
-export function MailGamza({ ref, onLoaded, ...props }) {
-  const group = useRef();
+export function MailGamza({ ref, onLoaded, ...props }: SceneModelProps) {
+  const group = useRef<THREE.Group>(null);
   const { scene, animations } = useGLTF(MAIL_GAMZA_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
-  const { nodes, materials } = useGraph(clone);
+  const { nodes: graphNodes, materials } = useGraph(clone);
+  const nodes = graphNodes as MailGamzaNodes;
   const { actions, mixer } = useAnimations(animations, group);
 
-  useImperativeHandle(ref, () => group.current);
+  useImperativeHandle<THREE.Group | null, THREE.Group | null>(
+    ref,
+    () => group.current,
+  );
 
   useEffect(() => {
     if (group.current) {
       group.current.traverse((child) => {
-        if (child.isMesh || child.isSkinnedMesh) {
+        if (child instanceof THREE.Mesh) {
           child.castShadow = true;
           child.receiveShadow = true;
-          child.material.side = THREE.FrontSide;
+          if (!Array.isArray(child.material)) {
+            child.material.side = THREE.FrontSide;
+          }
         }
       });
 
       Object.values(actions).forEach((action) => {
+        if (!action) return;
         action.setLoop(THREE.LoopOnce, 1);
         action.clampWhenFinished = true;
       });
@@ -135,5 +159,3 @@ export function MailGamza({ ref, onLoaded, ...props }) {
     </group>
   );
 }
-
-useGLTF.preload(MAIL_GAMZA_MODEL_URL);
