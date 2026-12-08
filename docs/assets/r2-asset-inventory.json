@@ -84,9 +84,9 @@
         "src/scenes/ChatGPTScene.tsx",
         "src/scenes/ClassroomScene.tsx",
         "src/scenes/EscalatorScene.tsx",
-        "src/scenes/MailScene.jsx",
+        "src/scenes/MailScene.tsx",
         "src/scenes/MetroScene.jsx",
-        "src/scenes/NomoneyScene.jsx"
+        "src/scenes/NomoneyScene.tsx"
       ]
     },
     {
@@ -187,7 +187,7 @@
       "size": 8392,
       "sha256": "f8482035dc9de4b4a0800b41003fd4b2166323b04b1fe653336f55ee0fe98ed2",
       "gitTracked": true,
-      "references": ["src/scenes/MailScene.jsx"]
+      "references": ["src/scenes/MailScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/metroScene.mp3",
@@ -207,7 +207,7 @@
       "size": 129286,
       "sha256": "ff2580ac3dc43c699036197b4200462b2ec041293c652b5b9284c000e2e1af20",
       "gitTracked": true,
-      "references": ["src/scenes/NomoneyScene.jsx"]
+      "references": ["src/scenes/NomoneyScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/nomoney_money.mp3",
@@ -217,7 +217,7 @@
       "size": 55304,
       "sha256": "0587cc09a26376a8b31ba66cb4a36934d1ceb3c519c8b0afd41292fa9d100ebe",
       "gitTracked": true,
-      "references": ["src/scenes/NomoneyScene.jsx"]
+      "references": ["src/scenes/NomoneyScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/walk_sound.mp3",
@@ -467,7 +467,7 @@
       "size": 672337,
       "sha256": "0a5b1c5b6daeb6f1d8a31ec10cce97ebb99c7c08813cd4af52e8ffd487871d48",
       "gitTracked": false,
-      "references": ["src/scenes/MailScene.jsx"]
+      "references": ["src/scenes/MailScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/floor.svg",
@@ -587,7 +587,7 @@
       "size": 350773,
       "sha256": "949a72479de40afae56da4b864ceb1d4382d72cb93ecbbd0c045238c71501454",
       "gitTracked": false,
-      "references": ["src/scenes/MailScene.jsx"]
+      "references": ["src/scenes/MailScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/mail_script.png",
@@ -607,7 +607,7 @@
       "size": 150069,
       "sha256": "0bcf930f4d00eb18472069b2dea5481a311d4b2b06e2380ad5f223109daa06bb",
       "gitTracked": false,
-      "references": ["src/scenes/MailScene.jsx"]
+      "references": ["src/scenes/MailScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/metroTrigger.png",
@@ -637,7 +637,7 @@
       "size": 383415,
       "sha256": "b08b468c336f7daabe8eafd09167bc9b80dbbc6f7c6eded56cbfd2d725587286",
       "gitTracked": false,
-      "references": ["src/scenes/NomoneyScene.jsx"]
+      "references": ["src/scenes/NomoneyScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/nomoney.webp",
@@ -647,7 +647,7 @@
       "size": 13962,
       "sha256": "4f21a4ca37ac72d71c91528731e4b849b89f91e7abc81401812856af5eebe8ea",
       "gitTracked": true,
-      "references": ["src/scenes/NomoneyScene.jsx"]
+      "references": ["src/scenes/NomoneyScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/nomoney_script.png",
@@ -667,7 +667,7 @@
       "size": 32068,
       "sha256": "575ceba65b5cae035861968ff5643402c1b676988f479da0e35c9e34f29a1eee",
       "gitTracked": false,
-      "references": ["src/scenes/NomoneyScene.jsx"]
+      "references": ["src/scenes/NomoneyScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/nomoney_zzal.png",
@@ -677,7 +677,7 @@
       "size": 114691,
       "sha256": "0b85550358f12f0bc2835225c50002feee7b296ebbffa47f5b0a62b92c9d109d",
       "gitTracked": false,
-      "references": ["src/scenes/NomoneyScene.jsx"]
+      "references": ["src/scenes/NomoneyScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/oummt_web.png",
@@ -957,7 +957,7 @@
       "size": 48516,
       "sha256": "95db8d7dff1841cb64a7c8310e688ce68c55c027d4c37cde324020bb2aacc477",
       "gitTracked": true,
-      "references": ["src/components/File.jsx"]
+      "references": ["src/components/File.tsx"]
     },
     {
       "sourcePath": "public/assets/models/GamzaMemo.glb",
@@ -997,7 +997,7 @@
       "size": 2220100,
       "sha256": "a69657597386e77f8db1ca0ba9e21b2968600f84f672d3f60641a52a1aed51d0",
       "gitTracked": true,
-      "references": ["src/components/NomoneyGamza.jsx"]
+      "references": ["src/components/NomoneyGamza.tsx"]
     },
     {
       "sourcePath": "public/assets/models/Gamza_Post.glb",
@@ -1007,7 +1007,7 @@
       "size": 344920,
       "sha256": "bc2392fc0e4977f8b43d3cf7ec3d16568a22a63fac21fb783d6e3554da39f7e1",
       "gitTracked": true,
-      "references": ["src/components/MailGamza.jsx"]
+      "references": ["src/components/MailGamza.tsx"]
     },
     {
       "sourcePath": "public/assets/models/Gamza_cycle.glb",
@@ -1047,7 +1047,7 @@
       "size": 26796,
       "sha256": "ea46709639600cc14fd88b2b5bf1c4281e6153f02dcd492bb2c511d41a6f7781",
       "gitTracked": true,
-      "references": ["src/components/MailBox.jsx"]
+      "references": ["src/components/MailBox.tsx"]
     },
     {
       "sourcePath": "public/assets/models/Metro-draco.glb",

@@ -1,4 +1,3 @@
-// components/NomoneyGamza.jsx
 import {
   useEffect,
   useRef,
@@ -9,31 +8,59 @@ import { useGLTF, useAnimations } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
 import { useGraph } from "@react-three/fiber";
+import type { SceneModelProps } from "../sceneModels";
 import { getAssetUrl } from "../utils/assetUrl";
 
 const NOMONEY_GAMZA_MODEL_URL = getAssetUrl("/assets/models/Gamza_Nomoney.glb");
 
+type NomoneyGamzaSkinnedMeshName =
+  | "Cube002"
+  | "Cube002_1"
+  | "Cube002_2"
+  | "Cube001"
+  | "Cube001_1"
+  | "Cube001_2"
+  | "Cube001_3"
+  | "Cube001_4"
+  | "Cube001_5"
+  | "Cube001_6"
+  | "Cube001_7"
+  | "Cube001_8"
+  | "Cube001_9"
+  | "Cube001_10"
+  | "Cube001_11";
+
+type NomoneyGamzaNodes = Record<string, THREE.Object3D> &
+  Record<NomoneyGamzaSkinnedMeshName, THREE.SkinnedMesh>;
+
 /** 잔고 부족 장면 감자 GLB와 애니메이션을 장면 제어에 연결한다. */
-export function NomoneyGamza({ ref, onLoaded, ...props }) {
-  const group = useRef();
+export function NomoneyGamza({ ref, onLoaded, ...props }: SceneModelProps) {
+  const group = useRef<THREE.Group>(null);
   const { scene, animations } = useGLTF(NOMONEY_GAMZA_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
-  const { nodes, materials } = useGraph(clone);
+  const { nodes: graphNodes, materials } = useGraph(clone);
+  const nodes = graphNodes as NomoneyGamzaNodes;
   const { actions, mixer } = useAnimations(animations, group);
 
-  useImperativeHandle(ref, () => group.current);
+  useImperativeHandle<THREE.Group | null, THREE.Group | null>(
+    ref,
+    () => group.current,
+  );
 
   useEffect(() => {
     if (group.current) {
       group.current.traverse((child) => {
-        if (child.isMesh || child.isSkinnedMesh) {
+        if (child instanceof THREE.Mesh) {
           child.castShadow = true;
           child.receiveShadow = true;
-          child.material.side = THREE.FrontSide;
+          if (!Array.isArray(child.material)) {
+            child.material.side = THREE.FrontSide;
+          }
         }
       });
 
       Object.values(actions).forEach((action) => {
+        if (!action) return;
         action.setLoop(THREE.LoopOnce, 1);
         action.clampWhenFinished = true;
       });
@@ -183,5 +210,3 @@ export function NomoneyGamza({ ref, onLoaded, ...props }) {
     </group>
   );
 }
-
-useGLTF.preload(NOMONEY_GAMZA_MODEL_URL);

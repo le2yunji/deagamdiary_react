@@ -112,7 +112,7 @@ useEffect(() => {
 + if (!soundEnabled) {
 ```
 
-- [ ] `soundEnabled`와 배경음악의 재생·일시 정지·곡 전환은 앱 쪽에서 한곳에 둔다. 사용하는 장면은 `Scene.jsx`와 `SceneContent.jsx`를 거쳐 필요한 값이나 콜백을 받는다. `bg-audio`, `bg-audio2`를 React의 오디오 요소로 옮길 때 [엘리베이터](../../../src/scenes/EscalatorScene.tsx#L95), [우편함](../../../src/scenes/MailScene.jsx#L49), [카페](../../../src/scenes/CafeScene.tsx), [알바](../../../src/scenes/AlbaScene.tsx)처럼 두 ID를 읽는 장면을 검색해 함께 연결한다. 실제 재생 상태와 사용자의 소리 설정은 별개 값이다. 장면 때문에 잠깐 멈춘 배경음악은 소리 설정을 끈 상태와 구별한다.
+- [ ] `soundEnabled`와 배경음악의 재생·일시 정지·곡 전환은 앱 쪽에서 한곳에 둔다. 사용하는 장면은 `Scene.jsx`와 `SceneContent.jsx`를 거쳐 필요한 값이나 콜백을 받는다. `bg-audio`, `bg-audio2`를 React의 오디오 요소로 옮길 때 [엘리베이터](../../../src/scenes/EscalatorScene.tsx#L95), [우편함](../../../src/scenes/MailScene.tsx), [카페](../../../src/scenes/CafeScene.tsx), [알바](../../../src/scenes/AlbaScene.tsx)처럼 두 ID를 읽는 장면을 검색해 함께 연결한다. 실제 재생 상태와 사용자의 소리 설정은 별개 값이다. 장면 때문에 잠깐 멈춘 배경음악은 소리 설정을 끈 상태와 구별한다.
 - [ ] **완료 기준** 토글 아이콘과 재생 상태가 맞는다. 소리를 끄고 엘리베이터에 타면 엔딩 쪽 배경음악도 조용하다. 소리를 켠 상태에서는 새 곡으로 전환되고, 일반 장면이 끝나면 사용자 설정에 맞춰 재개된다.
 
 ## 4. 카페부터 장면 대사를 `ScenePrompt.tsx`로 옮기기
@@ -125,14 +125,14 @@ useEffect(() => {
 | --- | --- | --- |
 | 카페 | 3 이상 25 미만 | [CafeScene.tsx](../../../src/scenes/CafeScene.tsx) |
 | 클래스룸 | 3 이상 25 미만 | [ClassroomScene.tsx](../../../src/scenes/ClassroomScene.tsx) |
-| 노머니 | 3 이상 20 미만 | [NomoneyScene.jsx](../../../src/scenes/NomoneyScene.jsx) |
+| 노머니 | 3 이상 20 미만 | [NomoneyScene.tsx](../../../src/scenes/NomoneyScene.tsx) |
 | 알바 | 2 이상 15 미만 | [AlbaScene.tsx](../../../src/scenes/AlbaScene.tsx) |
 | 베이커리 | 3.5 이상 15 미만 | [BakeryScene.tsx](../../../src/scenes/BakeryScene.tsx) |
 | 지피티 | 3 이상 25 미만 | [ChatGPTScene.tsx](../../../src/scenes/ChatGPTScene.tsx) |
-| 메일 | 1.5 이상 15 미만 | [MailScene.jsx](../../../src/scenes/MailScene.jsx) |
+| 메일 | 1.5 이상 15 미만 | [MailScene.tsx](../../../src/scenes/MailScene.tsx) |
 | 하우스 | 3.5 이상 50 미만 | [EscalatorScene.tsx](../../../src/scenes/EscalatorScene.tsx) |
 
-- [x] `gifOverlay2`는 [NomoneyScene.jsx](../../../src/scenes/NomoneyScene.jsx)에 조회 코드만 있고 활성 HTML 요소는 없다.
+- [x] `gifOverlay2`는 [NomoneyScene.tsx](../../../src/scenes/NomoneyScene.tsx)에 조회 코드만 있고 활성 HTML 요소는 없다.
 - **완료 기준** 가까이 가면 자막이 보이고, 물러나거나 연출이 시작되면 사라진다. 표시 상태가 바뀌는 순간에만 앱 상태를 갱신한다. 해당 장면의 카메라·이동·배경음악 연출도 끝까지 재생한다.
 
 ## 5. 알바 포스터는 선택 상태 하나로 표시하기
