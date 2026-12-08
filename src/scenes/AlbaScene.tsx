@@ -1,4 +1,4 @@
-import { Suspense, useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import CloudEffect from "../components/CloudEffect";
 import SceneModelBoundary from "../components/SceneModelBoundary";
@@ -350,32 +350,26 @@ export default function AlbaScene({
     <>
       <group ref={group}>
         {shouldLoadModels && (
-          <SceneModelBoundary>
-            <Suspense fallback={null}>
-              <AlbaBoard
-                ref={boardRef}
-                position={[-25, 0, -7.7]}
-                scale={[3, 3, 3]}
-                onClick={() => {}}
-              />
-            </Suspense>
-            <Suspense fallback={null}>
-              <AlbaGamza
-                ref={albaGamzaRef}
-                position={[-25, 0, -10]}
-                scale={[0, 0, 0]}
-                onLoaded={({ mixer, actions }) => {
-                  gamzaMixer.current = mixer;
-                  gamzaActions.current = actions;
-                }}
-              />
-            </Suspense>
-            <Suspense fallback={null}>
-              <Posters
-                ref={postersRef}
-                onSelectPoster={postersActive ? onSelectPoster : undefined}
-              />
-            </Suspense>
+          <SceneModelBoundary sceneId="alba">
+            <AlbaBoard
+              ref={boardRef}
+              position={[-25, 0, -7.7]}
+              scale={[3, 3, 3]}
+              onClick={() => {}}
+            />
+            <AlbaGamza
+              ref={albaGamzaRef}
+              position={[-25, 0, -10]}
+              scale={[0, 0, 0]}
+              onLoaded={({ mixer, actions }) => {
+                gamzaMixer.current = mixer;
+                gamzaActions.current = actions;
+              }}
+            />
+            <Posters
+              ref={postersRef}
+              onSelectPoster={postersActive ? onSelectPoster : undefined}
+            />
           </SceneModelBoundary>
         )}
         <ManualAudioPlayer

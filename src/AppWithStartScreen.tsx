@@ -11,6 +11,7 @@ import type { PlayerHandle } from "./components/PlayerController";
 import StartScreen from "./components/StartScreen";
 import StartGuide from "./components/StartGuide";
 import SoundControls from "./components/SoundControls";
+import SceneLoading from "./components/SceneLoading";
 import ScenePrompt from "./components/ScenePrompt";
 import PosterOverlay from "./components/PosterOverlay";
 import EndingScreen from "./components/EndingScreen";
@@ -187,28 +188,33 @@ export default function AppWithStartScreen() {
         loop
         muted={!soundEnabled}
       />
-      <div className="scene-wrapper">
-        {guideStep !== "hidden" && (
-          <Suspense fallback={null}>
-            <Scene
-              lockCamera={lockCamera}
-              guideCompleted={guideStep === "completed"}
-              playerRef={playerRef}
-              destination={destination}
-              setDestination={setDestination}
-              onPlayerArrived={handlePlayerArrived}
-              onSceneReady={handleSceneReady}
-              onPromptVisibilityChange={handlePromptVisibilityChange}
-              albaPostersActive={albaPosters !== null}
-              selectedAlbaPoster={albaPosters?.selected ?? null}
-              onSelectAlbaPoster={handleSelectAlbaPoster}
-              onAlbaPostersActiveChange={handleAlbaPostersActiveChange}
-              onEndingStart={handleEndingStart}
-              onBackgroundMusicChange={handleBackgroundMusicChange}
-            />
-          </Suspense>
-        )}
-      </div>
+      <SceneLoading
+        enabled={guideStep === "completed" && endingPhase === "idle"}
+        visiblePrompts={visiblePrompts}
+      >
+        <div className="scene-wrapper">
+          {guideStep !== "hidden" && (
+            <Suspense fallback={null}>
+              <Scene
+                lockCamera={lockCamera}
+                guideCompleted={guideStep === "completed"}
+                playerRef={playerRef}
+                destination={destination}
+                setDestination={setDestination}
+                onPlayerArrived={handlePlayerArrived}
+                onSceneReady={handleSceneReady}
+                onPromptVisibilityChange={handlePromptVisibilityChange}
+                albaPostersActive={albaPosters !== null}
+                selectedAlbaPoster={albaPosters?.selected ?? null}
+                onSelectAlbaPoster={handleSelectAlbaPoster}
+                onAlbaPostersActiveChange={handleAlbaPostersActiveChange}
+                onEndingStart={handleEndingStart}
+                onBackgroundMusicChange={handleBackgroundMusicChange}
+              />
+            </Suspense>
+          )}
+        </div>
+      </SceneLoading>
       {showStartScreen && (
         <StartScreen
           sceneReady={sceneReady}

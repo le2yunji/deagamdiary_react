@@ -1,4 +1,4 @@
-import { Suspense, useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useSpotTexture } from "../hooks/useSceneTexture";
 import { useScenePrompt } from "../hooks/useScenePrompt";
@@ -598,44 +598,38 @@ export default function ClassroomScene({
       {cloudPosition && <CloudEffect position={cloudPosition} />}
 
       {shouldLoadModels && (
-        <SceneModelBoundary>
-          <Suspense fallback={null}>
-            <Onion
-              ref={onionRef}
-              position={[-96, 0.8, -66]}
-              rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
-              scale={[0, 0, 0]}
-              onLoaded={({ mixer, actions }) => {
-                onionMixer.current = mixer;
-                onionActions.current = actions;
-              }}
-            />
-          </Suspense>
-          <Suspense fallback={null}>
-            <ClassroomGamza
-              ref={classroomGamzaRef}
-              position={[-95.5, 0.8, -66.3]}
-              rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
-              scale={[0, 0, 0]}
-              onLoaded={({ mixer, actions }) => {
-                classroomGamzaMixer.current = mixer;
-                classroomGamzaActions.current = actions;
-              }}
-            />
-          </Suspense>
-          <Suspense fallback={null}>
-            <Classroom
-              ref={classroomRef}
-              position={[-96, 0.8, -66]}
-              rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
-              scale={[0, 0, 0]}
-              onLoaded={({ mixer, actions }) => {
-                classroomMixer.current = mixer;
-                classroomActions.current = actions;
-              }}
-              onClick={handleClassroomClick}
-            />
-          </Suspense>
+        <SceneModelBoundary sceneId="classroom">
+          <Onion
+            ref={onionRef}
+            position={[-96, 0.8, -66]}
+            rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
+            scale={[0, 0, 0]}
+            onLoaded={({ mixer, actions }) => {
+              onionMixer.current = mixer;
+              onionActions.current = actions;
+            }}
+          />
+          <ClassroomGamza
+            ref={classroomGamzaRef}
+            position={[-95.5, 0.8, -66.3]}
+            rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
+            scale={[0, 0, 0]}
+            onLoaded={({ mixer, actions }) => {
+              classroomGamzaMixer.current = mixer;
+              classroomGamzaActions.current = actions;
+            }}
+          />
+          <Classroom
+            ref={classroomRef}
+            position={[-96, 0.8, -66]}
+            rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
+            scale={[0, 0, 0]}
+            onLoaded={({ mixer, actions }) => {
+              classroomMixer.current = mixer;
+              classroomActions.current = actions;
+            }}
+            onClick={handleClassroomClick}
+          />
         </SceneModelBoundary>
       )}
 
