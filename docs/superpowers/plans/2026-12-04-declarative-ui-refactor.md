@@ -112,7 +112,7 @@ useEffect(() => {
 + if (!soundEnabled) {
 ```
 
-- [ ] `soundEnabled`와 배경음악의 재생·일시 정지·곡 전환은 앱 쪽에서 한곳에 둔다. 사용하는 장면은 `Scene.jsx`와 `SceneContent.jsx`를 거쳐 필요한 값이나 콜백을 받는다. `bg-audio`, `bg-audio2`를 React의 오디오 요소로 옮길 때 [엘리베이터](../../../src/scenes/EscalatorScene.tsx#L95), [우편함](../../../src/scenes/MailScene.jsx#L49), [카페](../../../src/scenes/CafeScene.tsx), [알바](../../../src/scenes/AlbaScene.jsx#L162)처럼 두 ID를 읽는 장면을 검색해 함께 연결한다. 실제 재생 상태와 사용자의 소리 설정은 별개 값이다. 장면 때문에 잠깐 멈춘 배경음악은 소리 설정을 끈 상태와 구별한다.
+- [ ] `soundEnabled`와 배경음악의 재생·일시 정지·곡 전환은 앱 쪽에서 한곳에 둔다. 사용하는 장면은 `Scene.jsx`와 `SceneContent.jsx`를 거쳐 필요한 값이나 콜백을 받는다. `bg-audio`, `bg-audio2`를 React의 오디오 요소로 옮길 때 [엘리베이터](../../../src/scenes/EscalatorScene.tsx#L95), [우편함](../../../src/scenes/MailScene.jsx#L49), [카페](../../../src/scenes/CafeScene.tsx), [알바](../../../src/scenes/AlbaScene.tsx)처럼 두 ID를 읽는 장면을 검색해 함께 연결한다. 실제 재생 상태와 사용자의 소리 설정은 별개 값이다. 장면 때문에 잠깐 멈춘 배경음악은 소리 설정을 끈 상태와 구별한다.
 - [ ] **완료 기준** 토글 아이콘과 재생 상태가 맞는다. 소리를 끄고 엘리베이터에 타면 엔딩 쪽 배경음악도 조용하다. 소리를 켠 상태에서는 새 곡으로 전환되고, 일반 장면이 끝나면 사용자 설정에 맞춰 재개된다.
 
 ## 4. 카페부터 장면 대사를 `ScenePrompt.tsx`로 옮기기
@@ -126,7 +126,7 @@ useEffect(() => {
 | 카페 | 3 이상 25 미만 | [CafeScene.tsx](../../../src/scenes/CafeScene.tsx) |
 | 클래스룸 | 3 이상 25 미만 | [ClassroomScene.tsx](../../../src/scenes/ClassroomScene.tsx) |
 | 노머니 | 3 이상 20 미만 | [NomoneyScene.jsx](../../../src/scenes/NomoneyScene.jsx) |
-| 알바 | 2 이상 15 미만 | [AlbaScene.jsx](../../../src/scenes/AlbaScene.jsx) |
+| 알바 | 2 이상 15 미만 | [AlbaScene.tsx](../../../src/scenes/AlbaScene.tsx) |
 | 베이커리 | 3.5 이상 15 미만 | [BakeryScene.tsx](../../../src/scenes/BakeryScene.tsx) |
 | 지피티 | 3 이상 25 미만 | [ChatGPTScene.tsx](../../../src/scenes/ChatGPTScene.tsx) |
 | 메일 | 1.5 이상 15 미만 | [MailScene.jsx](../../../src/scenes/MailScene.jsx) |
@@ -139,7 +139,7 @@ useEffect(() => {
 
 - [x] 앱이 알바 포스터 선택을 관리한다. [AlbaPosters.tsx](../../../src/components/AlbaPosters.tsx)는 3D 포스터가 클릭되면 이름을 전달하고, 앱은 같은 포스터를 다시 선택하면 닫고 다른 포스터를 고르면 선택을 바꾼다.
 - [x] [PosterOverlay.tsx](../../../src/components/PosterOverlay.tsx)는 클릭 안내와 선택한 이미지 한 장을 표시한다. 포스터 이미지 다섯 장은 앱이 열릴 때 요청한다. 포스터 전체가 닫기 버튼이며 Enter와 스페이스로도 닫을 수 있다.
-- [x] [AlbaScene.jsx](../../../src/scenes/AlbaScene.jsx)는 선택에 따라 기존 감자 애니메이션과 소리를 재생한다. 선택을 바꾸거나 닫으면 이전 애니메이션·소리·타이머를 정리한다. 장면 시작 0.5초 뒤에 포스터를 열 수 있고, 장면 종료 시 화면과 선택을 함께 닫는다.
+- [x] [AlbaScene.tsx](../../../src/scenes/AlbaScene.tsx)는 선택에 따라 기존 감자 애니메이션과 소리를 재생한다. 선택을 바꾸거나 닫으면 이전 애니메이션·소리·타이머를 정리한다. 장면 시작 0.5초 뒤에 포스터를 열 수 있고, 장면 종료 시 화면과 선택을 함께 닫는다.
 - **완료 기준** 각 포스터에 해당하는 이미지와 감자 반응이 맞고, 선택 전환·닫기·장면 종료 때 화면과 반응이 함께 정리된다.
 
 ## 6. 엔딩을 `EndingScreen.tsx`로 옮기기

@@ -1,11 +1,17 @@
+import type { ThreeElements } from "@react-three/fiber";
+import type { Mesh, Object3D } from "three";
 import { useGLTF } from "@react-three/drei";
 import { getAssetUrl } from "../utils/assetUrl";
 
 const ALBA_BOARD_MODEL_URL = getAssetUrl("/assets/models/JustBoard.glb");
 
+type AlbaBoardNodes = Record<string, Object3D> &
+  Record<`Cube002_${1 | 2 | 3 | 4 | 5}` | `Cube004_${1 | 2 | 3}` | `Text001_${1 | 2}`, Mesh>;
+
 /** 알바 포스터 보드 GLB를 R2에서 불러와 장면에 표시한다. */
-export function AlbaBoard(props) {
-  const { nodes, materials } = useGLTF(ALBA_BOARD_MODEL_URL);
+export function AlbaBoard(props: ThreeElements["group"]) {
+  const { nodes: gltfNodes, materials } = useGLTF(ALBA_BOARD_MODEL_URL);
+  const nodes = gltfNodes as AlbaBoardNodes;
 
   return (
     <group {...props} dispose={null}>
@@ -62,5 +68,3 @@ export function AlbaBoard(props) {
     </group>
   );
 }
-
-useGLTF.preload(ALBA_BOARD_MODEL_URL);

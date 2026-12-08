@@ -1,6 +1,7 @@
-import { useRef, useState, useEffect } from "react";
+import { Suspense, useRef, useState, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import CloudEffect from "../components/CloudEffect";
+import SceneModelBoundary from "../components/SceneModelBoundary";
 import { Vector3 } from "three";
 import * as THREE from "three";
 import { gsap } from "gsap";
@@ -14,7 +15,13 @@ import ManualAudioPlayer from "../utils/ManualAudioPlayer";
 import { getAssetUrl } from "../utils/assetUrl";
 
 import { disappearPlayer, appearPlayer } from "../utils/Common";
-import { useSceneControls } from "../sceneControls";
+import {
+  useSceneControls,
+  type SceneAudioHandle,
+  type SceneMusicProps,
+} from "../sceneControls";
+import type { AnimatedSceneModel } from "../sceneModels";
+import type { AlbaPosterName } from "../albaPosters";
 
 const ALBA_TRIGGER_URL = getAssetUrl("/assets/images/albaTrigger.png");
 const TULIP_URL = getAssetUrl("/assets/images/tulip.webp");
@@ -23,8 +30,23 @@ const FILE_IMAGE_URL = getAssetUrl("/assets/images/file.webp");
 const ALBA_AHA_AUDIO_URL = getAssetUrl("/assets/audio/albaScene_aha.mp3");
 const ALBA_HMM_AUDIO_URL = getAssetUrl("/assets/audio/albaScene_hmm.mp3");
 const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
+const ALBA_SPOT_POSITION = new Vector3(-25.5, 0.005, -10);
+const ALBA_LOAD_DISTANCE = 50;
+const ALBA_PROMPT_DISTANCE = 15;
+const ALBA_TRIGGER_DISTANCE = 2;
 
-/** 알바 포스터 선택 장면의 모델·카메라·오디오 진행을 제어한다. */
+type AlbaSceneProps = SceneMusicProps & {
+  postersActive: boolean;
+  selectedPoster: AlbaPosterName | null;
+  onSelectPoster: (name: AlbaPosterName) => void;
+  onPostersActiveChange: (active: boolean) => void;
+};
+
+type PosterTimers = Partial<
+  Record<"showHint" | "endAnimation" | "restorePlayer", ReturnType<typeof setTimeout>>
+>;
+
+/** 알바 표식에 접근하면 모델을 준비하고 포스터 선택 흐름을 제어한다. */
 export default function AlbaScene({
   onBackgroundMusicChange,
   playerRef,
@@ -33,7 +55,7 @@ export default function AlbaScene({
   selectedPoster,
   onSelectPoster,
   onPostersActiveChange,
-}) {
+}: AlbaSceneProps) {
   const {
     setCameraTarget,
     setDisableMovement,
@@ -43,31 +65,31 @@ export default function AlbaScene({
     setInitialCameraPose,
   } = useSceneControls();
   const setPromptVisible = useScenePrompt("alba", onPromptVisibilityChange);
-  const group = useRef();
-  const albaGamzaRef = useRef();
-  const albaSpotRef = useRef();
+  const group = useRef<THREE.Group>(null);
+  const albaGamzaRef = useRef<THREE.Group>(null);
+  const albaSpotRef = useRef<THREE.Mesh>(null);
 
+  const boardRef = useRef<THREE.Group>(null);
+  const postersRef = useRef<THREE.Group>(null);
   const triggered = useRef(false);
-  const posterTimers = useRef({
+  const [shouldLoadModels, setShouldLoadModels] = useState(false);
+  const posterTimers = useRef<PosterTimers>({
     showHint: undefined,
     endAnimation: undefined,
     restorePlayer: undefined,
   });
-  const [cloudPosition, setCloudPosition] = useState(null);
+  const [cloudPosition, setCloudPosition] = useState<THREE.Vector3Tuple | null>(null);
 
   const { scene, camera } = useThree();
 
-  const ahaAudioRef = useRef();
-  const hmmAudioRef = useRef();
-  const bbongAudioRef = useRef();
+  const ahaAudioRef = useRef<SceneAudioHandle>(null);
+  const hmmAudioRef = useRef<SceneAudioHandle>(null);
+  const bbongAudioRef = useRef<SceneAudioHandle>(null);
 
-  const gamzaActions = useRef();
-  const gamzaMixer = useRef();
+  const gamzaActions = useRef<AnimatedSceneModel["actions"]>(null);
+  const gamzaMixer = useRef<THREE.AnimationMixer>(null);
 
-  const AlbaSpotMeshPosition = new Vector3(-25.5, 0.005, -10);
   const albaTexture = useSpotTexture(ALBA_TRIGGER_URL);
-
-  const tulip = useRef();
 
   useEffect(() => {
     const loader = new THREE.TextureLoader();
@@ -103,11 +125,8 @@ export default function AlbaScene({
       mesh3.receiveShadow = true;
       mesh3.castShadow = true;
       scene.add(mesh3);
-      tulip.current = mesh;
     });
   }, [scene]);
-
-  const tree = useRef();
 
   useEffect(() => {
     const loader = new THREE.TextureLoader();
@@ -132,11 +151,8 @@ export default function AlbaScene({
       mesh.receiveShadow = true;
       mesh.castShadow = true;
       scene.add(mesh);
-      tree.current = mesh;
     });
   }, [scene]);
-
-  const file = useRef();
 
   useEffect(() => {
     const loader = new THREE.TextureLoader();
@@ -161,15 +177,17 @@ export default function AlbaScene({
       mesh.receiveShadow = true;
       mesh.castShadow = true;
       scene.add(mesh);
-      file.current = mesh;
     });
   }, [scene]);
 
   /** 알바 상호작용을 마치고 플레이어 이동과 배경음을 복구한다. */
   const restorePlayerAfterAlba = () => {
-    playerRef.current.visible = true;
-    playerRef.current.position.set(-29, 0.3, -6);
-    playerRef.current.scale.set(0.3, 0.3, 0.3);
+    const player = playerRef.current;
+    if (player) {
+      player.visible = true;
+      player.position.set(-29, 0.3, -6);
+      player.scale.set(0.3, 0.3, 0.3);
+    }
 
     onBackgroundMusicChange({ type: "set-main-volume", volume: 0.2 });
 
@@ -202,7 +220,7 @@ export default function AlbaScene({
     const { Idle: idle, Aha: aha, Confuse: confuse } = actions;
     const ahaAudio = ahaAudioRef.current;
     const hmmAudio = hmmAudioRef.current;
-    let returnToIdleTimer;
+    let returnToIdleTimer: ReturnType<typeof setTimeout> | undefined;
 
     if (confuse) {
       confuse.timeScale = 0.63;
@@ -246,82 +264,83 @@ export default function AlbaScene({
     };
   }, [postersActive, selectedPoster]);
 
-  // 🟡 🪧 알바씬 인터랙션 시작
   useFrame(() => {
-    if (!triggered.current && playerRef.current) {
-      const dist = new Vector3(
-        playerRef.current.position.x,
-        0,
-        playerRef.current.position.z,
-      ).distanceTo(
-        new Vector3(AlbaSpotMeshPosition.x, 0, AlbaSpotMeshPosition.z),
-      );
+    const player = playerRef.current;
+    if (!player || triggered.current) return;
 
-      setPromptVisible(dist >= 2 && dist < 15);
+    const distance = Math.hypot(
+      player.position.x - ALBA_SPOT_POSITION.x,
+      player.position.z - ALBA_SPOT_POSITION.z,
+    );
 
-      if (dist < 2) {
-        triggered.current = true;
-        bbongAudioRef.current?.play();
-        const timers = posterTimers.current;
-        timers.showHint = setTimeout(() => onPostersActiveChange(true), 500);
-        setDisableMovement(true);
-        onBackgroundMusicChange({ type: "set-main-volume", volume: 0.03 });
-
-        disappearPlayer(playerRef);
-        scene.remove(scene.getObjectByName("albaSpot"));
-        scene.remove(albaSpotRef.current);
-        if (albaSpotRef.current) albaSpotRef.current.visible = false;
-
-        // 💡 카메라 전환 (씬 전용 카메라 활성화)
-        activateSceneCamera();
-
-        setInitialCameraPose({
-          position: [-25, 7, -9],
-          lookAt: [-25, 5, -9],
-          zoom: 40,
-        });
-
-        // 💡 카메라 이동 + 시선 애니메이션
-        animateCamera({
-          position: { x: -25, y: 10, z: 5 },
-          lookAt: [-25, 4, -10],
-          zoom: 45,
-          duration: 1.5,
-        });
-        const albaGamza = albaGamzaRef.current;
-        if (albaGamza) {
-          const { x, y, z } = albaGamza.position;
-          setCloudPosition([x, y + 4, z]);
-          setTimeout(() => setCloudPosition(null), 1500);
-
-          gsap.to(albaGamza.scale, {
-            x: 1.7,
-            y: 1.7,
-            z: 1.7,
-            duration: 0.3,
-            ease: "bounce.out",
-          });
-        }
-
-        timers.endAnimation = setTimeout(() => {
-          const albaGamza = albaGamzaRef.current;
-          if (albaGamza) {
-            gsap.to(albaGamza.scale, {
-              x: 0,
-              y: 0,
-              z: 0,
-              duration: 0.5,
-              ease: "bounce.inOut",
-            });
-          }
-          timers.restorePlayer = setTimeout(() => {
-            onPostersActiveChange(false);
-            restoreMainCamera();
-            restorePlayerAfterAlba();
-          }, 1000);
-        }, 25000);
-      }
+    if (!shouldLoadModels && distance < ALBA_LOAD_DISTANCE) {
+      setShouldLoadModels(true);
     }
+
+    if (distance >= ALBA_TRIGGER_DISTANCE) {
+      setPromptVisible(distance < ALBA_PROMPT_DISTANCE);
+      return;
+    }
+
+    const gamza = albaGamzaRef.current;
+    if (!boardRef.current || !postersRef.current || !gamza || !gamzaActions.current) {
+      setPromptVisible(true);
+      return;
+    }
+
+    triggered.current = true;
+    setPromptVisible(false);
+    bbongAudioRef.current?.play();
+    const timers = posterTimers.current;
+    timers.showHint = setTimeout(() => onPostersActiveChange(true), 500);
+    setDisableMovement(true);
+    onBackgroundMusicChange({ type: "set-main-volume", volume: 0.03 });
+    disappearPlayer(playerRef);
+
+    const spot = albaSpotRef.current;
+    if (spot) {
+      scene.remove(spot);
+      spot.visible = false;
+    }
+
+    setInitialCameraPose({
+      position: [-25, 7, -9],
+      lookAt: [-25, 5, -9],
+      zoom: 40,
+    });
+    activateSceneCamera();
+    animateCamera({
+      position: { x: -25, y: 10, z: 5 },
+      lookAt: [-25, 4, -10],
+      zoom: 45,
+      duration: 1.5,
+    });
+
+    const { x, y, z } = gamza.position;
+    setCloudPosition([x, y + 4, z]);
+    setTimeout(() => setCloudPosition(null), 1500);
+    gsap.to(gamza.scale, {
+      x: 1.7,
+      y: 1.7,
+      z: 1.7,
+      duration: 0.3,
+      ease: "bounce.out",
+    });
+
+    timers.endAnimation = setTimeout(() => {
+      gsap.to(gamza.scale, {
+        x: 0,
+        y: 0,
+        z: 0,
+        duration: 0.5,
+        ease: "bounce.inOut",
+      });
+      timers.restorePlayer = setTimeout(() => {
+        onPostersActiveChange(false);
+        restoreMainCamera();
+        restorePlayerAfterAlba();
+      }, 1000);
+    }, 25000);
   });
   useFrame((_, delta) => {
     gamzaMixer.current?.update(delta);
@@ -330,21 +349,35 @@ export default function AlbaScene({
   return (
     <>
       <group ref={group}>
-        <AlbaBoard
-          position={[-25, 0, -7.7]}
-          scale={[3, 3, 3]}
-          onClick={() => {}}
-        />
-
-        <AlbaGamza
-          ref={albaGamzaRef}
-          position={[-25, 0, -10]}
-          scale={[0, 0, 0]}
-          onLoaded={({ mixer, actions }) => {
-            gamzaMixer.current = mixer;
-            gamzaActions.current = actions;
-          }}
-        />
+        {shouldLoadModels && (
+          <SceneModelBoundary>
+            <Suspense fallback={null}>
+              <AlbaBoard
+                ref={boardRef}
+                position={[-25, 0, -7.7]}
+                scale={[3, 3, 3]}
+                onClick={() => {}}
+              />
+            </Suspense>
+            <Suspense fallback={null}>
+              <AlbaGamza
+                ref={albaGamzaRef}
+                position={[-25, 0, -10]}
+                scale={[0, 0, 0]}
+                onLoaded={({ mixer, actions }) => {
+                  gamzaMixer.current = mixer;
+                  gamzaActions.current = actions;
+                }}
+              />
+            </Suspense>
+            <Suspense fallback={null}>
+              <Posters
+                ref={postersRef}
+                onSelectPoster={postersActive ? onSelectPoster : undefined}
+              />
+            </Suspense>
+          </SceneModelBoundary>
+        )}
         <ManualAudioPlayer
           ref={ahaAudioRef}
           url={ALBA_AHA_AUDIO_URL}
@@ -369,12 +402,10 @@ export default function AlbaScene({
 
         {cloudPosition && <CloudEffect position={cloudPosition} />}
 
-        <Posters onSelectPoster={postersActive ? onSelectPoster : undefined} />
-
         <mesh
           name="albaSpot"
           ref={albaSpotRef}
-          position={AlbaSpotMeshPosition}
+          position={ALBA_SPOT_POSITION}
           rotation={[-Math.PI / 2, 0, Math.PI]}
           receiveShadow
         >

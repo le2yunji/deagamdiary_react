@@ -39,7 +39,7 @@
       "size": 45925,
       "sha256": "b37462e2161b2609d2f33a28893b0c86ba7395bfda55beabe453b4921725acf9",
       "gitTracked": true,
-      "references": ["src/scenes/AlbaScene.jsx"]
+      "references": ["src/scenes/AlbaScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/albaScene_hmm.mp3",
@@ -49,7 +49,7 @@
       "size": 45925,
       "sha256": "a44b32cb6f54d53a0b0499a6964a97b9dab554dc5ce92c3dc57dc7207e0cd1b2",
       "gitTracked": true,
-      "references": ["src/scenes/AlbaScene.jsx"]
+      "references": ["src/scenes/AlbaScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/bakeryScene.mp3",
@@ -80,7 +80,7 @@
       "sha256": "978cd0df3dae599677b644d2c85c7d42a160e9c79620990135a41e7a5ad577aa",
       "gitTracked": true,
       "references": [
-        "src/scenes/AlbaScene.jsx",
+        "src/scenes/AlbaScene.tsx",
         "src/scenes/ChatGPTScene.tsx",
         "src/scenes/ClassroomScene.tsx",
         "src/scenes/EscalatorScene.tsx",
@@ -287,7 +287,7 @@
       "size": 308281,
       "sha256": "642d1d268b7071cf01a180862ef71aadca7c504b8a2b9acd6851efd1e642e515",
       "gitTracked": false,
-      "references": ["src/scenes/AlbaScene.jsx"]
+      "references": ["src/scenes/AlbaScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/alba_script.png",
@@ -977,7 +977,7 @@
       "size": 692276,
       "sha256": "abcd8705d28bbe217755f27cb0ada0f0487216047b7722e050380bf9c8b100f7",
       "gitTracked": true,
-      "references": ["src/components/AlbaGamza.jsx"]
+      "references": ["src/components/AlbaGamza.tsx"]
     },
     {
       "sourcePath": "public/assets/models/Gamza_Coffee.glb",
@@ -1027,7 +1027,7 @@
       "size": 613972,
       "sha256": "b7129954d9eb2ee1562d287c13c682af30ebea399e00d36204b2a41d4d9510af",
       "gitTracked": true,
-      "references": ["src/components/AlbaBoard.jsx"]
+      "references": ["src/components/AlbaBoard.tsx"]
     },
     {
       "sourcePath": "public/assets/models/KidsMemo.glb",
