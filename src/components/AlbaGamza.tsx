@@ -2,25 +2,46 @@ import { useEffect, useImperativeHandle, useRef, useMemo } from "react";
 import { useGraph } from "@react-three/fiber";
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
+import { Mesh, type Group, type Object3D, type SkinnedMesh } from "three";
+import type { SceneModelProps } from "../sceneModels";
 import { getAssetUrl } from "../utils/assetUrl";
 
 const ALBA_GAMZA_MODEL_URL = getAssetUrl("/assets/models/Gamza_Board.glb");
 
+type AlbaGamzaMeshName =
+  | "Cube044"
+  | "Cube044_1"
+  | "Cube044_2"
+  | "Cube044_3"
+  | "Cube044_4"
+  | "Cube044_5"
+  | "Cube044_6"
+  | "Cube044_7"
+  | "Cube044_8"
+  | "Cube044_9"
+  | "Cube044_10"
+  | "Cube044_11"
+  | "Cube044_12";
+
+type AlbaGamzaNodes = Record<string, Object3D> &
+  Record<AlbaGamzaMeshName, SkinnedMesh>;
+
 /** 알바 장면 감자 GLB와 애니메이션을 장면 제어 코드에 연결한다. */
-export function AlbaGamza({ ref, onLoaded, ...props }) {
-  const group = useRef();
+export function AlbaGamza({ ref, onLoaded, ...props }: SceneModelProps) {
+  const group = useRef<Group>(null);
   const { scene, animations } = useGLTF(ALBA_GAMZA_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
-  const { nodes, materials } = useGraph(clone);
+  const { nodes: graphNodes, materials } = useGraph(clone);
+  const nodes = graphNodes as AlbaGamzaNodes;
   const { actions, mixer } = useAnimations(animations, group);
 
-  useImperativeHandle(ref, () => group.current);
+  useImperativeHandle<Group | null, Group | null>(ref, () => group.current);
 
   // 외부에서 액션, mixer 접근 가능하게 전달 + 반복 없이 재생 설정
   useEffect(() => {
     if (onLoaded && group.current) {
       Object.values(actions).forEach((action) => {
-        action.clampWhenFinished = true;
+        if (action) action.clampWhenFinished = true;
       });
 
       onLoaded({ ref: group.current, mixer, actions }); // ✅ ref 전달
@@ -31,7 +52,7 @@ export function AlbaGamza({ ref, onLoaded, ...props }) {
   useEffect(() => {
     if (group.current) {
       group.current.traverse((child) => {
-        if (child.isMesh) child.castShadow = true;
+        if (child instanceof Mesh) child.castShadow = true;
       });
     }
   }, []);
@@ -135,5 +156,3 @@ export function AlbaGamza({ ref, onLoaded, ...props }) {
     </group>
   );
 }
-
-useGLTF.preload(ALBA_GAMZA_MODEL_URL);

@@ -136,8 +136,8 @@ test("allows multiline getAssetUrl calls in GLB references", () => {
 
 test("runtime component GLB loaders use the shared asset URL helper", async () => {
   const componentFiles = [
-    "src/components/AlbaBoard.jsx",
-    "src/components/AlbaGamza.jsx",
+    "src/components/AlbaBoard.tsx",
+    "src/components/AlbaGamza.tsx",
     "src/components/AlbaPosters.tsx",
     "src/components/Bakery.jsx",
     "src/components/BakeryGamza.tsx",
@@ -173,7 +173,7 @@ test("runtime scenes use the shared asset URL helper for media", async () => {
   const runtimeFiles = [
     "src/components/Ground.jsx",
     "src/components/PlayerController.tsx",
-    "src/scenes/AlbaScene.jsx",
+    "src/scenes/AlbaScene.tsx",
     "src/scenes/BakeryScene.tsx",
     "src/scenes/CafeScene.tsx",
     "src/scenes/ChatGPTScene.tsx",
