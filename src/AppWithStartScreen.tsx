@@ -3,11 +3,13 @@ import {
   Suspense,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
 import * as THREE from "three";
 import type { PlayerHandle } from "./components/PlayerController";
+import { IntroWarmupContext } from "./introWarmup";
 import StartScreen from "./components/StartScreen";
 import StartGuide from "./components/StartGuide";
 import SoundControls from "./components/SoundControls";
@@ -35,6 +37,16 @@ export default function AppWithStartScreen() {
   const [showStartScreen, setShowStartScreen] = useState(true);
   const [guideStep, setGuideStep] = useState<GuideStep>("hidden");
   const [sceneReady, setSceneReady] = useState(false);
+  const [introController, setIntroController] = useState<AbortController | null>(null);
+  const [introPlaying, setIntroPlaying] = useState(false);
+
+  const introWarmup = useMemo(() => ({
+    modelRequestsEnabled: sceneReady && (introPlaying || !showStartScreen),
+    signal: showStartScreen ? introController?.signal ?? null : null,
+  }), [introController, introPlaying, sceneReady, showStartScreen]);
+
+  useEffect(() => () => introController?.abort(), [introController]);
+
   const guideTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
@@ -123,8 +135,15 @@ export default function AppWithStartScreen() {
     setSceneReady(true);
   }, []);
 
+  /** 영상 재생 요청과 함께 3D 시작 장면을 불러온다. */
+  const handleIntroStart = () => {
+    setIntroController(new AbortController());
+    setGuideStep("preparing");
+  };
+
   /** 시작 화면을 닫고 감자를 첫 목적지로 이동시킨다. */
   const handleEnter = () => {
+    introController?.abort();
     setShowStartScreen(false);
     setLockCamera(true);
     setDestination(new THREE.Vector3(8, 0, -112));
@@ -189,30 +208,33 @@ export default function AppWithStartScreen() {
       />
       <div className="scene-wrapper">
         {guideStep !== "hidden" && (
-          <Suspense fallback={null}>
-            <Scene
-              lockCamera={lockCamera}
-              guideCompleted={guideStep === "completed"}
-              playerRef={playerRef}
-              destination={destination}
-              setDestination={setDestination}
-              onPlayerArrived={handlePlayerArrived}
-              onSceneReady={handleSceneReady}
-              onPromptVisibilityChange={handlePromptVisibilityChange}
-              albaPostersActive={albaPosters !== null}
-              selectedAlbaPoster={albaPosters?.selected ?? null}
-              onSelectAlbaPoster={handleSelectAlbaPoster}
-              onAlbaPostersActiveChange={handleAlbaPostersActiveChange}
-              onEndingStart={handleEndingStart}
-              onBackgroundMusicChange={handleBackgroundMusicChange}
-            />
-          </Suspense>
+          <IntroWarmupContext value={introWarmup}>
+            <Suspense fallback={null}>
+              <Scene
+                lockCamera={lockCamera}
+                guideCompleted={guideStep === "completed"}
+                playerRef={playerRef}
+                destination={destination}
+                setDestination={setDestination}
+                onPlayerArrived={handlePlayerArrived}
+                onSceneReady={handleSceneReady}
+                onPromptVisibilityChange={handlePromptVisibilityChange}
+                albaPostersActive={albaPosters !== null}
+                selectedAlbaPoster={albaPosters?.selected ?? null}
+                onSelectAlbaPoster={handleSelectAlbaPoster}
+                onAlbaPostersActiveChange={handleAlbaPostersActiveChange}
+                onEndingStart={handleEndingStart}
+                onBackgroundMusicChange={handleBackgroundMusicChange}
+              />
+            </Suspense>
+          </IntroWarmupContext>
         )}
       </div>
       {showStartScreen && (
         <StartScreen
           sceneReady={sceneReady}
-          onIntroStart={() => setGuideStep("preparing")}
+          onIntroStart={handleIntroStart}
+          onIntroPlaying={() => setIntroPlaying(true)}
           onEnter={handleEnter}
         />
       )}

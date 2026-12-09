@@ -7,6 +7,7 @@ const START_MP4_URL = getAssetUrl("/assets/video/start.mp4");
 type StartScreenProps = {
   sceneReady: boolean;
   onIntroStart: () => void;
+  onIntroPlaying: () => void;
   onEnter: () => void;
 };
 
@@ -16,6 +17,7 @@ type StartPhase = "waiting" | "playing" | "ready";
 export default function StartScreen({
   sceneReady,
   onIntroStart,
+  onIntroPlaying,
   onEnter,
 }: StartScreenProps) {
   const [phase, setPhase] = useState<StartPhase>("waiting");
@@ -69,7 +71,7 @@ export default function StartScreen({
       )}
 
       <div id="start-screen">
-        <video id="start-video" ref={videoRef} loop playsInline>
+        <video id="start-video" ref={videoRef} loop playsInline onPlaying={onIntroPlaying}>
           <source src={START_WEBM_URL} type="video/webm" />
           <source src={START_MP4_URL} type="video/mp4" />
         </video>

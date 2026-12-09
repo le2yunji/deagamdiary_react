@@ -1,11 +1,11 @@
-import { Suspense, useRef, useState, useEffect } from "react";
+import { Suspense, useRef, useState, useEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import * as THREE from "three";
 import { gsap } from "gsap";
 
 import CloudEffect from "../components/CloudEffect";
-import SceneModelBoundary from "../components/SceneModelBoundary";
+import IntroGpuWarmup from "../components/IntroGpuWarmup";
 import { Bakery } from "../components/Bakery";
 import { BakeryGamza } from "../components/BakeryGamza";
 import { BamGoguma } from "../components/BamGoguma";
@@ -62,6 +62,8 @@ export default function BakeryScene({
   const bamGogumaRef = useRef<THREE.Group>(null);
   const bamGogumaMixer = useRef<THREE.AnimationMixer>(null);
   const bamGogumaActions = useRef<AnimatedSceneModel["actions"]>(null);
+
+  const introModelRefs = useMemo(() => [bakeryRef, bamGogumaRef, bakeryGamzaRef], []);
 
   const bakerySpotRef = useRef<THREE.Mesh>(null);
 
@@ -321,46 +323,47 @@ export default function BakeryScene({
 
   return (
     <group ref={group}>
-      {guideCompleted && (
-        <SceneModelBoundary>
-          <Suspense fallback={null}>
-            <Bakery
-              ref={bakeryRef}
-              position={[30, 0, -38]}
-              rotation={[0, THREE.MathUtils.degToRad(45), 0]}
-              scale={[0, 0, 0]}
-              onLoaded={({ actions, mixer }: AnimatedSceneModel) => {
-                bakeryActions.current = actions;
-                bakeryMixer.current = mixer;
-              }}
-            />
-          </Suspense>
-          <Suspense fallback={null}>
-            <BamGoguma
-              ref={bamGogumaRef}
-              position={[30.3, 0, -35.5]}
-              rotation={[0, THREE.MathUtils.degToRad(30), 0]}
-              scale={[0, 0, 0]}
-              onLoaded={({ actions, mixer }) => {
-                bamGogumaActions.current = actions;
-                bamGogumaMixer.current = mixer;
-              }}
-            />
-          </Suspense>
-          <Suspense fallback={null}>
-            <BakeryGamza
-              ref={bakeryGamzaRef}
-              position={[30, 0, -38]}
-              rotation={[0, THREE.MathUtils.degToRad(45), 0]}
-              scale={[0, 0, 0]}
-              onLoaded={({ actions, mixer }) => {
-                bakeryGamzaActions.current = actions;
-                bakeryGamzaMixer.current = mixer;
-              }}
-            />
-          </Suspense>
-        </SceneModelBoundary>
-      )}
+      <IntroGpuWarmup
+        sceneId="bakery"
+        modelRefs={introModelRefs}
+      >
+        <Suspense fallback={null}>
+          <Bakery
+            ref={bakeryRef}
+            position={[30, 0, -38]}
+            rotation={[0, THREE.MathUtils.degToRad(45), 0]}
+            scale={[0, 0, 0]}
+            onLoaded={({ actions, mixer }: AnimatedSceneModel) => {
+              bakeryActions.current = actions;
+              bakeryMixer.current = mixer;
+            }}
+          />
+        </Suspense>
+        <Suspense fallback={null}>
+          <BamGoguma
+            ref={bamGogumaRef}
+            position={[30.3, 0, -35.5]}
+            rotation={[0, THREE.MathUtils.degToRad(30), 0]}
+            scale={[0, 0, 0]}
+            onLoaded={({ actions, mixer }) => {
+              bamGogumaActions.current = actions;
+              bamGogumaMixer.current = mixer;
+            }}
+          />
+        </Suspense>
+        <Suspense fallback={null}>
+          <BakeryGamza
+            ref={bakeryGamzaRef}
+            position={[30, 0, -38]}
+            rotation={[0, THREE.MathUtils.degToRad(45), 0]}
+            scale={[0, 0, 0]}
+            onLoaded={({ actions, mixer }) => {
+              bakeryGamzaActions.current = actions;
+              bakeryGamzaMixer.current = mixer;
+            }}
+          />
+        </Suspense>
+      </IntroGpuWarmup>
 
       <ManualAudioPlayer
         ref={bakeryAudioRef}

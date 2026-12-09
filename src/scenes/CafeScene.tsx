@@ -1,7 +1,7 @@
-import { Suspense, useRef, useState, useEffect } from "react";
+import { Suspense, useRef, useState, useEffect, useMemo } from "react";
 import { useFrame, useThree } from '@react-three/fiber';
 import CloudEffect from "../components/CloudEffect";
-import SceneModelBoundary from "../components/SceneModelBoundary";
+import IntroGpuWarmup from "../components/IntroGpuWarmup";
 import { Vector3 } from 'three';
 import * as THREE from 'three';
 import { gsap } from 'gsap';
@@ -40,11 +40,10 @@ const COFFEE_IMAGE_URLS = [
 ];
 const CAFE_AUDIO_URL = getAssetUrl("/assets/audio/cafeScene.mp3");
 const CAFE_SPOT_POSITION = new Vector3(-37.5, 0.005, -89);
-const CAFE_LOAD_DISTANCE = 45;
 const CAFE_PROMPT_DISTANCE = 25;
 const CAFE_TRIGGER_DISTANCE = 3;
 
-/** 플레이어가 카페에 가까워지면 모델을 불러오고 준비가 끝난 뒤 주문 연출을 시작한다. */
+/** 시작 영상에서 카페 모델을 준비하고 플레이어가 도착하면 주문 연출을 시작한다. */
 export default function CafeScene({
   onBackgroundMusicChange,
   playerRef,
@@ -69,8 +68,9 @@ export default function CafeScene({
   const cafeGamzaActions = useRef<AnimatedSceneModel["actions"]>(null);
   const cafeGamzaMixer = useRef<THREE.AnimationMixer>(null);
 
+  const introModelRefs = useMemo(() => [cafeRef, cafeGamzaRef], []);
+
   const triggered = useRef(false);
-  const [shouldLoadModels, setShouldLoadModels] = useState(false);
   const [cloudPosition, setCloudPosition] = useState<THREE.Vector3Tuple | null>(null);
 
   const { scene } = useThree();
@@ -195,10 +195,6 @@ export default function CafeScene({
       player.position.z - CAFE_SPOT_POSITION.z,
     );
 
-    if (distance < CAFE_LOAD_DISTANCE && !shouldLoadModels) {
-      setShouldLoadModels(true);
-    }
-
     if (distance >= CAFE_TRIGGER_DISTANCE) {
       setPromptVisible(distance < CAFE_PROMPT_DISTANCE);
       return;
@@ -275,34 +271,35 @@ export default function CafeScene({
   return (
     <group ref={group}>
 
-      {shouldLoadModels && (
-        <SceneModelBoundary>
-          <Suspense fallback={null}>
-            <Cafe
-              ref={cafeRef}
-              position={[-39, 0, -87]}
-              rotation={[0, THREE.MathUtils.degToRad(-50), 0]}
-              scale={[0, 0, 0]}
-              onLoaded={({ mixer, actions }) => {
-                cafeMixer.current = mixer;
-                cafeActions.current = actions;
-              }}
-            />
-          </Suspense>
-          <Suspense fallback={null}>
-            <CafeGamza
-              ref={cafeGamzaRef}
-              position={[-39, 0, -87]}
-              rotation={[0, THREE.MathUtils.degToRad(-50), 0]}
-              scale={[0, 0, 0]}
-              onLoaded={({ mixer, actions }) => {
-                cafeGamzaMixer.current = mixer;
-                cafeGamzaActions.current = actions;
-              }}
-            />
-          </Suspense>
-        </SceneModelBoundary>
-      )}
+      <IntroGpuWarmup
+        sceneId="cafe"
+        modelRefs={introModelRefs}
+      >
+        <Suspense fallback={null}>
+          <Cafe
+            ref={cafeRef}
+            position={[-39, 0, -87]}
+            rotation={[0, THREE.MathUtils.degToRad(-50), 0]}
+            scale={[0, 0, 0]}
+            onLoaded={({ mixer, actions }) => {
+              cafeMixer.current = mixer;
+              cafeActions.current = actions;
+            }}
+          />
+        </Suspense>
+        <Suspense fallback={null}>
+          <CafeGamza
+            ref={cafeGamzaRef}
+            position={[-39, 0, -87]}
+            rotation={[0, THREE.MathUtils.degToRad(-50), 0]}
+            scale={[0, 0, 0]}
+            onLoaded={({ mixer, actions }) => {
+              cafeGamzaMixer.current = mixer;
+              cafeGamzaActions.current = actions;
+            }}
+          />
+        </Suspense>
+      </IntroGpuWarmup>
 
       {cloudPosition && <CloudEffect position={cloudPosition} />}
 
