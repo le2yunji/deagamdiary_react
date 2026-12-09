@@ -1,4 +1,4 @@
-import { Suspense, useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import CloudEffect from "../components/CloudEffect";
 import SceneModelBoundary from "../components/SceneModelBoundary";
@@ -223,38 +223,32 @@ export default function MailScene({
       )}
       <group ref={group}>
         {shouldLoadModels && (
-          <SceneModelBoundary>
-            <Suspense fallback={null}>
-              <MailBox
-                ref={mailBoxRef}
-                position={[114, 0, 23.5]}
-                rotation={[0, THREE.MathUtils.degToRad(40), 0]}
-              />
-            </Suspense>
-            <Suspense fallback={null}>
-              <MailGamza
-                ref={mailGamzaRef}
-                position={[111, 0.5, 24.7]}
-                rotation={[0, THREE.MathUtils.degToRad(-20), 0]}
-                scale={[0, 0, 0]}
-                onLoaded={({ actions, mixer }) => {
-                  mailgamzaActions.current = actions;
-                  mailgamzaMixer.current = mixer;
-                }}
-              />
-            </Suspense>
-            <Suspense fallback={null}>
-              <File
-                ref={fileRef}
-                position={[111, 0.5, 24.7]}
-                rotation={[0, THREE.MathUtils.degToRad(20), 0]}
-                scale={[0, 0, 0]}
-                onLoaded={({ actions, mixer }) => {
-                  fileActions.current = actions;
-                  fileMixer.current = mixer;
-                }}
-              />
-            </Suspense>
+          <SceneModelBoundary sceneId="mail">
+            <MailBox
+              ref={mailBoxRef}
+              position={[114, 0, 23.5]}
+              rotation={[0, THREE.MathUtils.degToRad(40), 0]}
+            />
+            <MailGamza
+              ref={mailGamzaRef}
+              position={[111, 0.5, 24.7]}
+              rotation={[0, THREE.MathUtils.degToRad(-20), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ actions, mixer }) => {
+                mailgamzaActions.current = actions;
+                mailgamzaMixer.current = mixer;
+              }}
+            />
+            <File
+              ref={fileRef}
+              position={[111, 0.5, 24.7]}
+              rotation={[0, THREE.MathUtils.degToRad(20), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ actions, mixer }) => {
+                fileActions.current = actions;
+                fileMixer.current = mixer;
+              }}
+            />
           </SceneModelBoundary>
         )}
 
