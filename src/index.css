@@ -124,65 +124,46 @@ body,
 #start-guide1,
 #start-guide2 {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
+  height: 100dvh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
   background-color: #11111190;
   z-index: 9998;
   overflow: hidden;
-  display: flex;
-}
-/* 시작 가이드 이미지  */
-#start-guide1 img,
-#start-guide2 img {
-  width: 900px;
-  height: auto;
-  object-fit: cover; /* 비율 유지하며 꽉 채우기 */
-  position: absolute;
-  /* top: 10vh; */
-  left: 50%;
-  /* 가로 정렬을 위해 left: 50% */
-  transform: translateX(-50%);
-  /* 가로 중앙 정렬 */
-  z-index: 1;
 }
 
-/* 시작 가이드 확인 버튼 */
-#start-guide-btn1 {
-  margin: 0 auto;
-  padding: 10px 10px;
-  font-size: 16px;
-  position: absolute; /* relative → absolute 변경 */
-  width: 100px;
-  height: 100px;
-  background: var(--start-guide-button-one-image) no-repeat center;
-  background-size: cover;
-  border: none;
-  cursor: pointer;
-  left: 50%; /* 가로 정렬을 위해 left: 50% */
-  bottom: 8vh;
-  transform: translateX(-50%); /* 가로 중앙 정렬 */
-  cursor: pointer;
-  z-index: 2;
-  transition: background 0.3s ease-in-out;
+/* 짧은 화면에서도 버튼 공간을 확보하고 안내 이미지 비율을 유지한다. */
+#start-guide1 img,
+#start-guide2 img {
+  width: 100%;
+  max-width: 900px;
+  min-height: 0;
+  object-fit: contain;
 }
+
+#start-guide-btn1,
 #start-guide-btn2 {
-  margin: 0 auto;
-  font-size: 16px;
-  position: absolute; /* relative → absolute 변경 */
   width: 100px;
   height: 100px;
-  background: var(--start-guide-button-two-image) no-repeat center;
-  background-size: cover;
+  flex-shrink: 0;
+  padding: 0;
   border: none;
+  background: transparent no-repeat center / cover;
   cursor: pointer;
-  left: 50%; /* 가로 정렬을 위해 left: 50% */
-  top: 78vh;
-  transform: translateX(-50%); /* 가로 중앙 정렬 */
-  cursor: pointer;
-  z-index: 2;
-  transition: background 0.3s ease-in-out;
+}
+
+#start-guide-btn1 {
+  background-image: var(--start-guide-button-one-image);
+}
+
+#start-guide-btn2 {
+  background-image: var(--start-guide-button-two-image);
 }
 
 .alba-poster {
