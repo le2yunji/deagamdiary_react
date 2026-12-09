@@ -1,4 +1,4 @@
-import { Suspense, useRef, useState, useEffect } from "react";
+import { Suspense, useRef, useState, useEffect, useMemo } from "react";
 import { useFrame, useThree } from '@react-three/fiber';
 import CloudEffect from "../components/CloudEffect";
 import IntroGpuWarmup from "../components/IntroGpuWarmup";
@@ -67,6 +67,8 @@ export default function CafeScene({
   const cafeGamzaRef = useRef<THREE.Group>(null);
   const cafeGamzaActions = useRef<AnimatedSceneModel["actions"]>(null);
   const cafeGamzaMixer = useRef<THREE.AnimationMixer>(null);
+
+  const introModelRefs = useMemo(() => [cafeRef, cafeGamzaRef], []);
 
   const triggered = useRef(false);
   const [cloudPosition, setCloudPosition] = useState<THREE.Vector3Tuple | null>(null);
@@ -271,7 +273,7 @@ export default function CafeScene({
 
       <IntroGpuWarmup
         sceneId="cafe"
-        modelRefs={[cafeRef, cafeGamzaRef]}
+        modelRefs={introModelRefs}
       >
         <Suspense fallback={null}>
           <Cafe

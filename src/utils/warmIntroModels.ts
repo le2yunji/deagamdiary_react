@@ -1,0 +1,81 @@
+import {
+  Mesh,
+  Texture,
+  type Camera,
+  type Object3D,
+  type Scene,
+  type WebGLRenderer,
+} from "three";
+
+const jobs = new WeakMap<WebGLRenderer, Promise<void>>();
+
+/** 다음 프레임에 GPU 작업을 넘기고, 인트로가 끝나면 예약을 해제한다. */
+export function waitForWarmupFrame(signal: AbortSignal) {
+  return new Promise<void>((resolve, reject) => {
+    signal.throwIfAborted();
+
+    /** 취소된 프레임의 콜백이 큐를 계속 기다리게 하지 않는다. */
+    const handleAbort = () => {
+      cancelAnimationFrame(frame);
+      reject(signal.reason);
+    };
+
+    const frame = requestAnimationFrame(() => {
+      signal.removeEventListener("abort", handleAbort);
+      resolve();
+    });
+
+    signal.addEventListener("abort", handleAbort, { once: true });
+  });
+}
+
+/** 게임 카메라의 셰이더와 텍스처를 준비하고 취소 후에는 새 GPU 명령을 넣지 않는다. */
+async function warmModel(
+  gl: WebGLRenderer,
+  scene: Scene,
+  camera: Camera,
+  model: Object3D,
+  signal: AbortSignal,
+) {
+  await waitForWarmupFrame(signal);
+  signal.throwIfAborted();
+  gl.compile(model, camera, scene);
+  signal.throwIfAborted();
+
+  const textures = new Set<Texture>();
+  model.traverse((object) => {
+    if (!(object instanceof Mesh)) return;
+    const materials = Array.isArray(object.material)
+      ? object.material
+      : [object.material];
+    for (const material of materials) {
+      for (const value of Object.values(material)) {
+        if (value instanceof Texture) textures.add(value);
+      }
+    }
+  });
+
+  for (const texture of textures) {
+    await waitForWarmupFrame(signal);
+    signal.throwIfAborted();
+    gl.initTexture(texture);
+  }
+}
+
+/** 같은 렌더러에서 선택 모델들을 차례로 준비하고 후속 작업의 진행을 보장한다. */
+export function queueModelWarmup(
+  gl: WebGLRenderer,
+  scene: Scene,
+  camera: Camera,
+  models: readonly Object3D[],
+  signal: AbortSignal,
+) {
+  const task = (jobs.get(gl) ?? Promise.resolve()).then(async () => {
+    for (const model of models) {
+      await warmModel(gl, scene, camera, model, signal);
+    }
+  });
+
+  jobs.set(gl, task.catch(() => {}));
+  return task;
+}

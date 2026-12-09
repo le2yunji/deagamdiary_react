@@ -1,4 +1,4 @@
-import { Suspense, useRef, useState, useEffect } from "react";
+import { Suspense, useRef, useState, useEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import * as THREE from "three";
@@ -62,6 +62,8 @@ export default function BakeryScene({
   const bamGogumaRef = useRef<THREE.Group>(null);
   const bamGogumaMixer = useRef<THREE.AnimationMixer>(null);
   const bamGogumaActions = useRef<AnimatedSceneModel["actions"]>(null);
+
+  const introModelRefs = useMemo(() => [bakeryRef, bamGogumaRef, bakeryGamzaRef], []);
 
   const bakerySpotRef = useRef<THREE.Mesh>(null);
 
@@ -323,7 +325,7 @@ export default function BakeryScene({
     <group ref={group}>
       <IntroGpuWarmup
         sceneId="bakery"
-        modelRefs={[bakeryRef, bamGogumaRef, bakeryGamzaRef]}
+        modelRefs={introModelRefs}
       >
         <Suspense fallback={null}>
           <Bakery

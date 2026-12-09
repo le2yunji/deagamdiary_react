@@ -1,4 +1,4 @@
-import { Suspense, useRef, useState, useEffect } from "react";
+import { Suspense, useRef, useState, useEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useSpotTexture } from "../hooks/useSceneTexture";
 import { useScenePrompt } from "../hooks/useScenePrompt";
@@ -86,6 +86,8 @@ export default function ClassroomScene({
   const onionRef = useRef<THREE.Group>(null);
   const onionActions = useRef<AnimatedSceneModel["actions"]>(null);
   const onionMixer = useRef<THREE.AnimationMixer>(null);
+
+  const introModelRefs = useMemo(() => [onionRef, classroomGamzaRef, classroomRef], []);
 
   const talkInterval = useRef<ReturnType<typeof setInterval> | null>(null);
   const [cloudPosition, setCloudPosition] = useState<THREE.Vector3Tuple | null>(null);
@@ -593,7 +595,7 @@ export default function ClassroomScene({
 
       <IntroGpuWarmup
         sceneId="classroom"
-        modelRefs={[onionRef, classroomGamzaRef, classroomRef]}
+        modelRefs={introModelRefs}
       >
         <Suspense fallback={null}>
           <Onion
