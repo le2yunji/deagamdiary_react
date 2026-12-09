@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import * as THREE from "three";
@@ -186,22 +186,24 @@ export default function EscalatorScene({
   return (
     <group ref={group}>
       {shouldLoadModel && (
-        <SceneModelBoundary sceneId="house">
-          <Escalator
-            onGamzaRef={(ref: THREE.Group | null) => {
-              gamzaRef.current = ref;
-            }}
-            onGamRef={(ref: THREE.Group | null) => {
-              gamRef.current = ref;
-            }}
-            position={[24, 6.2, 143]}
-            rotation={[0, THREE.MathUtils.degToRad(-45), 0]}
-            scale={[8, 8, 8]}
-            onLoaded={({ actions, mixer }: AnimatedSceneModel) => {
-              escalatorActions.current = actions;
-              escalatorMixer.current = mixer;
-            }}
-          />
+        <SceneModelBoundary>
+          <Suspense fallback={null}>
+            <Escalator
+              onGamzaRef={(ref: THREE.Group | null) => {
+                gamzaRef.current = ref;
+              }}
+              onGamRef={(ref: THREE.Group | null) => {
+                gamRef.current = ref;
+              }}
+              position={[24, 6.2, 143]}
+              rotation={[0, THREE.MathUtils.degToRad(-45), 0]}
+              scale={[8, 8, 8]}
+              onLoaded={({ actions, mixer }: AnimatedSceneModel) => {
+                escalatorActions.current = actions;
+                escalatorMixer.current = mixer;
+              }}
+            />
+          </Suspense>
         </SceneModelBoundary>
       )}
 

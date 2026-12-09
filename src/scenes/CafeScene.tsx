@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { Suspense, useRef, useState, useEffect } from "react";
 import { useFrame, useThree } from '@react-three/fiber';
 import CloudEffect from "../components/CloudEffect";
 import SceneModelBoundary from "../components/SceneModelBoundary";
@@ -276,27 +276,31 @@ export default function CafeScene({
     <group ref={group}>
 
       {shouldLoadModels && (
-        <SceneModelBoundary sceneId="cafe">
-          <Cafe
-            ref={cafeRef}
-            position={[-39, 0, -87]}
-            rotation={[0, THREE.MathUtils.degToRad(-50), 0]}
-            scale={[0, 0, 0]}
-            onLoaded={({ mixer, actions }) => {
-              cafeMixer.current = mixer;
-              cafeActions.current = actions;
-            }}
-          />
-          <CafeGamza
-            ref={cafeGamzaRef}
-            position={[-39, 0, -87]}
-            rotation={[0, THREE.MathUtils.degToRad(-50), 0]}
-            scale={[0, 0, 0]}
-            onLoaded={({ mixer, actions }) => {
-              cafeGamzaMixer.current = mixer;
-              cafeGamzaActions.current = actions;
-            }}
-          />
+        <SceneModelBoundary>
+          <Suspense fallback={null}>
+            <Cafe
+              ref={cafeRef}
+              position={[-39, 0, -87]}
+              rotation={[0, THREE.MathUtils.degToRad(-50), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ mixer, actions }) => {
+                cafeMixer.current = mixer;
+                cafeActions.current = actions;
+              }}
+            />
+          </Suspense>
+          <Suspense fallback={null}>
+            <CafeGamza
+              ref={cafeGamzaRef}
+              position={[-39, 0, -87]}
+              rotation={[0, THREE.MathUtils.degToRad(-50), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ mixer, actions }) => {
+                cafeGamzaMixer.current = mixer;
+                cafeGamzaActions.current = actions;
+              }}
+            />
+          </Suspense>
         </SceneModelBoundary>
       )}
 
