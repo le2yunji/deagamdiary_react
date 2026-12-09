@@ -17,7 +17,7 @@ function PrepareModels({
   modelRefs,
   introSignal,
 }: Omit<WarmupProps, "children"> & { introSignal: AbortSignal }) {
-  const get = useThree((state) => state.get);
+  const gl = useThree((state) => state.gl);
 
   useEffect(() => {
     if (introSignal.aborted) return;
@@ -29,7 +29,7 @@ function PrepareModels({
     const stop = () => controller.abort();
     introSignal.addEventListener("abort", stop, { once: true });
 
-    /** 모든 모델 Ref가 연결되면 현재 게임 카메라로 작업을 예약한다. */
+    /** 모든 모델 Ref가 연결되면 현재 렌더러에서 텍스처 업로드를 예약한다. */
     const prepare = async () => {
       let models: Object3D[];
       do {
@@ -38,8 +38,7 @@ function PrepareModels({
         models = modelRefs.flatMap(({ current }) => current ? [current] : []);
       } while (models.length !== modelRefs.length);
 
-      const { gl, scene, camera } = get();
-      await queueModelWarmup(gl, scene, camera, models, signal);
+      await queueModelWarmup(gl, models, signal);
     };
 
     void prepare().catch((error) => {
@@ -50,7 +49,7 @@ function PrepareModels({
       introSignal.removeEventListener("abort", stop);
       stop();
     };
-  }, [get, introSignal, modelRefs, sceneId]);
+  }, [gl, introSignal, modelRefs, sceneId]);
 
   return null;
 }

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Camera, Object3D, Scene, type WebGLRenderer } from "three";
+import { Mesh, MeshBasicMaterial, Texture, type WebGLRenderer } from "three";
 import { queueModelWarmup, waitForWarmupFrame } from "./warmIntroModels";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -41,29 +41,33 @@ describe("waitForWarmupFrame", () => {
 });
 
 describe("queueModelWarmup", () => {
-  it("cancels pending GPU preparation and lets later work use the renderer", async () => {
+  it("stops texture uploads on cancellation and lets later work use the renderer", async () => {
     vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) =>
       setTimeout(() => callback(0), 0),
     );
     vi.stubGlobal("cancelAnimationFrame", clearTimeout);
 
     const controller = new AbortController();
-    const compile = vi.fn().mockImplementationOnce(() => controller.abort());
-    const renderer = { compile } as unknown as WebGLRenderer;
-    const scene = new Scene();
-    const camera = new Camera();
-    const first = new Object3D();
-    const skipped = new Object3D();
-    const next = new Object3D();
+    const initTexture = vi.fn().mockImplementationOnce(() => controller.abort());
+    const compile = vi.fn();
+    const renderer = { compile, initTexture } as unknown as WebGLRenderer;
+    const firstTexture = new Texture();
+    const skippedTexture = new Texture();
+    const nextTexture = new Texture();
+    const first = new Mesh(undefined, new MeshBasicMaterial({ map: firstTexture }));
+    const skipped = new Mesh(undefined, new MeshBasicMaterial({ map: skippedTexture }));
+    const next = new Mesh(undefined, new MeshBasicMaterial({ map: nextTexture }));
+    first.add(skipped);
 
-    const active = queueModelWarmup(renderer, scene, camera, [first, skipped], controller.signal);
-    const queued = queueModelWarmup(renderer, scene, camera, [skipped], controller.signal);
-    const following = queueModelWarmup(renderer, scene, camera, [next], new AbortController().signal);
+    const active = queueModelWarmup(renderer, [first], controller.signal);
+    const queued = queueModelWarmup(renderer, [skipped], controller.signal);
+    const following = queueModelWarmup(renderer, [next], new AbortController().signal);
 
     const [activeResult, queuedResult, followingResult] = await Promise.allSettled([active, queued, following]);
     expect(activeResult).toMatchObject({ status: "rejected", reason: { name: "AbortError" } });
     expect(queuedResult).toMatchObject({ status: "rejected", reason: { name: "AbortError" } });
     expect(followingResult).toEqual({ status: "fulfilled", value: undefined });
-    expect(compile.mock.calls).toEqual([[first, camera, scene], [next, camera, scene]]);
+    expect(initTexture.mock.calls).toEqual([[firstTexture], [nextTexture]]);
+    expect(compile).not.toHaveBeenCalled();
   });
 });

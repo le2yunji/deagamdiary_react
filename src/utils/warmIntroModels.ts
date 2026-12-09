@@ -1,9 +1,7 @@
 import {
   Mesh,
   Texture,
-  type Camera,
   type Object3D,
-  type Scene,
   type WebGLRenderer,
 } from "three";
 
@@ -29,17 +27,13 @@ export function waitForWarmupFrame(signal: AbortSignal) {
   });
 }
 
-/** 게임 카메라의 셰이더와 텍스처를 준비하고 취소 후에는 새 GPU 명령을 넣지 않는다. */
-async function warmModel(
+/** 모델의 텍스처를 프레임마다 하나씩 올려 첫 렌더링 때의 업로드를 줄인다. */
+async function warmModelTextures(
   gl: WebGLRenderer,
-  scene: Scene,
-  camera: Camera,
   model: Object3D,
   signal: AbortSignal,
 ) {
   await waitForWarmupFrame(signal);
-  signal.throwIfAborted();
-  gl.compile(model, camera, scene);
   signal.throwIfAborted();
 
   const textures = new Set<Texture>();
@@ -62,17 +56,15 @@ async function warmModel(
   }
 }
 
-/** 같은 렌더러에서 선택 모델들을 차례로 준비하고 후속 작업의 진행을 보장한다. */
+/** 같은 렌더러에서 모델별 텍스처 업로드를 차례로 진행하고 다음 작업의 대기를 풀어 준다. */
 export function queueModelWarmup(
   gl: WebGLRenderer,
-  scene: Scene,
-  camera: Camera,
   models: readonly Object3D[],
   signal: AbortSignal,
 ) {
   const task = (jobs.get(gl) ?? Promise.resolve()).then(async () => {
     for (const model of models) {
-      await warmModel(gl, scene, camera, model, signal);
+      await warmModelTextures(gl, model, signal);
     }
   });
 
