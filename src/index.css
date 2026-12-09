@@ -79,16 +79,6 @@ body,
   height: 100%;
   object-fit: cover;
 }
-.start-scene-status {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  margin: 0;
-  padding: 10px 14px;
-  background: white;
-  color: #111111;
-  border-radius: 8px;
-}
 
 /* 시작 버튼 */
 #start-button {
@@ -234,33 +224,6 @@ body,
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-
-.scene-loading-status {
-  position: fixed;
-  inset-inline: 0;
-  bottom: max(24px, env(safe-area-inset-bottom));
-  width: min(85vw, 320px);
-  margin-inline: auto;
-  z-index: 10000;
-  pointer-events: none;
-}
-
-.scene-loading-status p {
-  display: grid;
-  gap: 6px;
-  margin: 6px 0 0;
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: #26231f;
-  color: #fff;
-  font-size: 0.875rem;
-}
-
-.scene-loading-status progress {
-  width: 100%;
-  height: 6px;
-  accent-color: #e7c995;
 }
 
 .poster {

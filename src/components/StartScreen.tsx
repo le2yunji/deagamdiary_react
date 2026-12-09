@@ -74,12 +74,6 @@ export default function StartScreen({
           <source src={START_MP4_URL} type="video/mp4" />
         </video>
 
-        {phase === "ready" && !sceneReady && (
-          <p className="start-scene-status" role="status">
-            3D 장면 준비 중…
-          </p>
-        )}
-
         {phase === "ready" && sceneReady && (
           <button
             id="start-button"

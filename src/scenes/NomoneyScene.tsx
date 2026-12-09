@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react';
+import { Suspense, useRef, useState, useEffect } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import CloudEffect from '../components/CloudEffect';
 import SceneModelBoundary from "../components/SceneModelBoundary";
@@ -278,17 +278,19 @@ export default function NomoneyScene({
         position={[-92, 2, -15]}
       />
       {shouldLoadModels && (
-        <SceneModelBoundary sceneId="nomoney">
-          <NomoneyGamza
-            ref={nomoneyGamzaRef}
-            position={[-92, 0, -15]}
-            rotation={[0, THREE.MathUtils.degToRad(-70), 0]}
-            scale={[0, 0, 0]}
-            onLoaded={({ mixer, actions }) => {
-              nomoneyGamzaMixer.current = mixer;
-              nomoneyGamzaActions.current = actions;
-            }}
-          />
+        <SceneModelBoundary>
+          <Suspense fallback={null}>
+            <NomoneyGamza
+              ref={nomoneyGamzaRef}
+              position={[-92, 0, -15]}
+              rotation={[0, THREE.MathUtils.degToRad(-70), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ mixer, actions }) => {
+                nomoneyGamzaMixer.current = mixer;
+                nomoneyGamzaActions.current = actions;
+              }}
+            />
+          </Suspense>
         </SceneModelBoundary>
       )}
 

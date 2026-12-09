@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { Suspense, useRef, useState, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import CloudEffect from "../components/CloudEffect";
 import SceneModelBoundary from "../components/SceneModelBoundary";
@@ -256,18 +256,20 @@ export default function ChatGPTScene({
   return (
     <group ref={group}>
       {shouldLoadModel && (
-        <SceneModelBoundary sceneId="gpt">
-          <ChatGPT
-            ref={chatGptRef}
-            gamzaRef={gamzaRef}
-            position={[87, 0, -16]}
-            rotation={[0, THREE.MathUtils.degToRad(60), 0]}
-            scale={[0, 0, 0]}
-            onLoaded={({ mixer, actions }) => {
-              chatGptMixer.current = mixer;
-              chatGptActions.current = actions;
-            }}
-          />
+        <SceneModelBoundary>
+          <Suspense fallback={null}>
+            <ChatGPT
+              ref={chatGptRef}
+              gamzaRef={gamzaRef}
+              position={[87, 0, -16]}
+              rotation={[0, THREE.MathUtils.degToRad(60), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ mixer, actions }) => {
+                chatGptMixer.current = mixer;
+                chatGptActions.current = actions;
+              }}
+            />
+          </Suspense>
         </SceneModelBoundary>
       )}
       <ManualAudioPlayer

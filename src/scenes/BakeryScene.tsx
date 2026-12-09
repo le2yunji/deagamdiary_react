@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { Suspense, useRef, useState, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import * as THREE from "three";
@@ -322,37 +322,43 @@ export default function BakeryScene({
   return (
     <group ref={group}>
       {guideCompleted && (
-        <SceneModelBoundary sceneId="bakery">
-          <Bakery
-            ref={bakeryRef}
-            position={[30, 0, -38]}
-            rotation={[0, THREE.MathUtils.degToRad(45), 0]}
-            scale={[0, 0, 0]}
-            onLoaded={({ actions, mixer }: AnimatedSceneModel) => {
-              bakeryActions.current = actions;
-              bakeryMixer.current = mixer;
-            }}
-          />
-          <BamGoguma
-            ref={bamGogumaRef}
-            position={[30.3, 0, -35.5]}
-            rotation={[0, THREE.MathUtils.degToRad(30), 0]}
-            scale={[0, 0, 0]}
-            onLoaded={({ actions, mixer }) => {
-              bamGogumaActions.current = actions;
-              bamGogumaMixer.current = mixer;
-            }}
-          />
-          <BakeryGamza
-            ref={bakeryGamzaRef}
-            position={[30, 0, -38]}
-            rotation={[0, THREE.MathUtils.degToRad(45), 0]}
-            scale={[0, 0, 0]}
-            onLoaded={({ actions, mixer }) => {
-              bakeryGamzaActions.current = actions;
-              bakeryGamzaMixer.current = mixer;
-            }}
-          />
+        <SceneModelBoundary>
+          <Suspense fallback={null}>
+            <Bakery
+              ref={bakeryRef}
+              position={[30, 0, -38]}
+              rotation={[0, THREE.MathUtils.degToRad(45), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ actions, mixer }: AnimatedSceneModel) => {
+                bakeryActions.current = actions;
+                bakeryMixer.current = mixer;
+              }}
+            />
+          </Suspense>
+          <Suspense fallback={null}>
+            <BamGoguma
+              ref={bamGogumaRef}
+              position={[30.3, 0, -35.5]}
+              rotation={[0, THREE.MathUtils.degToRad(30), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ actions, mixer }) => {
+                bamGogumaActions.current = actions;
+                bamGogumaMixer.current = mixer;
+              }}
+            />
+          </Suspense>
+          <Suspense fallback={null}>
+            <BakeryGamza
+              ref={bakeryGamzaRef}
+              position={[30, 0, -38]}
+              rotation={[0, THREE.MathUtils.degToRad(45), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ actions, mixer }) => {
+                bakeryGamzaActions.current = actions;
+                bakeryGamzaMixer.current = mixer;
+              }}
+            />
+          </Suspense>
         </SceneModelBoundary>
       )}
 
