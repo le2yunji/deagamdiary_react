@@ -8,6 +8,11 @@ import {
 } from "react";
 import * as THREE from "three";
 import type { PlayerHandle } from "./components/PlayerController";
+import {
+  INTRO_WARMUP_SCENES,
+  IntroWarmupContext,
+  type IntroWarmupScene,
+} from "./introWarmup";
 import StartScreen from "./components/StartScreen";
 import StartGuide from "./components/StartGuide";
 import SoundControls from "./components/SoundControls";
@@ -35,6 +40,16 @@ export default function AppWithStartScreen() {
   const [showStartScreen, setShowStartScreen] = useState(true);
   const [guideStep, setGuideStep] = useState<GuideStep>("hidden");
   const [sceneReady, setSceneReady] = useState(false);
+  const [introScenes, setIntroScenes] = useState<ReadonlySet<IntroWarmupScene>>(
+    () => new Set(),
+  );
+
+  /** 준비가 끝난 장면을 한 번씩만 기록해 입장 조건에 반영한다. */
+  const handleIntroWarmupSettled = useCallback((id: IntroWarmupScene) => {
+    setIntroScenes((previous) =>
+      previous.has(id) ? previous : new Set(previous).add(id),
+    );
+  }, []);
   const guideTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
@@ -189,29 +204,33 @@ export default function AppWithStartScreen() {
       />
       <div className="scene-wrapper">
         {guideStep !== "hidden" && (
-          <Suspense fallback={null}>
-            <Scene
-              lockCamera={lockCamera}
-              guideCompleted={guideStep === "completed"}
-              playerRef={playerRef}
-              destination={destination}
-              setDestination={setDestination}
-              onPlayerArrived={handlePlayerArrived}
-              onSceneReady={handleSceneReady}
-              onPromptVisibilityChange={handlePromptVisibilityChange}
-              albaPostersActive={albaPosters !== null}
-              selectedAlbaPoster={albaPosters?.selected ?? null}
-              onSelectAlbaPoster={handleSelectAlbaPoster}
-              onAlbaPostersActiveChange={handleAlbaPostersActiveChange}
-              onEndingStart={handleEndingStart}
-              onBackgroundMusicChange={handleBackgroundMusicChange}
-            />
-          </Suspense>
+          <IntroWarmupContext value={handleIntroWarmupSettled}>
+            <Suspense fallback={null}>
+              <Scene
+                lockCamera={lockCamera}
+                guideCompleted={guideStep === "completed"}
+                playerRef={playerRef}
+                destination={destination}
+                setDestination={setDestination}
+                onPlayerArrived={handlePlayerArrived}
+                onSceneReady={handleSceneReady}
+                onPromptVisibilityChange={handlePromptVisibilityChange}
+                albaPostersActive={albaPosters !== null}
+                selectedAlbaPoster={albaPosters?.selected ?? null}
+                onSelectAlbaPoster={handleSelectAlbaPoster}
+                onAlbaPostersActiveChange={handleAlbaPostersActiveChange}
+                onEndingStart={handleEndingStart}
+                onBackgroundMusicChange={handleBackgroundMusicChange}
+              />
+            </Suspense>
+          </IntroWarmupContext>
         )}
       </div>
       {showStartScreen && (
         <StartScreen
-          sceneReady={sceneReady}
+          sceneReady={
+            sceneReady && introScenes.size === INTRO_WARMUP_SCENES.length
+          }
           onIntroStart={() => setGuideStep("preparing")}
           onEnter={handleEnter}
         />

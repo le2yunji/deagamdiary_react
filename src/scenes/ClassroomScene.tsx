@@ -15,7 +15,7 @@ import { gsap } from "gsap";
 import { disappearPlayer, appearPlayer } from "../utils/Common";
 
 import CloudEffect from "../components/CloudEffect";
-import SceneModelBoundary from "../components/SceneModelBoundary";
+import IntroGpuWarmup from "../components/IntroGpuWarmup";
 import { Classroom } from "../components/Classroom";
 import { Onion } from "../components/Onion";
 import { ClassroomGamza } from "../components/ClassroomGamza";
@@ -53,11 +53,10 @@ const CLASS_ONION_AUDIO_URL = getAssetUrl(
   "/assets/audio/classScene_onion_daegam.mp3",
 );
 const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
-const CLASSROOM_LOAD_DISTANCE = 50;
 const CLASSROOM_PROMPT_DISTANCE = 25;
 const CLASSROOM_TRIGGER_DISTANCE = 3;
 
-/** 플레이어가 교실에 가까워지면 모델을 불러오고, 준비된 모델로 발표를 시작한다. */
+/** 시작 영상에서 교실 모델을 준비하고 플레이어가 도착하면 발표를 시작한다. */
 export default function ClassroomScene({
   onBackgroundMusicChange,
   playerRef,
@@ -89,7 +88,6 @@ export default function ClassroomScene({
   const onionMixer = useRef<THREE.AnimationMixer>(null);
 
   const talkInterval = useRef<ReturnType<typeof setInterval> | null>(null);
-  const [shouldLoadModels, setShouldLoadModels] = useState(false);
   const [cloudPosition, setCloudPosition] = useState<THREE.Vector3Tuple | null>(null);
   const slidesRef = useRef<THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>[]>([]);
   const talksRef = useRef<THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>[]>([]);
@@ -434,10 +432,6 @@ export default function ClassroomScene({
       .setY(0)
       .distanceTo(ClassroomSpotMeshPosition);
 
-    if (dist < CLASSROOM_LOAD_DISTANCE && !shouldLoadModels) {
-      setShouldLoadModels(true);
-    }
-
     if (dist < CLASSROOM_TRIGGER_DISTANCE) {
       const classroom = classroomRef.current;
       const gamza = classroomGamzaRef.current;
@@ -597,47 +591,48 @@ export default function ClassroomScene({
     <group ref={group}>
       {cloudPosition && <CloudEffect position={cloudPosition} />}
 
-      {shouldLoadModels && (
-        <SceneModelBoundary>
-          <Suspense fallback={null}>
-            <Onion
-              ref={onionRef}
-              position={[-96, 0.8, -66]}
-              rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
-              scale={[0, 0, 0]}
-              onLoaded={({ mixer, actions }) => {
-                onionMixer.current = mixer;
-                onionActions.current = actions;
-              }}
-            />
-          </Suspense>
-          <Suspense fallback={null}>
-            <ClassroomGamza
-              ref={classroomGamzaRef}
-              position={[-95.5, 0.8, -66.3]}
-              rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
-              scale={[0, 0, 0]}
-              onLoaded={({ mixer, actions }) => {
-                classroomGamzaMixer.current = mixer;
-                classroomGamzaActions.current = actions;
-              }}
-            />
-          </Suspense>
-          <Suspense fallback={null}>
-            <Classroom
-              ref={classroomRef}
-              position={[-96, 0.8, -66]}
-              rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
-              scale={[0, 0, 0]}
-              onLoaded={({ mixer, actions }) => {
-                classroomMixer.current = mixer;
-                classroomActions.current = actions;
-              }}
-              onClick={handleClassroomClick}
-            />
-          </Suspense>
-        </SceneModelBoundary>
-      )}
+      <IntroGpuWarmup
+        sceneId="classroom"
+        modelRefs={[onionRef, classroomGamzaRef, classroomRef]}
+      >
+        <Suspense fallback={null}>
+          <Onion
+            ref={onionRef}
+            position={[-96, 0.8, -66]}
+            rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
+            scale={[0, 0, 0]}
+            onLoaded={({ mixer, actions }) => {
+              onionMixer.current = mixer;
+              onionActions.current = actions;
+            }}
+          />
+        </Suspense>
+        <Suspense fallback={null}>
+          <ClassroomGamza
+            ref={classroomGamzaRef}
+            position={[-95.5, 0.8, -66.3]}
+            rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
+            scale={[0, 0, 0]}
+            onLoaded={({ mixer, actions }) => {
+              classroomGamzaMixer.current = mixer;
+              classroomGamzaActions.current = actions;
+            }}
+          />
+        </Suspense>
+        <Suspense fallback={null}>
+          <Classroom
+            ref={classroomRef}
+            position={[-96, 0.8, -66]}
+            rotation={[0, THREE.MathUtils.degToRad(-30), 0]}
+            scale={[0, 0, 0]}
+            onLoaded={({ mixer, actions }) => {
+              classroomMixer.current = mixer;
+              classroomActions.current = actions;
+            }}
+            onClick={handleClassroomClick}
+          />
+        </Suspense>
+      </IntroGpuWarmup>
 
       <ManualAudioPlayer
         ref={classAudioRef}
