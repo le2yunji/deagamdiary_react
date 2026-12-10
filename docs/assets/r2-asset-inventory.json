@@ -4,11 +4,12 @@
   "sourceRoot": "<R2_ASSET_SOURCE_ROOT>",
   "summary": {
     "requiredFiles": 108,
-    "requiredBytes": 159871960,
+    "requiredBytes": 159541216,
     "trackedRequiredFiles": 53,
-    "excludedEntries": 10
+    "excludedEntries": 11
   },
   "verification": {
+    "scope": "2026-11-23 R2 이전 기준",
     "verifiedAt": "2026-11-23T16:15:26Z",
     "publicBaseUrl": "https://pub-8f16ad22f2904f4fa68a2f18fd268daa.r2.dev",
     "corsAllowedOrigins": ["*"],
@@ -933,9 +934,20 @@
       "sourcePath": "public/assets/models/Classroomscene-draco.glb",
       "objectKey": "assets/models/Classroomscene-draco.glb",
       "kind": "model",
-      "status": "required",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 모델",
       "size": 9458452,
       "sha256": "cbb20d98ec79df60c248da1b6c27fc2e5bc71fc70e7367af20ed479f696df67c",
+      "gitTracked": false,
+      "references": []
+    },
+    {
+      "sourcePath": "public/assets/models/Classroomscene-draco-logo-2048.glb",
+      "objectKey": "assets/models/Classroomscene-draco-logo-2048.glb",
+      "kind": "model",
+      "status": "required",
+      "size": 9127708,
+      "sha256": "d124665755a41c599d92f9d2aa1b1eddc4222c78f438d664fdb9ca0d3fb75bd6",
       "gitTracked": false,
       "references": ["src/components/Classroom.tsx"]
     },
