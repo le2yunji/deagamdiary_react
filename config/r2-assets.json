@@ -555,6 +555,13 @@
       "sourcePath": "public/assets/models/Classroomscene-draco.glb",
       "objectKey": "assets/models/Classroomscene-draco.glb",
       "kind": "model",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 모델"
+    },
+    {
+      "sourcePath": "public/assets/models/Classroomscene-draco-logo-2048.glb",
+      "objectKey": "assets/models/Classroomscene-draco-logo-2048.glb",
+      "kind": "model",
       "status": "required"
     },
     {
