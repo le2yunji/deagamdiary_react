@@ -672,11 +672,25 @@
       "sourcePath": "public/assets/video/ending.mp4",
       "objectKey": "assets/video/ending.mp4",
       "kind": "video",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 영상"
+    },
+    {
+      "sourcePath": "public/assets/video/ending-optimized-v1.mp4",
+      "objectKey": "assets/video/ending-optimized-v1.mp4",
+      "kind": "video",
       "status": "required"
     },
     {
       "sourcePath": "public/assets/video/ending.webm",
       "objectKey": "assets/video/ending.webm",
+      "kind": "video",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 영상"
+    },
+    {
+      "sourcePath": "public/assets/video/ending-optimized-v1.webm",
+      "objectKey": "assets/video/ending-optimized-v1.webm",
       "kind": "video",
       "status": "required"
     },
