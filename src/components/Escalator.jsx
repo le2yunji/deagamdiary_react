@@ -5,7 +5,7 @@ import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
 import { getAssetUrl } from "../utils/assetUrl";
 
-const ESCALATOR_MODEL_URL = getAssetUrl("/assets/models/escalator.glb");
+const ESCALATOR_MODEL_URL = getAssetUrl("/assets/models/escalator-meshopt-v1.glb");
 
 /** 에스컬레이터 GLB와 감자 애니메이션을 엔딩 장면 제어에 연결한다. */
 export const Escalator = ({ onLoaded, onGamzaRef, onGamRef, ...props }) => {

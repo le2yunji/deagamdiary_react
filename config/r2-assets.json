@@ -653,6 +653,13 @@
       "sourcePath": "public/assets/models/escalator.glb",
       "objectKey": "assets/models/escalator.glb",
       "kind": "model",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 모델"
+    },
+    {
+      "sourcePath": "public/assets/models/escalator-meshopt-v1.glb",
+      "objectKey": "assets/models/escalator-meshopt-v1.glb",
+      "kind": "model",
       "status": "required"
     },
     {

@@ -18,6 +18,18 @@ export function unpackGlb(original) {
   };
 }
 
+/** 모델 설정과 바이너리 청크를 GLB 헤더의 크기에 맞춰 묶는다. */
+export function packGlb({ model, binary, header, binaryHeader }) {
+  const json = padChunk(Buffer.from(JSON.stringify(model)), 0x20);
+  const glbHeader = Buffer.from(header);
+  const chunkHeader = Buffer.from(binaryHeader);
+  const byteLength = glbHeader.length + json.length + chunkHeader.length + binary.length;
+  glbHeader.writeUInt32LE(byteLength, 8);
+  glbHeader.writeUInt32LE(json.length, HEADER_SIZE);
+  chunkHeader.writeUInt32LE(binary.length, 0);
+  return Buffer.concat([glbHeader, json, chunkHeader, binary]);
+}
+
 /** 지정한 이름의 이미지 바이트와 모델 내 위치를 찾는다. */
 export function readEmbeddedImage({ model, binary }, name) {
   const image = model.images.find((entry) => entry.name === name);
@@ -39,8 +51,6 @@ export function readEmbeddedImage({ model, binary }, name) {
 /** 뒤쪽 이미지부터 교체해 아직 읽지 않은 이미지의 위치를 보존한다. */
 export function packGlbImages(glb, replacements) {
   const model = structuredClone(glb.model);
-  const header = Buffer.from(glb.header);
-  const binaryHeader = Buffer.from(glb.binaryHeader);
   let binary = glb.binary;
   const edits = [...replacements]
     .map(([name, replacement]) => ({
@@ -70,10 +80,5 @@ export function packGlbImages(glb, replacements) {
   }
 
   model.buffers[0].byteLength = binary.length;
-  const json = padChunk(Buffer.from(JSON.stringify(model)), 0x20);
-  const newByteLength = header.length + json.length + binaryHeader.length + binary.length;
-  header.writeUInt32LE(newByteLength, 8);
-  header.writeUInt32LE(json.length, HEADER_SIZE);
-  binaryHeader.writeUInt32LE(binary.length, 0);
-  return Buffer.concat([header, json, binaryHeader, binary]);
+  return packGlb({ ...glb, model, binary });
 }
