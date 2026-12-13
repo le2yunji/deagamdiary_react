@@ -679,6 +679,13 @@
       "sourcePath": "public/assets/video/ending-optimized-v1.mp4",
       "objectKey": "assets/video/ending-optimized-v1.mp4",
       "kind": "video",
+      "status": "excluded",
+      "reason": "길이가 다른 이전 배포의 대체 영상"
+    },
+    {
+      "sourcePath": "public/assets/video/ending-webm-cut-v1.mp4",
+      "objectKey": "assets/video/ending-webm-cut-v1.mp4",
+      "kind": "video",
       "status": "required"
     },
     {
