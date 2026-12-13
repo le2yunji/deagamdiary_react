@@ -4,9 +4,9 @@
   "sourceRoot": "<R2_ASSET_SOURCE_ROOT>",
   "summary": {
     "requiredFiles": 108,
-    "requiredBytes": 159541216,
+    "requiredBytes": 153115978,
     "trackedRequiredFiles": 53,
-    "excludedEntries": 11
+    "excludedEntries": 12
   },
   "verification": {
     "scope": "2026-11-23 R2 이전 기준",
@@ -301,42 +301,42 @@
       "references": ["src/scenePrompts.ts"]
     },
     {
-      "sourcePath": "public/assets/images/bakeryTrigger.png",
-      "objectKey": "assets/images/bakeryTrigger.png",
+      "sourcePath": "public/assets/images/bakeryTrigger.webp",
+      "objectKey": "assets/images/bakeryTrigger.webp",
       "kind": "image",
       "status": "required",
-      "size": 167775,
-      "sha256": "858c42c17464639c30529446f20bbe2aabcc83ca7e1ff482d7a720fd4a14c0ed",
+      "size": 43998,
+      "sha256": "b906cbb96330f5cadf8729d1facef47bbd144c88d9e0c56eee905f1c29b1408e",
       "gitTracked": false,
       "references": ["src/scenes/BakeryScene.tsx"]
     },
     {
-      "sourcePath": "public/assets/images/bakery_script.png",
-      "objectKey": "assets/images/bakery_script.png",
+      "sourcePath": "public/assets/images/bakery_script.webp",
+      "objectKey": "assets/images/bakery_script.webp",
       "kind": "image",
       "status": "required",
-      "size": 29185,
-      "sha256": "df3f6bdebfd11def3adbd58b2d07a7c859ef4ca897dcc3f19a2b0feea9743292",
+      "size": 15102,
+      "sha256": "6353e74ebf89346da0ef5d5078a078c62bc25b05a37e52f2954306f2c5d2426d",
       "gitTracked": false,
       "references": ["src/scenePrompts.ts"]
     },
     {
-      "sourcePath": "public/assets/images/bakery_zzal.png",
-      "objectKey": "assets/images/bakery_zzal.png",
+      "sourcePath": "public/assets/images/bakery_zzal.webp",
+      "objectKey": "assets/images/bakery_zzal.webp",
       "kind": "image",
       "status": "required",
-      "size": 92847,
-      "sha256": "8478db6f3248a84098f080622ec7bce6c5da20d9a9263b7da48d9e2c104d4d82",
+      "size": 47336,
+      "sha256": "eac221a8a3ad429a95359aecf4d2cce50e0645934c757267b4b75aaf16e760e7",
       "gitTracked": false,
       "references": ["src/scenes/BakeryScene.tsx"]
     },
     {
-      "sourcePath": "public/assets/images/bakery_zzal2.png",
-      "objectKey": "assets/images/bakery_zzal2.png",
+      "sourcePath": "public/assets/images/bakery_zzal2.webp",
+      "objectKey": "assets/images/bakery_zzal2.webp",
       "kind": "image",
       "status": "required",
-      "size": 175239,
-      "sha256": "038aa44cbab09b9c95cabc752ef637ce73d3ca14acf7158f0edd3e6ab7dbf367",
+      "size": 74924,
+      "sha256": "1c360c7e8a893fba0254bd8ff3ae57c592035baef46212c5c0713d6df10625ae",
       "gitTracked": false,
       "references": ["src/scenes/BakeryScene.tsx"]
     },
@@ -864,11 +864,22 @@
       "sourcePath": "public/assets/models/Bakery.glb",
       "objectKey": "assets/models/Bakery.glb",
       "kind": "model",
-      "status": "required",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 모델",
       "size": 16163588,
       "sha256": "32085bd3fb601b5b8ec6f72ca97a1f0956ecdb88f1b51467963808c13add2432",
       "gitTracked": false,
-      "references": ["src/components/Bakery.jsx"]
+      "references": []
+    },
+    {
+      "sourcePath": "public/assets/models/Bakery-textures-1024.glb",
+      "objectKey": "assets/models/Bakery-textures-1024.glb",
+      "kind": "model",
+      "status": "required",
+      "size": 10022036,
+      "sha256": "b7c26b4414b1e42c666fedb62e925a271a7248e28345caea5ee53dd9b65796be",
+      "gitTracked": false,
+      "references": ["src/components/Bakery.tsx"]
     },
     {
       "sourcePath": "public/assets/models/BakeryGamza-draco.glb",

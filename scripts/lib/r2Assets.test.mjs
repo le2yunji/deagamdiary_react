@@ -139,7 +139,7 @@ test("runtime component GLB loaders use the shared asset URL helper", async () =
     "src/components/AlbaBoard.tsx",
     "src/components/AlbaGamza.tsx",
     "src/components/AlbaPosters.tsx",
-    "src/components/Bakery.jsx",
+    "src/components/Bakery.tsx",
     "src/components/BakeryGamza.tsx",
     "src/components/BamGoguma.tsx",
     "src/components/Cafe.tsx",
