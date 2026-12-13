@@ -11,7 +11,7 @@ import type { SceneModelProps } from "../sceneModels";
 import { getAssetUrl } from "../utils/assetUrl";
 
 const CLASSROOM_MODEL_URL = getAssetUrl(
-  "/assets/models/Classroomscene-draco.glb",
+  "/assets/models/Classroomscene-draco-logo-2048.glb",
 );
 
 /** 교실 배경 GLB를 복제하고 재질·그림자·애니메이션을 설정한다. */
