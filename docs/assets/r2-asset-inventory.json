@@ -4,9 +4,9 @@
   "sourceRoot": "<R2_ASSET_SOURCE_ROOT>",
   "summary": {
     "requiredFiles": 108,
-    "requiredBytes": 159541216,
+    "requiredBytes": 153399664,
     "trackedRequiredFiles": 53,
-    "excludedEntries": 11
+    "excludedEntries": 12
   },
   "verification": {
     "scope": "2026-11-23 R2 이전 기준",
@@ -864,11 +864,22 @@
       "sourcePath": "public/assets/models/Bakery.glb",
       "objectKey": "assets/models/Bakery.glb",
       "kind": "model",
-      "status": "required",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 모델",
       "size": 16163588,
       "sha256": "32085bd3fb601b5b8ec6f72ca97a1f0956ecdb88f1b51467963808c13add2432",
       "gitTracked": false,
-      "references": ["src/components/Bakery.jsx"]
+      "references": []
+    },
+    {
+      "sourcePath": "public/assets/models/Bakery-textures-1024.glb",
+      "objectKey": "assets/models/Bakery-textures-1024.glb",
+      "kind": "model",
+      "status": "required",
+      "size": 10022036,
+      "sha256": "b7c26b4414b1e42c666fedb62e925a271a7248e28345caea5ee53dd9b65796be",
+      "gitTracked": false,
+      "references": ["src/components/Bakery.tsx"]
     },
     {
       "sourcePath": "public/assets/models/BakeryGamza-draco.glb",
