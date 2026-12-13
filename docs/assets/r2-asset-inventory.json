@@ -4,9 +4,9 @@
   "sourceRoot": "<R2_ASSET_SOURCE_ROOT>",
   "summary": {
     "requiredFiles": 108,
-    "requiredBytes": 153115978,
+    "requiredBytes": 150097046,
     "trackedRequiredFiles": 53,
-    "excludedEntries": 12
+    "excludedEntries": 13
   },
   "verification": {
     "scope": "2026-11-23 R2 이전 기준",
@@ -1096,9 +1096,20 @@
       "sourcePath": "public/assets/models/escalator.glb",
       "objectKey": "assets/models/escalator.glb",
       "kind": "model",
-      "status": "required",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 모델",
       "size": 7660500,
       "sha256": "3cbb326a2f5e15d60e94f54d198cff191af1caf5dab01d980145a9f15eb2eb94",
+      "gitTracked": false,
+      "references": []
+    },
+    {
+      "sourcePath": "public/assets/models/escalator-meshopt-v1.glb",
+      "objectKey": "assets/models/escalator-meshopt-v1.glb",
+      "kind": "model",
+      "status": "required",
+      "size": 4641568,
+      "sha256": "55683cab1e317a06a20c2ffc0a0ea7da51061b6d846b3d27e2a1cbcfb4949834",
       "gitTracked": false,
       "references": ["src/components/Escalator.jsx"]
     },
