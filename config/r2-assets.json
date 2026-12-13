@@ -174,26 +174,26 @@
       "status": "required"
     },
     {
-      "sourcePath": "public/assets/images/bakeryTrigger.png",
-      "objectKey": "assets/images/bakeryTrigger.png",
+      "sourcePath": "public/assets/images/bakeryTrigger.webp",
+      "objectKey": "assets/images/bakeryTrigger.webp",
       "kind": "image",
       "status": "required"
     },
     {
-      "sourcePath": "public/assets/images/bakery_script.png",
-      "objectKey": "assets/images/bakery_script.png",
+      "sourcePath": "public/assets/images/bakery_script.webp",
+      "objectKey": "assets/images/bakery_script.webp",
       "kind": "image",
       "status": "required"
     },
     {
-      "sourcePath": "public/assets/images/bakery_zzal.png",
-      "objectKey": "assets/images/bakery_zzal.png",
+      "sourcePath": "public/assets/images/bakery_zzal.webp",
+      "objectKey": "assets/images/bakery_zzal.webp",
       "kind": "image",
       "status": "required"
     },
     {
-      "sourcePath": "public/assets/images/bakery_zzal2.png",
-      "objectKey": "assets/images/bakery_zzal2.png",
+      "sourcePath": "public/assets/images/bakery_zzal2.webp",
+      "objectKey": "assets/images/bakery_zzal2.webp",
       "kind": "image",
       "status": "required"
     },

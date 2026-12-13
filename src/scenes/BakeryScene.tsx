@@ -22,9 +22,9 @@ import {
 } from "../sceneControls";
 import type { AnimatedSceneModel } from "../sceneModels";
 
-const BAKERY_TRIGGER_URL = getAssetUrl("/assets/images/bakeryTrigger.png");
-const BAKERY_ZZAL_URL = getAssetUrl("/assets/images/bakery_zzal.png");
-const BAKERY_ZZAL_SECOND_URL = getAssetUrl("/assets/images/bakery_zzal2.png");
+const BAKERY_TRIGGER_URL = getAssetUrl("/assets/images/bakeryTrigger.webp");
+const BAKERY_ZZAL_URL = getAssetUrl("/assets/images/bakery_zzal.webp");
+const BAKERY_ZZAL_SECOND_URL = getAssetUrl("/assets/images/bakery_zzal2.webp");
 const BAKERY_AUDIO_URL = getAssetUrl("/assets/audio/bakeryScene.mp3");
 const BAKERY_SORRY_AUDIO_URL = getAssetUrl(
   "/assets/audio/bakeryScene_sorry.mp3",

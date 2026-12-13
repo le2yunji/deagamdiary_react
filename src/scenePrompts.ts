@@ -5,7 +5,7 @@ export const scenePrompts = [
   { id: "classroom", src: getAssetUrl("/assets/images/classroom_script.png"), alt: "클래스룸 자막" },
   { id: "nomoney", src: getAssetUrl("/assets/images/nomoney_script.png"), alt: "노머니 자막" },
   { id: "alba", src: getAssetUrl("/assets/images/alba_script.png"), alt: "알바 자막" },
-  { id: "bakery", src: getAssetUrl("/assets/images/bakery_script.png"), alt: "베이커리 자막" },
+  { id: "bakery", src: getAssetUrl("/assets/images/bakery_script.webp"), alt: "베이커리 자막" },
   { id: "gpt", src: getAssetUrl("/assets/images/gpt_script.png"), alt: "지피티 자막" },
   { id: "mail", src: getAssetUrl("/assets/images/mail_script.png"), alt: "메일 자막" },
   { id: "house", src: getAssetUrl("/assets/images/house_script.png"), alt: "하우스 자막" },
