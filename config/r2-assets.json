@@ -695,10 +695,17 @@
       "status": "required"
     },
     {
+      "sourcePath": "public/assets/video/start-optimized-v1.mp4",
+      "objectKey": "assets/video/start-optimized-v1.mp4",
+      "kind": "video",
+      "status": "required"
+    },
+    {
       "sourcePath": "public/assets/video/start.mp4",
       "objectKey": "assets/video/start.mp4",
       "kind": "video",
-      "status": "required"
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 영상"
     },
     {
       "sourcePath": "public/assets/video/start.webm",

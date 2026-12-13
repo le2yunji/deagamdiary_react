@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { getAssetUrl } from "../utils/assetUrl";
 
 const START_WEBM_URL = getAssetUrl("/assets/video/start.webm");
-const START_MP4_URL = getAssetUrl("/assets/video/start.mp4");
+const START_MP4_URL = getAssetUrl("/assets/video/start-optimized-v1.mp4");
 
 type StartScreenProps = {
   sceneReady: boolean;
