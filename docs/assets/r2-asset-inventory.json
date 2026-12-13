@@ -4,9 +4,9 @@
   "sourceRoot": "<R2_ASSET_SOURCE_ROOT>",
   "summary": {
     "requiredFiles": 108,
-    "requiredBytes": 153115978,
-    "trackedRequiredFiles": 53,
-    "excludedEntries": 12
+    "requiredBytes": 122821051,
+    "trackedRequiredFiles": 51,
+    "excludedEntries": 14
   },
   "verification": {
     "scope": "2026-11-23 R2 이전 기준",
@@ -1116,20 +1116,42 @@
       "sourcePath": "public/assets/video/ending.mp4",
       "objectKey": "assets/video/ending.mp4",
       "kind": "video",
-      "status": "required",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 영상",
       "size": 17826117,
       "sha256": "cb8a034a3a48d4dc14f8b4fdcb377e588a3b9c34aa71fe9891ec5b4ce68ee662",
       "gitTracked": true,
+      "references": []
+    },
+    {
+      "sourcePath": "public/assets/video/ending-optimized-v1.mp4",
+      "objectKey": "assets/video/ending-optimized-v1.mp4",
+      "kind": "video",
+      "status": "required",
+      "size": 6818270,
+      "sha256": "6803d0c8f3c50e77fdcdd473f350c8c5cccab22168148987ba921d7f91b613de",
+      "gitTracked": false,
       "references": ["src/components/EndingScreen.tsx"]
     },
     {
       "sourcePath": "public/assets/video/ending.webm",
       "objectKey": "assets/video/ending.webm",
       "kind": "video",
-      "status": "required",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 영상",
       "size": 38352651,
       "sha256": "974929378c2a8d68b4a41f08636b5b46bead90ce587e7d4464c64af4994879b0",
       "gitTracked": true,
+      "references": []
+    },
+    {
+      "sourcePath": "public/assets/video/ending-optimized-v1.webm",
+      "objectKey": "assets/video/ending-optimized-v1.webm",
+      "kind": "video",
+      "status": "required",
+      "size": 19065571,
+      "sha256": "7739421a71f9c81c3e2045e5b3c5c0b2e5bd2bc090b907aff098a6351e151bca",
+      "gitTracked": false,
       "references": ["src/components/EndingScreen.tsx"]
     },
     {

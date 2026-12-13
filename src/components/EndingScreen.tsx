@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 import type { EndingPhase } from "../hooks/useEndingSequence";
 import { getAssetUrl } from "../utils/assetUrl";
 
-const ENDING_WEBM_URL = getAssetUrl("/assets/video/ending.webm");
-const ENDING_MP4_URL = getAssetUrl("/assets/video/ending.mp4");
+const ENDING_WEBM_URL = getAssetUrl("/assets/video/ending-optimized-v1.webm");
+const ENDING_MP4_URL = getAssetUrl("/assets/video/ending-optimized-v1.mp4");
 const AFTER_GAME_IMAGE_URL = getAssetUrl("/assets/images/oummt_web.png");
 
 type EndingScreenProps = {
