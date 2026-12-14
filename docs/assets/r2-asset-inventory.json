@@ -4,9 +4,9 @@
   "sourceRoot": "<R2_ASSET_SOURCE_ROOT>",
   "summary": {
     "requiredFiles": 108,
-    "requiredBytes": 119802119,
-    "trackedRequiredFiles": 51,
-    "excludedEntries": 15
+    "requiredBytes": 110790100,
+    "trackedRequiredFiles": 50,
+    "excludedEntries": 16
   },
   "verification": {
     "scope": "2026-11-23 R2 이전 기준",
@@ -1166,14 +1166,25 @@
       "references": ["src/components/EndingScreen.tsx"]
     },
     {
+      "sourcePath": "public/assets/video/start-optimized-v1.mp4",
+      "objectKey": "assets/video/start-optimized-v1.mp4",
+      "kind": "video",
+      "status": "required",
+      "size": 2077514,
+      "sha256": "bc20d341f8b951c12711dbb89b27bb1bdc238a03ca360f737c052d99d9f4720a",
+      "gitTracked": false,
+      "references": ["src/components/StartScreen.tsx"]
+    },
+    {
       "sourcePath": "public/assets/video/start.mp4",
       "objectKey": "assets/video/start.mp4",
       "kind": "video",
-      "status": "required",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 영상",
       "size": 11089533,
       "sha256": "7e5cbacf566f8d8ccb78d3d8a8af5064383789d286a7ed347cceff3a2381e1b0",
       "gitTracked": true,
-      "references": ["public/index.html"]
+      "references": []
     },
     {
       "sourcePath": "public/assets/video/start.webm",
@@ -1183,7 +1194,7 @@
       "size": 1963274,
       "sha256": "c173c91466749697a66d662e59757fb3a58c49de8001d7cf8a7c2448f21a1540",
       "gitTracked": true,
-      "references": ["public/index.html"]
+      "references": ["src/components/StartScreen.tsx"]
     },
     {
       "sourcePath": "src/assets/images/first_guide.png",
