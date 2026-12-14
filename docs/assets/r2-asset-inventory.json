@@ -4,9 +4,9 @@
   "sourceRoot": "<R2_ASSET_SOURCE_ROOT>",
   "summary": {
     "requiredFiles": 108,
-    "requiredBytes": 110790100,
+    "requiredBytes": 124503049,
     "trackedRequiredFiles": 50,
-    "excludedEntries": 16
+    "excludedEntries": 17
   },
   "verification": {
     "scope": "2026-11-23 R2 이전 기준",
@@ -1138,9 +1138,20 @@
       "sourcePath": "public/assets/video/ending-optimized-v1.mp4",
       "objectKey": "assets/video/ending-optimized-v1.mp4",
       "kind": "video",
-      "status": "required",
+      "status": "excluded",
+      "reason": "길이가 다른 이전 배포의 대체 영상",
       "size": 6818270,
       "sha256": "6803d0c8f3c50e77fdcdd473f350c8c5cccab22168148987ba921d7f91b613de",
+      "gitTracked": false,
+      "references": []
+    },
+    {
+      "sourcePath": "public/assets/video/ending-webm-cut-v1.mp4",
+      "objectKey": "assets/video/ending-webm-cut-v1.mp4",
+      "kind": "video",
+      "status": "required",
+      "size": 20531219,
+      "sha256": "173d82440e851aebac4e74d51e9fee1347dfb98d5ea09e4701349c0fba02fb5a",
       "gitTracked": false,
       "references": ["src/components/EndingScreen.tsx"]
     },

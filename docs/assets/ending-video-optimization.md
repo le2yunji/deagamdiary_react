@@ -1,6 +1,32 @@
 # 엔딩 영상 용량 최적화
 
-[이슈 #11](https://github.com/le2yunji/deagamdiary_react/issues/11)의 영상 최적화 대상이다. 엔딩에 도달하면 WebM을 먼저 시도하고, 재생할 수 없는 경우 MP4를 사용한다.
+[이슈 #11](https://github.com/le2yunji/deagamdiary_react/issues/11)의 영상 최적화 대상이다. 엔딩에 도달하면 WebM을 먼저 시도하고, 재생할 수 없는 경우 같은 편집본을 담은 MP4를 사용한다.
+
+## 현재 배포 대상
+
+두 파일 모두 `ending.webm` 원본을 사용한다. 지하철에서 두 캐릭터가 함께 등장하는 장면, 휴대폰 장면, 마지막 삽화의 순서와 길이가 같다.
+
+| 형식 | 파일 | 해상도 · 프레임률 | 시간 | 크기 |
+| --- | --- | --- | ---: | ---: |
+| WebM (VP9·Opus) | `ending-optimized-v1.webm` | 1920×1080 · 29.97fps | 115.12초 | 19,065,571 B |
+| MP4 (H.264·AAC) | `ending-webm-cut-v1.mp4` | 1920×1080 · 29.97fps | 115.10초 | 20,531,219 B |
+
+다음 명령은 원본 WebM의 영상과 오디오를 MP4에서 사용할 수 있는 형식으로 인코딩한다. 편집, 속도 변경, 자르기와 음량 조정은 하지 않는다.
+
+```bash
+ffmpeg -n -threads 3 -i ending.webm -map 0:v:0 -map 0:a:0 \
+  -c:v libx264 -preset fast -crf 22 -profile:v high -threads 4 \
+  -pix_fmt yuv420p -fps_mode passthrough -c:a aac -b:a 192k \
+  -movflags +faststart ending-webm-cut-v1.mp4
+```
+
+R2에 `assets/video/ending-webm-cut-v1.mp4`를 `video/mp4`로 올린다. 파일의 SHA-256은 `173d82440e851aebac4e74d51e9fee1347dfb98d5ea09e4701349c0fba02fb5a`다. 프리뷰에서 WebM 요청을 차단해 MP4의 재생, 장면과 길이를 확인한다.
+
+원본 WebM과 새 MP4를 모두 끝까지 디코딩해 3,449프레임과 같은 영상 재생 시간을 확인했다. 로컬 Chrome에서는 기본 WebM 재생과 WebM 요청이 실패했을 때 새 MP4가 마지막 프레임까지 재생되는 것을 확인했다.
+
+## 첫 최적화 기록
+
+아래는 서로 다른 원본을 개별 최적화한 기록이다. `ending-optimized-v1.mp4`는 이전 배포용 파일이다.
 
 | 형식 | 해상도 · 프레임률 | 원본 재생 시간 | 원본 | 최적화 | 감소 |
 | --- | --- | ---: | ---: | ---: | ---: |
