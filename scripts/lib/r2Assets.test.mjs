@@ -147,11 +147,11 @@ test("runtime component GLB loaders use the shared asset URL helper", async () =
     "src/components/ChatGPT.tsx",
     "src/components/Classroom.tsx",
     "src/components/ClassroomGamza.tsx",
-    "src/components/Escalator.jsx",
+    "src/components/Escalator.tsx",
     "src/components/File.tsx",
     "src/components/MailBox.tsx",
     "src/components/MailGamza.tsx",
-    "src/components/Metro.jsx",
+    "src/components/Metro.tsx",
     "src/components/NomoneyGamza.tsx",
     "src/components/Onion.tsx",
     "src/components/Player.tsx",
@@ -180,7 +180,7 @@ test("runtime scenes use the shared asset URL helper for media", async () => {
     "src/scenes/ClassroomScene.tsx",
     "src/scenes/EscalatorScene.tsx",
     "src/scenes/MailScene.tsx",
-    "src/scenes/MetroScene.jsx",
+    "src/scenes/MetroScene.tsx",
     "src/scenes/NomoneyScene.tsx",
   ];
   const violations = [];
