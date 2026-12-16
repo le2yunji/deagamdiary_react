@@ -67,7 +67,7 @@ useEffect(() => {
 
 ### 1-1. 가이드가 동작하면 `AppWithStartScreen.tsx`로 옮기기
 
-- [ ] 1단계의 가이드 동작을 확인한 뒤 `src/AppWithStartScreen.jsx`의 이름을 `src/AppWithStartScreen.tsx`로 바꾼다. 아래 단계에서 `AppWithStartScreen`을 손보는 위치는 새 `.tsx` 파일이다. [`index.jsx`의 앱 import](../../../src/index.jsx#L3)는 확장자 없이 되어 있으므로 그대로 쓴다.
+- [ ] 1단계의 가이드 동작을 확인한 뒤 `src/AppWithStartScreen.jsx`의 이름을 `src/AppWithStartScreen.tsx`로 바꾼다. 아래 단계에서 `AppWithStartScreen`을 손보는 위치는 새 `.tsx` 파일이다. [앱 진입점의 import](../../../src/index.tsx#L3)는 확장자 없이 되어 있으므로 그대로 쓴다.
 - [ ] `AppWithStartScreen.tsx`의 컴포넌트 선언 바로 위에 `GuideStep` 타입을 추가하고, 컴포넌트 안의 `destination`, `guideStep`, `guideTimerRef` 선언을 아래처럼 바꾼다. 기존 선언은 초기값만 넘긴다. 타입을 붙이면 의도한 안내 단계와 목적지 값을 검사할 수 있고, 타이머 ref에 타이머 ID를 저장할 수 있다. [현재 선언 위치](https://github.com/le2yunji/deagamdiary_react/blob/bbfac1286a200be1af5718bcbd626e5f2027e205/src/AppWithStartScreen.jsx#L8)
 
 ```diff
