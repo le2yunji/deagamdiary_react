@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { useState, useRef, useEffect, useMemo } from "react";
+import { useState, useRef, useEffect, useMemo, type ComponentProps } from "react";
 import { OrthographicCamera } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 
@@ -9,17 +9,15 @@ import SceneCameraManager from "./components/SceneCameraManager";
 import useCameraSwitcher from "./hooks/useCameraSwitcher";
 import { SceneControlsContext } from "./sceneControls";
 
-import {
-  AlbaScene,
-  BakeryScene,
-  CafeScene,
-  ChatGPTScene,
-  ClassroomScene,
-  EscalatorScene,
-  MailScene,
-  MetroScene,
-  NomoneyScene,
-} from "./scenes";
+import StoryScenes from "./scenes";
+
+type SceneContentProps = ComponentProps<typeof StoryScenes> & {
+  destination: THREE.Vector3 | null;
+  setDestination: (position: THREE.Vector3) => void;
+  onPlayerArrived: () => void;
+  onSceneReady: () => void;
+  lockCamera: boolean;
+};
 
 /** 3D 장면을 구성하고 메인 카메라와 플레이어가 준비되면 앱에 알린다. */
 export default function SceneContent({
@@ -30,20 +28,14 @@ export default function SceneContent({
   setDestination,
   lockCamera,
   guideCompleted,
-  onPromptVisibilityChange,
-  albaPostersActive,
-  selectedAlbaPoster,
-  onSelectAlbaPoster,
-  onAlbaPostersActiveChange,
-  onEndingStart,
-  onBackgroundMusicChange,
-}) {
+  ...storySceneProps
+}: SceneContentProps) {
   const [disableMovement, setDisableMovement] = useState(false);
-  const cameraRef = useRef();
+  const cameraRef = useRef<THREE.OrthographicCamera>(null);
   const { scene } = useThree();
 
-  const directionalLightRef = useRef();
-  const ambientLightRef = useRef();
+  const directionalLightRef = useRef<THREE.DirectionalLight>(null);
+  const ambientLightRef = useRef<THREE.AmbientLight>(null);
 
   const {
     sceneCameraRef,
@@ -135,7 +127,7 @@ export default function SceneContent({
   ];
 
   /** 플레이어의 Z축 위치를 두 조명 구간 사이의 색과 밝기로 바꾼다. */
-  function interpolateLighting(z, gradient) {
+  function interpolateLighting(z: number, gradient: typeof lightGradient) {
     for (let i = 0; i < gradient.length - 1; i++) {
       const curr = gradient[i];
       const next = gradient[i + 1];
@@ -181,7 +173,6 @@ export default function SceneContent({
         zoom={40}
         makeActive
         cameraRef={cameraRef}
-        playerRef={playerRef}
       />
 
       {/* 씬 카메라 */}
@@ -213,7 +204,7 @@ export default function SceneContent({
         shadow-bias={-0.0005}
       />
 
-      <Ground onClickGround={(point) => setDestination(point)} />
+      <Ground onClickGround={setDestination} />
 
       <PlayerController
         scene={scene}
@@ -223,62 +214,10 @@ export default function SceneContent({
         disableMovement={disableMovement}
       />
 
-      <MetroScene
-        onBackgroundMusicChange={onBackgroundMusicChange}
+      <StoryScenes
+        {...storySceneProps}
         playerRef={playerRef}
-      />
-
-      <CafeScene
-        onBackgroundMusicChange={onBackgroundMusicChange}
-        playerRef={playerRef}
-        onPromptVisibilityChange={onPromptVisibilityChange}
-      />
-
-      <ClassroomScene
-        onBackgroundMusicChange={onBackgroundMusicChange}
-        onPromptVisibilityChange={onPromptVisibilityChange}
-        playerRef={playerRef}
-      />
-
-      <NomoneyScene
-        onBackgroundMusicChange={onBackgroundMusicChange}
-        onPromptVisibilityChange={onPromptVisibilityChange}
-        playerRef={playerRef}
-      />
-
-      <AlbaScene
-        onBackgroundMusicChange={onBackgroundMusicChange}
-        onPromptVisibilityChange={onPromptVisibilityChange}
-        postersActive={albaPostersActive}
-        selectedPoster={selectedAlbaPoster}
-        onSelectPoster={onSelectAlbaPoster}
-        onPostersActiveChange={onAlbaPostersActiveChange}
-        playerRef={playerRef}
-      />
-
-      <BakeryScene
-        onBackgroundMusicChange={onBackgroundMusicChange}
-        onPromptVisibilityChange={onPromptVisibilityChange}
         guideCompleted={guideCompleted}
-        playerRef={playerRef}
-      />
-
-      <ChatGPTScene
-        onBackgroundMusicChange={onBackgroundMusicChange}
-        onPromptVisibilityChange={onPromptVisibilityChange}
-        playerRef={playerRef}
-      />
-
-      <MailScene
-        onBackgroundMusicChange={onBackgroundMusicChange}
-        onPromptVisibilityChange={onPromptVisibilityChange}
-        playerRef={playerRef}
-      />
-
-      <EscalatorScene
-        onEndingStart={onEndingStart}
-        onPromptVisibilityChange={onPromptVisibilityChange}
-        playerRef={playerRef}
       />
     </SceneControlsContext.Provider>
   );

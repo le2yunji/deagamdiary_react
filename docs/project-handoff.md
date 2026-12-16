@@ -26,9 +26,9 @@ npm run build
 | 영역 | 현재 위치와 동작 |
 | --- | --- |
 | 앱 진입과 화면 | [index.html](../index.html) → [src/index.jsx](../src/index.jsx) → [AppWithStartScreen.tsx](../src/AppWithStartScreen.tsx). 시작·가이드·소리·대사·포스터·엔딩은 React 컴포넌트에서 상태에 맞춰 표시한다. 스타일은 [index.css](../src/index.css)를 사용한다. Tailwind CSS 도입은 제외했다. |
-| 첫 3D 입장 | 시작 영상 버튼을 누르면 [Scene.jsx](../src/Scene.jsx)의 Canvas가 시작된다. 입장 버튼은 클릭 후 11초가 지나고 첫 장면이 준비되면 보인다. [StartScreen.tsx](../src/components/StartScreen.tsx) |
+| 첫 3D 입장 | 시작 영상 버튼을 누르면 [Scene.tsx](../src/Scene.tsx)의 Canvas가 시작된다. 입장 버튼은 클릭 후 11초가 지나고 첫 장면이 준비되면 보인다. [StartScreen.tsx](../src/components/StartScreen.tsx) |
 | 모델 로딩 | 영상 재생과 첫 장면 준비가 확인되면 빵집·교실·카페 모델을 요청하고, 같은 Canvas에서 셰이더와 텍스처를 준비한다. 선택 모델 준비는 입장 조건과 분리돼 있고, 화면을 떠나면 남은 그래픽 처리 예약을 취소한다. 다른 후반 모델은 접근 시 요청한다. 진행률 UI는 제거됐다. [IntroGpuWarmup.tsx](../src/components/IntroGpuWarmup.tsx) · [warmIntroModels.ts](../src/utils/warmIntroModels.ts) |
-| 장면 제어 | [SceneContent.jsx](../src/SceneContent.jsx)가 장면을 구성한다. [sceneControls.ts](../src/sceneControls.ts)가 카메라와 이동 제어를 공유한다. [PlayerController.tsx](../src/components/PlayerController.tsx)가 클릭·키보드 이동을 처리하고, 앱이 배경음악 전환을 관리한다. |
+| 장면 제어 | [SceneContent.tsx](../src/SceneContent.tsx)가 공통 카메라, 조명, 바닥과 플레이어를 구성한다. 개별 장면은 [scenes/index.tsx](../src/scenes/index.tsx)에 연결한다. [sceneControls.ts](../src/sceneControls.ts)가 카메라와 이동 제어를 공유한다. [PlayerController.tsx](../src/components/PlayerController.tsx)가 클릭·키보드 이동을 처리하고, 앱이 배경음악 전환을 관리한다. |
 | 엔딩 | 에스컬레이터에 도착한 후 영상 주소를 연결한다. 기본 형식은 WebM이고, MP4가 대체 재생을 맡는다. 암전·재생·페이드·후일담은 [useEndingSequence.ts](../src/hooks/useEndingSequence.ts)의 타이머로 전환한다. [EndingScreen.tsx](../src/components/EndingScreen.tsx) |
 
 장면 확장자를 옮긴 뒤 Vite가 예전 `.jsx` 경로를 요청해 404가 뜨면, 우선 실제 파일과 import를 확인하고 개발 서버를 재시작한 뒤 해당 화면을 다시 연다.
