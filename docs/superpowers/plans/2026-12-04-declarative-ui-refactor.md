@@ -172,5 +172,5 @@ npm run build
 ```
 
 - 브라우저에서는 캐시를 끄고 해당 작업의 완료 기준을 확인한다. 화면 중복과 콘솔 오류도 확인한다.
-- 시작 화면부터 엔딩까지 검증할 때는 카메라 복귀, 이동 잠금 해제, 배경음악 전환을 함께 본다. 전역 입력은 [기존 키보드 구독 코드](../../../src/hooks/useKeyboardControls.jsx#L28), 프레임마다 바뀌는 좌표는 [PlayerController.jsx의 프레임 처리](https://github.com/le2yunji/deagamdiary_react/blob/bbfac1286a200be1af5718bcbd626e5f2027e205/src/components/PlayerController.jsx#L82)를 기준으로 확인한다.
+- 시작 화면부터 엔딩까지 검증할 때는 카메라 복귀, 이동 잠금 해제, 배경음악 전환을 함께 본다. 전역 입력은 [키보드 구독 코드](../../../src/hooks/useKeyboardControls.ts#L17), 프레임마다 바뀌는 좌표는 [PlayerController.jsx의 프레임 처리](https://github.com/le2yunji/deagamdiary_react/blob/bbfac1286a200be1af5718bcbd626e5f2027e205/src/components/PlayerController.jsx#L82)를 기준으로 확인한다.
 - 최종 비교에는 [운영 성능 기준선](https://github.com/le2yunji/deagamdiary_react/issues/9#issuecomment-7336946338)에 기록된 초기 로딩 시간, 초당 프레임 수, 프레임 시간, 그리기 호출 수, 메모리 기준을 사용한다. 이번 계획의 직접적인 확인 항목은 UI 전환과 상태의 일관성이다.
