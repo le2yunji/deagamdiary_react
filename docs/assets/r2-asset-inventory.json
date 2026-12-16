@@ -1040,7 +1040,7 @@
       "size": 1146932,
       "sha256": "5ffc89a5b362b6545c8b94ceebe91d9e018fbde109fac112ca67337a5ae6467b",
       "gitTracked": true,
-      "references": ["src/components/Player.jsx"]
+      "references": ["src/components/Player.tsx"]
     },
     {
       "sourcePath": "public/assets/models/JustBoard.glb",

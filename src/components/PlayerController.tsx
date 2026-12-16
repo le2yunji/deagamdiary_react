@@ -17,16 +17,11 @@ import {
 import { Player } from "./Player";
 import useKeyboardControls from "../hooks/useKeyboardControls";
 import usePlayerFootsteps from "../hooks/usePlayerFootsteps";
+import type { AnimatedSceneModel } from "../sceneModels";
 import { getPlayerMovementStep } from "../utils/playerMovement";
 
-type PlayerActions = Partial<Record<string, AnimationAction | null>>;
-
-type PlayerModel = Omit<Group, "animations"> & {
-  animations: Group["animations"] | PlayerActions;
-};
-
 export type PlayerHandle = Pick<Group, "position" | "scale" | "visible"> & {
-  animations: PlayerActions | null;
+  animations: AnimatedSceneModel["actions"] | null;
 };
 
 type PlayerControllerProps = {
@@ -48,7 +43,8 @@ export default function PlayerController({
   disableMovement = false,
   scene,
 }: PlayerControllerProps) {
-  const playerRef = useRef<PlayerModel | null>(null);
+  const playerRef = useRef<Group>(null);
+  const loadedPlayerRef = useRef<AnimatedSceneModel>(null);
   const cameraOffset = new Vector3(1, 3, 5);
   const isMovingRef = useRef(false);
   const currentActionRef = useRef<AnimationAction | null>(null);
@@ -69,6 +65,11 @@ export default function PlayerController({
         if ("isMesh" in child && child.isMesh) child.castShadow = true;
       });
     }
+  }, []);
+
+  /** 준비된 모델과 이동 애니메이션을 함께 보관해 그 모델에만 재생을 적용한다. */
+  const handlePlayerLoaded = useCallback((model: AnimatedSceneModel) => {
+    loadedPlayerRef.current = model;
   }, []);
 
   /** 방향키가 눌리면 이동 입력을 키보드로 전환한다. */
@@ -92,10 +93,11 @@ export default function PlayerController({
   }, [destination]);
 
   /** 모델에 연결된 이동 애니메이션으로 부드럽게 전환한다. */
-  const playAnimation = (player: PlayerModel, name: "Walk" | "Idle") => {
-    if (!player.animations || Array.isArray(player.animations)) return;
+  const playAnimation = (player: Group, name: "Walk" | "Idle") => {
+    const model = loadedPlayerRef.current;
+    if (model?.ref !== player) return;
 
-    const action = player.animations[name];
+    const action = model.actions[name];
     if (!action) return;
 
     if (currentActionRef.current !== action) {
@@ -181,5 +183,5 @@ export default function PlayerController({
     cameraRef.current.lookAt(playerPos);
   });
 
-  return <Player ref={playerRef} />;
+  return <Player ref={playerRef} onLoaded={handlePlayerLoaded} />;
 }
