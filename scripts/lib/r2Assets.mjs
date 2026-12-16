@@ -19,7 +19,7 @@ const UNMANAGED_REFERENCE_EXCLUSIONS = new Set([
   "src/components/Coffee.jsx",
   "src/components/Escalator copy.jsx",
   "src/components/NomoneyBank.jsx",
-  "src/utils/assetStyles.js",
+  "src/utils/assetStyles.ts",
 ]);
 
 /** 여러 줄을 포함한 공통 에셋 URL 헬퍼 호출을 정적 검사 대상에서 제거한다. */

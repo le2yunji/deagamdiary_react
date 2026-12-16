@@ -69,7 +69,7 @@ test("allows documented central style paths and unused component exclusions", ()
   assert.deepEqual(
     findUnmanagedAssetReferences(
       "const path = '/assets/images/button.png'",
-      "src/utils/assetStyles.js",
+      "src/utils/assetStyles.ts",
     ),
     [],
   );

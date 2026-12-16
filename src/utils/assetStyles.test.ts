@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from "vitest";
 import { applyAssetStyleVariables } from "./assetStyles";
 
 const ASSET_STYLE_PATHS = {
