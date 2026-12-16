@@ -1,7 +1,16 @@
-// utils/ManualAudioPlayer.jsx
-import { useEffect, useRef, useImperativeHandle } from 'react';
-import { AudioListener, PositionalAudio, AudioLoader } from 'three';
-import { useThree } from '@react-three/fiber';
+import { useEffect, useRef, useImperativeHandle, type Ref } from 'react';
+import { AudioListener, PositionalAudio, AudioLoader, type Group } from 'three';
+import { useThree, type ThreeElements } from '@react-three/fiber';
+import type { SceneAudioHandle } from '../sceneControls';
+
+type ManualAudioPlayerProps = {
+  ref?: Ref<SceneAudioHandle>;
+  url: string;
+  volume?: number;
+  loop?: boolean;
+  refDistance?: number;
+  position?: ThreeElements['group']['position'];
+};
 
 /** 장면 속 한 지점에서 재생할 소리를 불러오고 외부에서 재생을 제어할 수 있게 한다. */
 export default function ManualAudioPlayer({
@@ -11,11 +20,11 @@ export default function ManualAudioPlayer({
   loop = false,
   refDistance = 5,
   position = [0, 0, 0],
-}) {
+}: ManualAudioPlayerProps) {
   const { camera } = useThree();
-  const listener = useRef();
-  const audio = useRef();
-  const audioGroup = useRef();
+  const listener = useRef<AudioListener>(null);
+  const audio = useRef<PositionalAudio>(null);
+  const audioGroup = useRef<Group>(null);
 
   useImperativeHandle(ref, () => ({
     play: () => {
@@ -39,13 +48,20 @@ export default function ManualAudioPlayer({
 
   useEffect(() => {
     const currentListener = listener.current;
+    if (!currentListener) return;
+
     camera.add(currentListener);
-    return () => camera.remove(currentListener);
+    return () => {
+      camera.remove(currentListener);
+    };
   }, [camera]);
 
   useEffect(() => {
     const group = audioGroup.current;
-    const sound = new PositionalAudio(listener.current);
+    const currentListener = listener.current;
+    if (!group || !currentListener) return;
+
+    const sound = new PositionalAudio(currentListener);
     audio.current = sound;
     group.add(sound);
     let active = true;
@@ -73,6 +89,8 @@ export default function ManualAudioPlayer({
 
   useEffect(() => {
     const sound = audio.current;
+    if (!sound) return;
+
     sound.setRefDistance(refDistance);
     sound.setLoop(loop);
     sound.setVolume(volume);
