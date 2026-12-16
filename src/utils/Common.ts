@@ -1,9 +1,14 @@
 import { gsap } from 'gsap';
+import type { Camera } from '@react-three/fiber';
+import type { RefObject } from 'react';
+import type { Object3D } from 'three';
+
+type PlayerScaleRef = RefObject<Pick<Object3D, 'scale'> | null>;
 
 /**
  * 감자(player) 사라지기 애니메이션
  */
-export function disappearPlayer(playerRef) {
+export function disappearPlayer(playerRef: PlayerScaleRef) {
   if (!playerRef.current) return;
   gsap.to(playerRef.current.scale, {
     duration: 0.1,
@@ -17,7 +22,7 @@ export function disappearPlayer(playerRef) {
 /**
  * 감자(player) 나타나기 애니메이션
  */
-export function appearPlayer(playerRef, targetScale = 1.2) {
+export function appearPlayer(playerRef: PlayerScaleRef, targetScale = 1.2) {
   if (!playerRef.current) return;
   gsap.to(playerRef.current.scale, {
     duration: 0.4,
@@ -31,7 +36,7 @@ export function appearPlayer(playerRef, targetScale = 1.2) {
 /**
  * 카메라 높이 복구 (Y축)
  */
-export const returnCameraY = (camera) => {
+export const returnCameraY = (camera?: Camera | null) => {
   if (camera) {
     gsap.to(camera.position, {
       duration: 1,

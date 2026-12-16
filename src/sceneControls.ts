@@ -22,6 +22,7 @@ export type SceneMusicProps = SceneInteractionProps & {
 export type SceneAudioHandle = {
   play: () => void;
   stop: () => void;
+  isPlaying: () => boolean;
 };
 
 type SceneControls = Pick<
