@@ -3,19 +3,39 @@ import { useGraph } from "@react-three/fiber";
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
+import type { SceneModelProps } from "../sceneModels";
 import { getAssetUrl } from "../utils/assetUrl";
 
 const ESCALATOR_MODEL_URL = getAssetUrl("/assets/models/escalator-meshopt-v1.glb");
 
+type EscalatorProps = Omit<SceneModelProps, "ref"> & {
+  onGamzaRef?: (group: THREE.Group) => void;
+  onGamRef?: (group: THREE.Group) => void;
+};
+
+type EscalatorMeshName =
+  | `KakaoTalk_20250517_172400608${"" | "001" | "002"}`
+  | `Plane${"" | "003" | "004" | "005" | "007" | "008" | "009" | "010"}`
+  | `Cube00${1 | 2 | 3 | 6 | 7}`
+  | `Cube00${5 | 7}_${1 | 2}`
+  | `Cube001_${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11}`
+  | `Cylinder${"007" | "008" | "009" | "010" | "011"}${"" | "_1" | "_2"}`
+  | "NurbsPath";
+
+type EscalatorNodes = Record<string, THREE.Object3D>
+  & Record<EscalatorMeshName, THREE.Mesh>
+  & Record<`Cube004_${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9}`, THREE.SkinnedMesh>;
+
 /** 에스컬레이터 GLB와 감자 애니메이션을 엔딩 장면 제어에 연결한다. */
-export const Escalator = ({ onLoaded, onGamzaRef, onGamRef, ...props }) => {
-  const group = useRef();
+export const Escalator = ({ onLoaded, onGamzaRef, onGamRef, ...props }: EscalatorProps) => {
+  const group = useRef<THREE.Group>(null);
   const { scene, animations } = useGLTF(ESCALATOR_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
-  const { nodes, materials } = useGraph(clone);
+  const { nodes: graphNodes, materials } = useGraph(clone);
+  const nodes = graphNodes as EscalatorNodes;
   const { actions, mixer } = useAnimations(animations, group);
-  const gamzaRef = useRef();
-  const gamRef = useRef();
+  const gamzaRef = useRef<THREE.Group>(null);
+  const gamRef = useRef<THREE.Group>(null);
 
   useLayoutEffect(() => {
     if (gamzaRef.current) gamzaRef.current.visible = false;
@@ -25,26 +45,24 @@ export const Escalator = ({ onLoaded, onGamzaRef, onGamRef, ...props }) => {
   useEffect(() => {
     if (group.current) {
       group.current.traverse((child) => {
-        if (child.isMesh || child.isSkinnedMesh) {
+        if (child instanceof THREE.Mesh) {
           child.castShadow = true;
           child.receiveShadow = true;
-          child.material.side = THREE.FrontSide;
-        }
-        if (child.material) {
-          child.material.side = THREE.FrontSide;
+          if (!Array.isArray(child.material)) {
+            child.material.side = THREE.FrontSide;
+          }
         }
       });
 
       Object.values(actions).forEach((action) => {
+        if (!action) return;
         action.setLoop(THREE.LoopOnce, 1);
         action.clampWhenFinished = true;
       });
 
       onLoaded?.({ ref: group.current, mixer, actions });
-      if (onGamzaRef && gamzaRef.current) {
-        onGamzaRef(gamzaRef.current);
-        onGamRef(gamRef.current);
-      }
+      if (gamzaRef.current) onGamzaRef?.(gamzaRef.current);
+      if (gamRef.current) onGamRef?.(gamRef.current);
     }
   }, [actions, mixer, onLoaded, onGamzaRef, onGamRef]);
 

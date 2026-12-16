@@ -4,7 +4,7 @@
 
 ## 실행과 검증
 
-`package.json`과 `.nvmrc`에 맞춰 Node.js 26을 사용한다. 현재 주요 구성은 React 19, React Three Fiber(R3F) 9, Drei 10, Three.js r175, Vite, TypeScript, GSAP다. JSX와 TSX가 함께 있고, 기능을 손볼 때 해당 `.js`와 `.jsx`를 점진적으로 `.ts`와 `.tsx`로 옮긴다. [패키지 설정](../package.json) · [TypeScript 설정](../tsconfig.json)
+`package.json`과 `.nvmrc`에 맞춰 Node.js 26을 사용한다. 현재 주요 구성은 React 19, React Three Fiber(R3F) 9, Drei 10, Three.js r175, Vite, TypeScript, GSAP다. `src/`의 앱 코드는 TypeScript를 사용한다. JSX가 있는 파일은 `.tsx`로, 나머지는 `.ts`로 관리한다. [패키지 설정](../package.json) · [TypeScript 설정](../tsconfig.json)
 
 ```bash
 npm ci

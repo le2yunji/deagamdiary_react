@@ -1,4 +1,3 @@
-// src/scenes/MetroScene.jsx
 import { useRef, useState, useEffect } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { PointLight, Vector3 } from 'three';
@@ -13,7 +12,8 @@ import {
   disappearPlayer,
   returnCameraY,
 } from '../utils/Common';
-import { useSceneControls } from "../sceneControls";
+import { useSceneControls, type SceneAudioHandle, type SceneMusicProps } from "../sceneControls";
+import type { AnimatedSceneModel } from "../sceneModels";
 
 const METRO_TRIGGER_URL = getAssetUrl('/assets/images/metroTrigger.png');
 const METRO_ZZAL_URL = getAssetUrl('/assets/images/metro_zzal.png');
@@ -24,7 +24,7 @@ const BBONG_AUDIO_URL = getAssetUrl('/assets/audio/bbong.mp3');
 export default function MetroScene({
   onBackgroundMusicChange,
   playerRef,
-}) {
+}: Pick<SceneMusicProps, "onBackgroundMusicChange" | "playerRef">) {
   const {
     setCameraTarget,
     setDisableMovement,
@@ -33,24 +33,20 @@ export default function MetroScene({
     restoreMainCamera,
     setInitialCameraPose,
   } = useSceneControls();
-  const group = useRef();
-  const metroSpotRef = useRef();
-  const lightRef = useRef();
+  const group = useRef<THREE.Group>(null);
+  const metroSpotRef = useRef<THREE.Mesh>(null);
+  const lightRef = useRef<PointLight>(null);
   const clock = new THREE.Clock();
-  const [metroRef, setMetroRef] = useState(null);
-  const [mixer, setMixer] = useState(null);
-  const [actions, setActions] = useState(null);
+  const [metro, setMetro] = useState<AnimatedSceneModel | null>(null);
   const [triggered, setTriggered] = useState(false);
   const { scene, camera } = useThree();
-  const metroAudioRef = useRef();
+  const metroAudioRef = useRef<SceneAudioHandle>(null);
 
-  const bbongAudioRef = useRef();
+  const bbongAudioRef = useRef<SceneAudioHandle>(null);
 
 
   const MetroSpotMeshPosition = new Vector3(9, 0.005, -98);
   const metroTexture = useSpotTexture(METRO_TRIGGER_URL);
-
-  const metroZzal = useRef();
 
   useEffect(() => {
     const loader = new THREE.TextureLoader();
@@ -75,7 +71,6 @@ export default function MetroScene({
       mesh.receiveShadow = true;
       mesh.castShadow = true;
       scene.add(mesh);
-      metroZzal.current = mesh;
     });
   }, [scene]);
 
@@ -93,9 +88,12 @@ export default function MetroScene({
 
   /** 장면을 마치고 플레이어와 배경음악을 복귀시킨다. */
   const restorePlayerAfterMetro = () => {
-    playerRef.current.visible = true;
-    playerRef.current.position.set(6.7, 0.3, -93);
-    playerRef.current.scale.set(0.3, 0.3, 0.3);
+    const player = playerRef.current;
+    if (!player) return;
+
+    player.visible = true;
+    player.position.set(6.7, 0.3, -93);
+    player.scale.set(0.3, 0.3, 0.3);
     metroAudioRef.current?.stop();
     onBackgroundMusicChange({ type: "play-main" });
 
@@ -112,7 +110,7 @@ export default function MetroScene({
 
     setCameraTarget(new Vector3(6.3, 0, -79.3));
 
-    gsap.to(playerRef.current.scale, {
+    gsap.to(player.scale, {
       duration: 1.2,
       x: 1.2,
       y: 1.2,
@@ -125,8 +123,9 @@ export default function MetroScene({
   const hasRestoredRef = useRef(false);
 
   useFrame(() => {
-    if (!triggered && playerRef.current) {
-      const playerPosXZ = new Vector3(playerRef.current.position.x, 0, playerRef.current.position.z);
+    const player = playerRef.current;
+    if (!triggered && player && metro) {
+      const playerPosXZ = new Vector3(player.position.x, 0, player.position.z);
       const spotPosXZ = new Vector3(MetroSpotMeshPosition.x, 0, MetroSpotMeshPosition.z);
       const dist = playerPosXZ.distanceTo(spotPosXZ);
 
@@ -138,10 +137,13 @@ export default function MetroScene({
         setTriggered(true);
         disappearPlayer(playerRef);
         setDisableMovement(true);
-        scene.remove(scene.getObjectByName('metroSpot'));
-        metroSpotRef.current.visible = false;
+        const spot = metroSpotRef.current;
+        if (spot) {
+          scene.remove(spot);
+          spot.visible = false;
+        }
 
-        gsap.to(metroRef.position, { y: 2.8, duration: 1, ease: 'none' });
+        gsap.to(metro.ref.position, { y: 2.8, duration: 1, ease: 'none' });
 
         setTimeout(() => {
           if (lightRef.current) scene.add(lightRef.current);
@@ -179,7 +181,7 @@ export default function MetroScene({
       
 
         setTimeout(() => {
-          const sceneAction = actions['Scene'];
+          const sceneAction = metro.actions.Scene;
           if (sceneAction) {
             sceneAction.timeScale = 0.4;
             sceneAction.reset().play();
@@ -196,7 +198,7 @@ export default function MetroScene({
       }
     }
 
-    if (mixer) mixer.update(clock.getDelta());
+    metro?.mixer.update(clock.getDelta());
   });
 
   return (
@@ -206,11 +208,7 @@ export default function MetroScene({
         position={[-7.5, -10, -110]} //  position={[-8, -10, -120]}
         rotation={[0, THREE.MathUtils.degToRad(-90), 0]}
         scale={[1.2, 1.2, 1.2]}
-        onLoaded={({ ref, mixer, actions }) => {
-          setMetroRef(ref);
-          setMixer(mixer);
-          setActions(actions);
-        }}
+        onLoaded={setMetro}
       />
 
       <mesh

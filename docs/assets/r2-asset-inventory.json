@@ -86,7 +86,7 @@
         "src/scenes/ClassroomScene.tsx",
         "src/scenes/EscalatorScene.tsx",
         "src/scenes/MailScene.tsx",
-        "src/scenes/MetroScene.jsx",
+        "src/scenes/MetroScene.tsx",
         "src/scenes/NomoneyScene.tsx"
       ]
     },
@@ -198,7 +198,7 @@
       "size": 607230,
       "sha256": "78996e847aaf5ad7d7568a7b1d88bb9eb44758728f18a5a7a5c2e2c14ae801d9",
       "gitTracked": true,
-      "references": ["src/scenes/MetroScene.jsx"]
+      "references": ["src/scenes/MetroScene.tsx"]
     },
     {
       "sourcePath": "public/assets/audio/nomoneyScene.mp3",
@@ -618,7 +618,7 @@
       "size": 369894,
       "sha256": "5b4f29265f1bd7e57d89796b80730380bebeaa618415ccedadcf36f44a608cca",
       "gitTracked": false,
-      "references": ["src/scenes/MetroScene.jsx"]
+      "references": ["src/scenes/MetroScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/metro_zzal.png",
@@ -628,7 +628,7 @@
       "size": 212651,
       "sha256": "329ecc6394014508f46e620e7865baddf1990e79276cb75297ebbee6eb139d0a",
       "gitTracked": false,
-      "references": ["src/scenes/MetroScene.jsx"]
+      "references": ["src/scenes/MetroScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/noMoneyTrigger.png",
@@ -1080,7 +1080,7 @@
       "size": 372316,
       "sha256": "f5a5a0b8b30442895b1af7aeba3919a08a7f1001d7a3cffca9d627d34a4df1a5",
       "gitTracked": false,
-      "references": ["src/components/Metro.jsx"]
+      "references": ["src/components/Metro.tsx"]
     },
     {
       "sourcePath": "public/assets/models/SushiMemo.glb",
@@ -1111,7 +1111,7 @@
       "size": 4641568,
       "sha256": "55683cab1e317a06a20c2ffc0a0ea7da51061b6d846b3d27e2a1cbcfb4949834",
       "gitTracked": false,
-      "references": ["src/components/Escalator.jsx"]
+      "references": ["src/components/Escalator.tsx"]
     },
     {
       "sourcePath": "public/assets/models/gpt3.glb",
