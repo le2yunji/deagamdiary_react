@@ -171,7 +171,7 @@ test("runtime component GLB loaders use the shared asset URL helper", async () =
 
 test("runtime scenes use the shared asset URL helper for media", async () => {
   const runtimeFiles = [
-    "src/components/Ground.jsx",
+    "src/components/Ground.tsx",
     "src/components/PlayerController.tsx",
     "src/scenes/AlbaScene.tsx",
     "src/scenes/BakeryScene.tsx",
