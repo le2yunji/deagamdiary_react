@@ -1,23 +1,32 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useImperativeHandle, useMemo, useRef } from "react";
 import { useGraph } from "@react-three/fiber";
 import { useGLTF, useAnimations } from "@react-three/drei";
+import { Mesh, MeshStandardMaterial, type Group, type Object3D, type SkinnedMesh } from "three";
 import { SkeletonUtils } from "three-stdlib";
+import type { SceneModelProps } from "../sceneModels";
 import { getAssetUrl } from "../utils/assetUrl";
 
 const PLAYER_MODEL_URL = getAssetUrl("/assets/models/Gamza_cycle.glb");
 
-/** 플레이어 GLB를 R2에서 불러와 이동 애니메이션을 외부 ref에 연결한다. */
-export function Player({ ref, ...props }) {
+type PlayerMeshName = "Head003" | "Cube008" | `Cube008_${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10}`;
+type PlayerNodes = Record<string, Object3D> & Record<PlayerMeshName, SkinnedMesh>;
+
+/** 캐릭터 GLB를 불러오고 컨트롤러가 제어할 모델과 애니메이션을 전달한다. */
+export function Player({ ref, onLoaded, ...props }: SceneModelProps) {
+  const group = useRef<Group>(null);
   const { scene, animations } = useGLTF(PLAYER_MODEL_URL);
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
-  const { nodes, materials } = useGraph(clone);
-  const { actions } = useAnimations(animations, ref);
+  const { nodes: graphNodes, materials } = useGraph(clone);
+  const nodes = graphNodes as PlayerNodes;
+  const { actions, mixer } = useAnimations(animations, group);
+
+  useImperativeHandle<Group | null, Group | null>(ref, () => group.current);
 
   useEffect(() => {
     scene.traverse((obj) => {
-      if (obj.isMesh) {
+      if (obj instanceof Mesh) {
         obj.castShadow = true;
-        if (obj.material && obj.material.isMeshStandardMaterial) {
+        if (obj.material instanceof MeshStandardMaterial) {
           obj.material.emissive = obj.material.color.clone(); // 기존 색상과 같은 톤으로 발광
           obj.material.emissiveIntensity = 0.05; // 발광 정도 (0~1)
         }
@@ -26,14 +35,14 @@ export function Player({ ref, ...props }) {
   }, [scene]);
 
   useEffect(() => {
-    if (ref?.current) {
-      ref.current.animations = actions; // ✅ 외부에서 제어할 수 있게 저장
+    if (group.current) {
+      onLoaded?.({ ref: group.current, mixer, actions });
     }
-  }, [actions, ref]);
+  }, [actions, mixer, onLoaded]);
 
   return (
     <group
-      ref={ref}
+      ref={group}
       {...props}
       dispose={null}
       position={[8, 0, -162]}

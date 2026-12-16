@@ -154,7 +154,7 @@ test("runtime component GLB loaders use the shared asset URL helper", async () =
     "src/components/Metro.jsx",
     "src/components/NomoneyGamza.tsx",
     "src/components/Onion.tsx",
-    "src/components/Player.jsx",
+    "src/components/Player.tsx",
     "src/components/PlayerController.tsx",
   ];
   const violations = [];
@@ -316,7 +316,7 @@ test("builds file metadata from a controlled asset source", async (context) => {
     sourceRoot,
     trackedPaths: new Set(["public/assets/models/Player.glb"]),
     referencesByObjectKey: new Map([
-      ["assets/models/Player.glb", ["src/components/Player.jsx"]],
+      ["assets/models/Player.glb", ["src/components/Player.tsx"]],
     ]),
   });
 
@@ -330,7 +330,7 @@ test("builds file metadata from a controlled asset source", async (context) => {
       sha256:
         "e91c254ad58860a02c788dfb5c1a65d6a8846ab1dc649631c7db16fef4af2dec",
       gitTracked: true,
-      references: ["src/components/Player.jsx"],
+      references: ["src/components/Player.tsx"],
     },
   ]);
 });
@@ -395,7 +395,7 @@ test("extracts active asset references and ignores comments", () => {
   `;
 
   assert.deepEqual(
-    extractAssetReferences(source, "src/components/Player.jsx"),
+    extractAssetReferences(source, "src/components/Player.tsx"),
     ["assets/images/poster.png", "assets/models/Player.glb"],
   );
 });
