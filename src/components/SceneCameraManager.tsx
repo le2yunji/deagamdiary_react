@@ -1,6 +1,15 @@
-import { useRef, useEffect } from "react";
-import { OrthographicCamera } from "@react-three/drei";
+import { useRef, useEffect, type RefObject } from "react";
+import { OrthographicCamera, type OrthographicCameraProps } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
+import type { OrthographicCamera as ThreeOrthographicCamera } from "three";
+
+type SceneCameraManagerProps = Pick<
+  OrthographicCameraProps,
+  "position" | "zoom" | "near" | "far"
+> & {
+  makeActive?: boolean;
+  cameraRef?: RefObject<ThreeOrthographicCamera | null>;
+};
 
 /** 메인 직교 카메라를 만들고 활성화될 때 React Three Fiber의 기본 카메라로 등록한다. */
 export default function SceneCameraManager({
@@ -10,8 +19,8 @@ export default function SceneCameraManager({
   far = 1000,
   makeActive = false,
   cameraRef,
-}) {
-  const internalRef = useRef();
+}: SceneCameraManagerProps) {
+  const internalRef = useRef<ThreeOrthographicCamera>(null);
   const { set } = useThree();
 
   useEffect(() => {

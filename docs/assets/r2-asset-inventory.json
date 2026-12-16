@@ -478,7 +478,7 @@
       "size": 106224,
       "sha256": "2daffa96325ac4f790022d38c0788a8b6201e8aac0eec0b2378d52a0fc084a04",
       "gitTracked": false,
-      "references": ["src/components/Ground.jsx"]
+      "references": ["src/components/Ground.tsx"]
     },
     {
       "sourcePath": "public/assets/images/footprint.webp",
@@ -778,7 +778,7 @@
       "size": 101930,
       "sha256": "727ea73b6df73340df411c32dbff4804a46a67f41d096854147cbd5446195d51",
       "gitTracked": false,
-      "references": ["src/components/Ground.jsx"]
+      "references": ["src/components/Ground.tsx"]
     },
     {
       "sourcePath": "src/assets/images/start_button.png",
@@ -808,7 +808,7 @@
       "size": 142753,
       "sha256": "d87e04407c8f12e42b2cc85774715bd9b696edd7c59ff306ab4c305ccae5ab7a",
       "gitTracked": false,
-      "references": ["src/components/Ground.jsx"]
+      "references": ["src/components/Ground.tsx"]
     },
     {
       "sourcePath": "public/assets/images/talk1.webp",
