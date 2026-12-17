@@ -1,7 +1,8 @@
-import { Suspense, useRef, useState, useEffect, useMemo } from "react";
+import { Suspense, useContext, useRef, useState, useEffect, useMemo } from "react";
 import { useFrame, useThree } from '@react-three/fiber';
 import CloudEffect from "../components/CloudEffect";
 import IntroGpuWarmup from "../components/IntroGpuWarmup";
+import { IntroWarmupContext } from "../introWarmup";
 import { Vector3 } from 'three';
 import * as THREE from 'three';
 import { gsap } from 'gsap';
@@ -58,6 +59,7 @@ export default function CafeScene({
     setInitialCameraPose,
   } = useSceneControls();
   const setPromptVisible = useScenePrompt('cafe', onPromptVisibilityChange);
+  const { onPriorityModelReady } = useContext(IntroWarmupContext);
   const group = useRef<THREE.Group>(null);
 
   const cafeRef = useRef<THREE.Group>(null);
@@ -274,19 +276,22 @@ export default function CafeScene({
       <IntroGpuWarmup
         sceneId="cafe"
         modelRefs={introModelRefs}
+        priorityChildren={
+          <Suspense fallback={null}>
+            <Cafe
+              ref={cafeRef}
+              position={[-39, 0, -87]}
+              rotation={[0, THREE.MathUtils.degToRad(-50), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ mixer, actions }) => {
+                cafeMixer.current = mixer;
+                cafeActions.current = actions;
+                onPriorityModelReady("cafe");
+              }}
+            />
+          </Suspense>
+        }
       >
-        <Suspense fallback={null}>
-          <Cafe
-            ref={cafeRef}
-            position={[-39, 0, -87]}
-            rotation={[0, THREE.MathUtils.degToRad(-50), 0]}
-            scale={[0, 0, 0]}
-            onLoaded={({ mixer, actions }) => {
-              cafeMixer.current = mixer;
-              cafeActions.current = actions;
-            }}
-          />
-        </Suspense>
         <Suspense fallback={null}>
           <CafeGamza
             ref={cafeGamzaRef}

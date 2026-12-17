@@ -8,6 +8,7 @@ import SceneModelBoundary from "./SceneModelBoundary";
 type WarmupProps = {
   sceneId: IntroWarmupScene;
   modelRefs: readonly RefObject<Object3D | null>[];
+  priorityChildren?: ReactNode;
   children: ReactNode;
 };
 
@@ -16,7 +17,7 @@ function PrepareModels({
   sceneId,
   modelRefs,
   introSignal,
-}: Omit<WarmupProps, "children"> & { introSignal: AbortSignal }) {
+}: Pick<WarmupProps, "sceneId" | "modelRefs"> & { introSignal: AbortSignal }) {
   const get = useThree((state) => state.get);
 
   useEffect(() => {
@@ -56,12 +57,13 @@ function PrepareModels({
 }
 
 /** 모델 요청과 선택 GPU 준비를 나눠 입장 후에도 장면 모델을 유지한다. */
-export default function IntroGpuWarmup({ sceneId, modelRefs, children }: WarmupProps) {
-  const { modelRequestsEnabled, signal } = useContext(IntroWarmupContext);
+export default function IntroGpuWarmup({ sceneId, modelRefs, priorityChildren, children }: WarmupProps) {
+  const { modelRequestsEnabled, remainingModelRequestsEnabled, signal } = useContext(IntroWarmupContext);
 
   return (
     <SceneModelBoundary>
-      {modelRequestsEnabled && children}
+      {modelRequestsEnabled && priorityChildren}
+      {remainingModelRequestsEnabled && children}
       {modelRequestsEnabled && signal && (
         <PrepareModels sceneId={sceneId} modelRefs={modelRefs} introSignal={signal} />
       )}
