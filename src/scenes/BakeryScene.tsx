@@ -1,4 +1,4 @@
-import { Suspense, useRef, useState, useEffect, useMemo } from "react";
+import { Suspense, useContext, useRef, useState, useEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import * as THREE from "three";
@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 
 import CloudEffect from "../components/CloudEffect";
 import IntroGpuWarmup from "../components/IntroGpuWarmup";
+import { IntroWarmupContext } from "../introWarmup";
 import { Bakery } from "../components/Bakery";
 import { BakeryGamza } from "../components/BakeryGamza";
 import { BamGoguma } from "../components/BamGoguma";
@@ -47,6 +48,7 @@ export default function BakeryScene({
     setInitialCameraPose,
   } = useSceneControls();
   const setPromptVisible = useScenePrompt("bakery", onPromptVisibilityChange);
+  const { onPriorityModelReady } = useContext(IntroWarmupContext);
   const group = useRef<THREE.Group>(null);
   const { scene } = useThree();
   const clock = new THREE.Clock();
@@ -63,7 +65,7 @@ export default function BakeryScene({
   const bamGogumaMixer = useRef<THREE.AnimationMixer>(null);
   const bamGogumaActions = useRef<AnimatedSceneModel["actions"]>(null);
 
-  const introModelRefs = useMemo(() => [bakeryRef, bamGogumaRef, bakeryGamzaRef], []);
+  const introModelRefs = useMemo(() => [bakeryGamzaRef, bakeryRef, bamGogumaRef], []);
 
   const bakerySpotRef = useRef<THREE.Mesh>(null);
 
@@ -326,6 +328,21 @@ export default function BakeryScene({
       <IntroGpuWarmup
         sceneId="bakery"
         modelRefs={introModelRefs}
+        priorityChildren={
+          <Suspense fallback={null}>
+            <BakeryGamza
+              ref={bakeryGamzaRef}
+              position={[30, 0, -38]}
+              rotation={[0, THREE.MathUtils.degToRad(45), 0]}
+              scale={[0, 0, 0]}
+              onLoaded={({ actions, mixer }) => {
+                bakeryGamzaActions.current = actions;
+                bakeryGamzaMixer.current = mixer;
+                onPriorityModelReady("bakeryGamza");
+              }}
+            />
+          </Suspense>
+        }
       >
         <Suspense fallback={null}>
           <Bakery
@@ -348,18 +365,6 @@ export default function BakeryScene({
             onLoaded={({ actions, mixer }) => {
               bamGogumaActions.current = actions;
               bamGogumaMixer.current = mixer;
-            }}
-          />
-        </Suspense>
-        <Suspense fallback={null}>
-          <BakeryGamza
-            ref={bakeryGamzaRef}
-            position={[30, 0, -38]}
-            rotation={[0, THREE.MathUtils.degToRad(45), 0]}
-            scale={[0, 0, 0]}
-            onLoaded={({ actions, mixer }) => {
-              bakeryGamzaActions.current = actions;
-              bakeryGamzaMixer.current = mixer;
             }}
           />
         </Suspense>

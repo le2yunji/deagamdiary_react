@@ -9,7 +9,7 @@ import {
 } from "react";
 import * as THREE from "three";
 import type { PlayerHandle } from "./components/PlayerController";
-import { IntroWarmupContext } from "./introWarmup";
+import { IntroWarmupContext, type IntroPriorityModel } from "./introWarmup";
 import StartScreen from "./components/StartScreen";
 import StartGuide from "./components/StartGuide";
 import SoundControls from "./components/SoundControls";
@@ -39,11 +39,23 @@ export default function AppWithStartScreen() {
   const [sceneReady, setSceneReady] = useState(false);
   const [introController, setIntroController] = useState<AbortController | null>(null);
   const [introPlaying, setIntroPlaying] = useState(false);
+  const [readyPriorityModels, setReadyPriorityModels] = useState<Partial<Record<IntroPriorityModel, true>>>({});
 
-  const introWarmup = useMemo(() => ({
-    modelRequestsEnabled: sceneReady && (introPlaying || !showStartScreen),
-    signal: showStartScreen ? introController?.signal ?? null : null,
-  }), [introController, introPlaying, sceneReady, showStartScreen]);
+  /** 먼저 요청한 모델이 연결되면 나머지 모델 요청을 시작할 수 있게 기록한다. */
+  const handlePriorityModelReady = useCallback((model: IntroPriorityModel) => {
+    setReadyPriorityModels((ready) => ready[model] ? ready : { ...ready, [model]: true });
+  }, []);
+
+  const introWarmup = useMemo(() => {
+    const modelRequestsEnabled = sceneReady && (introPlaying || !showStartScreen);
+    return {
+      modelRequestsEnabled,
+      remainingModelRequestsEnabled: modelRequestsEnabled
+        && (!showStartScreen || Boolean(readyPriorityModels.bakeryGamza && readyPriorityModels.cafe)),
+      signal: showStartScreen ? introController?.signal ?? null : null,
+      onPriorityModelReady: handlePriorityModelReady,
+    };
+  }, [handlePriorityModelReady, introController, introPlaying, readyPriorityModels, sceneReady, showStartScreen]);
 
   useEffect(() => () => introController?.abort(), [introController]);
 
