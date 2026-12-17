@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { PointLight, Vector3 } from 'three';
+import { Vector3 } from 'three';
 import * as THREE from 'three';
 import { gsap } from 'gsap';
 import { Metro } from '../components/Metro';
@@ -35,10 +35,11 @@ export default function MetroScene({
   } = useSceneControls();
   const group = useRef<THREE.Group>(null);
   const metroSpotRef = useRef<THREE.Mesh>(null);
-  const lightRef = useRef<PointLight>(null);
+  const lightTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const clock = new THREE.Clock();
   const [metro, setMetro] = useState<AnimatedSceneModel | null>(null);
   const [triggered, setTriggered] = useState(false);
+  const [metroLightOn, setMetroLightOn] = useState(false);
   const { scene, camera } = useThree();
   const metroAudioRef = useRef<SceneAudioHandle>(null);
 
@@ -75,15 +76,7 @@ export default function MetroScene({
   }, [scene]);
 
 
-  useEffect(() => {
-    const light = new PointLight('white', 50, 200, 1.5);
-    light.position.set(8, 15, -105);
-    light.castShadow = true;
-    light.shadow.mapSize.set(1024, 1024);
-    light.shadow.camera.near = 1;
-    light.shadow.camera.far = 5;
-    lightRef.current = light;
-  }, []);
+  useEffect(() => () => clearTimeout(lightTimerRef.current), []);
 
 
   /** 장면을 마치고 플레이어와 배경음악을 복귀시킨다. */
@@ -145,8 +138,8 @@ export default function MetroScene({
 
         gsap.to(metro.ref.position, { y: 2.8, duration: 1, ease: 'none' });
 
-        setTimeout(() => {
-          if (lightRef.current) scene.add(lightRef.current);
+        lightTimerRef.current = setTimeout(() => {
+          setMetroLightOn(true);
         }, 1000);
 
         setTimeout(() => {
@@ -203,6 +196,21 @@ export default function MetroScene({
 
   return (
     <group ref={group}>
+
+      {/* 조명 개수는 고정해 셰이더를 재생성하지 않고, 연출 전에는 밝기와 그림자 갱신을 끈다. */}
+      <pointLight
+        position={[8, 15, -105]}
+        color="white"
+        intensity={metroLightOn ? 50 : 0}
+        distance={200}
+        decay={1.5}
+        castShadow
+        shadow-autoUpdate={metroLightOn}
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
+        shadow-camera-near={1}
+        shadow-camera-far={5}
+      />
 
       <Metro
         position={[-7.5, -10, -110]} //  position={[-8, -10, -120]}
