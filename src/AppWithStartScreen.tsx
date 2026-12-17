@@ -223,6 +223,7 @@ export default function AppWithStartScreen() {
           <IntroWarmupContext value={introWarmup}>
             <Suspense fallback={null}>
               <Scene
+                introVisible={showStartScreen}
                 lockCamera={lockCamera}
                 guideCompleted={guideStep === "completed"}
                 playerRef={playerRef}
