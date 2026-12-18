@@ -6,9 +6,9 @@ import type { Object3D } from 'three';
 type PlayerScaleRef = RefObject<Pick<Object3D, 'scale'> | null>;
 
 /**
- * 감자(player) 사라지기 애니메이션
+ * 이동 캐릭터를 축소하고 끝나면 장면 전환을 이어갈 수 있게 한다.
  */
-export function disappearPlayer(playerRef: PlayerScaleRef) {
+export function disappearPlayer(playerRef: PlayerScaleRef, onComplete?: () => void) {
   if (!playerRef.current) return;
   gsap.to(playerRef.current.scale, {
     duration: 0.1,
@@ -16,6 +16,7 @@ export function disappearPlayer(playerRef: PlayerScaleRef) {
     y: 0,
     z: 0,
     ease: 'bounce.inOut',
+    onComplete,
   });
 }
 

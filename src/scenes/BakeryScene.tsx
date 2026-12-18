@@ -32,7 +32,7 @@ const BAKERY_SORRY_AUDIO_URL = getAssetUrl(
 );
 const GOGUMI_AUDIO_URL = getAssetUrl("/assets/audio/gogumi.mp3");
 
-/** 빵집 모델을 미리 준비하고, 연출이 시작될 때 표시와 이동·카메라·오디오 전환을 함께 처리한다. */
+/** 미리 준비한 빵집 모델을 연출 카메라가 켜지는 순간 표시하고 이동·오디오 전환을 처리한다. */
 export default function BakeryScene({
   onBackgroundMusicChange,
   guideCompleted,
@@ -219,16 +219,16 @@ export default function BakeryScene({
         setPromptVisible(false);
 
         triggered.current = true;
-        setHasBakeryStarted(true);
-        disappearPlayer(playerRef);
         setDisableMovement(true);
 
         onBackgroundMusicChange({ type: "pause-main" });
 
         bakeryAudioRef.current?.play();
 
-        setTimeout(() => {
+        disappearPlayer(playerRef, () => {
+          // 연출 카메라 전까지는 이동 카메라에 빵집 모델을 그리지 않는다.
           activateSceneCamera();
+          setHasBakeryStarted(true);
 
           setInitialCameraPose({
             position: [30, 8, -30],
@@ -246,7 +246,7 @@ export default function BakeryScene({
             near: -100,
             far: 50,
           });
-        }, 200);
+        });
 
         // triggerCloudEffect()
 

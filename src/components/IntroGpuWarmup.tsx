@@ -14,7 +14,7 @@ type WarmupProps = {
   onPreparedForReveal?: () => void;
 };
 
-/** 모델이 마운트되면 GPU 준비를 예약하고 취소 시 남은 작업을 정리한다. */
+/** 모델이 마운트되면 GPU 준비를 예약하고, 등장 대기 장면의 뼈대도 준비한다. */
 function PrepareModels({
   sceneId,
   modelRefs,
@@ -33,7 +33,7 @@ function PrepareModels({
     const stop = () => controller.abort();
     introSignal?.addEventListener("abort", stop, { once: true });
 
-    /** 준비할 모델 묶음의 Ref가 연결되면 현재 게임 카메라로 작업을 예약한다. */
+    /** 준비할 모델 묶음의 Ref가 연결되면 장면의 등장 조건에 맞춰 작업을 예약한다. */
     const prepare = async (refs: WarmupProps["modelRefs"]) => {
       let models: Object3D[];
       do {
@@ -43,7 +43,7 @@ function PrepareModels({
       } while (models.length !== refs.length);
 
       const { gl, scene, camera } = get();
-      await queueModelWarmup(gl, scene, camera, models, signal);
+      await queueModelWarmup(gl, scene, camera, models, signal, { prepareSkinning: Boolean(onPreparedForReveal) });
     };
 
     const batches = onPreparedForReveal ? modelRefs.map((ref) => [ref]) : [modelRefs];

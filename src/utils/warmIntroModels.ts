@@ -1,5 +1,6 @@
 import {
   Mesh,
+  SkinnedMesh,
   Texture,
   WebGLRenderTarget,
   type Camera,
@@ -30,13 +31,14 @@ export function waitForWarmupFrame(signal: AbortSignal) {
   });
 }
 
-/** 게임 카메라의 셰이더와 텍스처를 준비하고 취소 후에는 새 GPU 명령을 넣지 않는다. */
+/** 게임 카메라의 셰이더와 텍스처를 준비하고, 필요하면 캐릭터의 첫 뼈대 업로드도 앞당긴다. */
 async function warmModel(
   gl: WebGLRenderer,
   scene: Scene,
   camera: Camera,
   model: Object3D,
   signal: AbortSignal,
+  prepareSkinning: boolean,
 ) {
   await waitForWarmupFrame(signal);
   signal.throwIfAborted();
@@ -46,6 +48,11 @@ async function warmModel(
   const textures = new Set<Texture>();
   model.traverse((object) => {
     if (!(object instanceof Mesh)) return;
+    if (prepareSkinning && object instanceof SkinnedMesh) {
+      const { skeleton } = object;
+      const boneTexture = skeleton.boneTexture ?? skeleton.computeBoneTexture().boneTexture;
+      if (boneTexture) textures.add(boneTexture);
+    }
     const materials = Array.isArray(object.material)
       ? object.material
       : [object.material];
@@ -70,10 +77,11 @@ export function queueModelWarmup(
   camera: Camera,
   models: readonly Object3D[],
   signal: AbortSignal,
+  { prepareSkinning = false }: { prepareSkinning?: boolean } = {},
 ) {
   const task = (jobs.get(gl) ?? Promise.resolve()).then(async () => {
     for (const model of models) {
-      await warmModel(gl, scene, camera, model, signal);
+      await warmModel(gl, scene, camera, model, signal, prepareSkinning);
     }
   });
 

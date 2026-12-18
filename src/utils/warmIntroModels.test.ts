@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Camera, Object3D, Scene, WebGLRenderTarget, type WebGLRenderer } from "three";
+import { Bone, Camera, Object3D, Scene, Skeleton, SkinnedMesh, WebGLRenderTarget, type WebGLRenderer } from "three";
 import { queueModelWarmup, waitForWarmupFrame, warmTransmissionShaders } from "./warmIntroModels";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -41,6 +41,30 @@ describe("waitForWarmupFrame", () => {
 });
 
 describe("queueModelWarmup", () => {
+  it("uploads the shared bone texture before drawing a prepared character", async () => {
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) =>
+      setTimeout(() => callback(0), 0),
+    );
+    vi.stubGlobal("cancelAnimationFrame", clearTimeout);
+
+    const skeleton = new Skeleton([new Bone()]);
+    const first = new SkinnedMesh();
+    const second = new SkinnedMesh();
+    first.skeleton = skeleton;
+    second.skeleton = skeleton;
+    const model = new Object3D().add(first, second);
+    const initTexture = vi.fn();
+    const renderer = { compile: vi.fn(), initTexture } as unknown as WebGLRenderer;
+
+    await queueModelWarmup(renderer, new Scene(), new Camera(), [model], new AbortController().signal, {
+      prepareSkinning: true,
+    });
+
+    expect(skeleton.boneTexture).not.toBeNull();
+    expect(initTexture).toHaveBeenCalledExactlyOnceWith(skeleton.boneTexture);
+    skeleton.dispose();
+  });
+
   it("cancels pending GPU preparation and lets later work use the renderer", async () => {
     vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) =>
       setTimeout(() => callback(0), 0),
