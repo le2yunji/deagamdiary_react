@@ -89,7 +89,7 @@ export function queueModelWarmup(
   return task;
 }
 
-/** 유리 뒤 배경에 쓰는 별도 셰이더를 준비하고 화면 출력 대상은 같은 프레임에 복원한다. */
+/** 유리 뒤 배경의 셰이더 컴파일을 요청하고, 완료 대기 없이 화면 출력 대상을 복원한다. */
 export async function warmTransmissionShaders(
   gl: WebGLRenderer,
   scene: Scene,
@@ -104,14 +104,11 @@ export async function warmTransmissionShaders(
   const previousMipmapLevel = gl.getActiveMipmapLevel();
   const target = new WebGLRenderTarget(1, 1);
 
-  let compilation: Promise<Object3D>;
   try {
     gl.setRenderTarget(target);
-    compilation = gl.compileAsync(scene, camera);
+    gl.compile(scene, camera);
   } finally {
     gl.setRenderTarget(previousTarget, previousCubeFace, previousMipmapLevel);
     target.dispose();
   }
-
-  await compilation;
 }

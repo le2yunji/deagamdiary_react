@@ -93,7 +93,7 @@ describe("queueModelWarmup", () => {
 });
 
 describe("warmTransmissionShaders", () => {
-  it("restores the gameplay render target before waiting for shader compilation", async () => {
+  it("restores the gameplay target and finishes even if async shader compilation would never resolve", async () => {
     let onFrame: FrameRequestCallback = () => {};
     vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
       onFrame = callback;
@@ -104,17 +104,15 @@ describe("warmTransmissionShaders", () => {
     const scene = new Scene();
     const camera = new Camera();
     const gameplayTarget = new WebGLRenderTarget();
-    let finishCompilation: (result: Object3D) => void = () => {};
-    const compilation = new Promise<Object3D>((resolve) => {
-      finishCompilation = resolve;
-    });
     const setRenderTarget = vi.fn();
-    const compileAsync = vi.fn(() => compilation);
+    const compile = vi.fn();
+    const compileAsync = vi.fn(() => new Promise<Object3D>(() => {}));
     const renderer = {
       getRenderTarget: () => gameplayTarget,
       getActiveCubeFace: () => 1,
       getActiveMipmapLevel: () => 2,
       setRenderTarget,
+      compile,
       compileAsync,
     } as unknown as WebGLRenderer;
 
@@ -122,11 +120,11 @@ describe("warmTransmissionShaders", () => {
     onFrame(16);
     await Promise.resolve();
 
-    expect(compileAsync).toHaveBeenCalledExactlyOnceWith(scene, camera);
+    expect(compile).toHaveBeenCalledExactlyOnceWith(scene, camera);
+    expect(compileAsync).not.toHaveBeenCalled();
     expect(setRenderTarget).toHaveBeenNthCalledWith(1, expect.any(WebGLRenderTarget));
     expect(setRenderTarget).toHaveBeenNthCalledWith(2, gameplayTarget, 1, 2);
     expect(setRenderTarget.mock.calls[0][0]).not.toBe(gameplayTarget);
-    finishCompilation(scene);
     await warming;
   });
 });
