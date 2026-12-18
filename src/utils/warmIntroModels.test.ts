@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Camera, Object3D, Scene, type WebGLRenderer } from "three";
-import { queueModelWarmup, waitForWarmupFrame } from "./warmIntroModels";
+import { Bone, Camera, Object3D, Scene, Skeleton, SkinnedMesh, WebGLRenderTarget, type WebGLRenderer } from "three";
+import { queueModelWarmup, waitForWarmupFrame, warmTransmissionShaders } from "./warmIntroModels";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -41,6 +41,30 @@ describe("waitForWarmupFrame", () => {
 });
 
 describe("queueModelWarmup", () => {
+  it("uploads the shared bone texture before drawing a prepared character", async () => {
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) =>
+      setTimeout(() => callback(0), 0),
+    );
+    vi.stubGlobal("cancelAnimationFrame", clearTimeout);
+
+    const skeleton = new Skeleton([new Bone()]);
+    const first = new SkinnedMesh();
+    const second = new SkinnedMesh();
+    first.skeleton = skeleton;
+    second.skeleton = skeleton;
+    const model = new Object3D().add(first, second);
+    const initTexture = vi.fn();
+    const renderer = { compile: vi.fn(), initTexture } as unknown as WebGLRenderer;
+
+    await queueModelWarmup(renderer, new Scene(), new Camera(), [model], new AbortController().signal, {
+      prepareSkinning: true,
+    });
+
+    expect(skeleton.boneTexture).not.toBeNull();
+    expect(initTexture).toHaveBeenCalledExactlyOnceWith(skeleton.boneTexture);
+    skeleton.dispose();
+  });
+
   it("cancels pending GPU preparation and lets later work use the renderer", async () => {
     vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) =>
       setTimeout(() => callback(0), 0),
@@ -65,5 +89,42 @@ describe("queueModelWarmup", () => {
     expect(queuedResult).toMatchObject({ status: "rejected", reason: { name: "AbortError" } });
     expect(followingResult).toEqual({ status: "fulfilled", value: undefined });
     expect(compile.mock.calls).toEqual([[first, camera, scene], [next, camera, scene]]);
+  });
+});
+
+describe("warmTransmissionShaders", () => {
+  it("restores the gameplay target and finishes even if async shader compilation would never resolve", async () => {
+    let onFrame: FrameRequestCallback = () => {};
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
+      onFrame = callback;
+      return 42;
+    });
+    vi.stubGlobal("cancelAnimationFrame", vi.fn());
+
+    const scene = new Scene();
+    const camera = new Camera();
+    const gameplayTarget = new WebGLRenderTarget();
+    const setRenderTarget = vi.fn();
+    const compile = vi.fn();
+    const compileAsync = vi.fn(() => new Promise<Object3D>(() => {}));
+    const renderer = {
+      getRenderTarget: () => gameplayTarget,
+      getActiveCubeFace: () => 1,
+      getActiveMipmapLevel: () => 2,
+      setRenderTarget,
+      compile,
+      compileAsync,
+    } as unknown as WebGLRenderer;
+
+    const warming = warmTransmissionShaders(renderer, scene, camera, new AbortController().signal);
+    onFrame(16);
+    await Promise.resolve();
+
+    expect(compile).toHaveBeenCalledExactlyOnceWith(scene, camera);
+    expect(compileAsync).not.toHaveBeenCalled();
+    expect(setRenderTarget).toHaveBeenNthCalledWith(1, expect.any(WebGLRenderTarget));
+    expect(setRenderTarget).toHaveBeenNthCalledWith(2, gameplayTarget, 1, 2);
+    expect(setRenderTarget.mock.calls[0][0]).not.toBe(gameplayTarget);
+    await warming;
   });
 });
