@@ -1,4 +1,4 @@
-import { Suspense, useContext, useRef, useState, useEffect, useMemo } from "react";
+import { Suspense, useCallback, useContext, useRef, useState, useEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import * as THREE from "three";
@@ -32,7 +32,7 @@ const BAKERY_SORRY_AUDIO_URL = getAssetUrl(
 );
 const GOGUMI_AUDIO_URL = getAssetUrl("/assets/audio/gogumi.mp3");
 
-/** 준비가 끝난 빵집 장면에서만 이동을 잠그고 카메라·애니메이션·오디오를 시작한다. */
+/** 빵집 모델을 미리 준비하고, 연출이 시작될 때 표시와 이동·카메라·오디오 전환을 함께 처리한다. */
 export default function BakeryScene({
   onBackgroundMusicChange,
   guideCompleted,
@@ -70,7 +70,14 @@ export default function BakeryScene({
   const bakerySpotRef = useRef<THREE.Mesh>(null);
 
   const triggered = useRef(false);
+  const preparationFinished = useRef(false);
+  const [hasBakeryStarted, setHasBakeryStarted] = useState(false);
   const [showCloudEffect, setShowCloudEffect] = useState(false);
+
+  /** 숨긴 모델의 GPU 준비가 끝나면 다음 프레임에서 장면 진입을 허용한다. */
+  const handleModelsPrepared = useCallback(() => {
+    preparationFinished.current = true;
+  }, []);
 
   const BakerySpotMeshPosition = new Vector3(31, 0.005, -38);
   const bakeryTexture = useSpotTexture(BAKERY_TRIGGER_URL);
@@ -202,7 +209,7 @@ export default function BakeryScene({
         const bamGogumaAnim = bamGogumaActions.current?.Scene;
 
         if (
-          !bakery || !bakeryGamza || !bamGoguma ||
+          !preparationFinished.current || !bakery || !bakeryGamza || !bamGoguma ||
           !bakeryAnim || !bakeryGamzaAnim || !bamGogumaAnim
         ) {
           setPromptVisible(true);
@@ -212,6 +219,7 @@ export default function BakeryScene({
         setPromptVisible(false);
 
         triggered.current = true;
+        setHasBakeryStarted(true);
         disappearPlayer(playerRef);
         setDisableMovement(true);
 
@@ -328,6 +336,7 @@ export default function BakeryScene({
       <IntroGpuWarmup
         sceneId="bakery"
         modelRefs={introModelRefs}
+        onPreparedForReveal={handleModelsPrepared}
         priorityChildren={
           <Suspense fallback={null}>
             <BakeryGamza
@@ -335,6 +344,7 @@ export default function BakeryScene({
               position={[30, 0, -38]}
               rotation={[0, THREE.MathUtils.degToRad(45), 0]}
               scale={[0, 0, 0]}
+              visible={hasBakeryStarted}
               onLoaded={({ actions, mixer }) => {
                 bakeryGamzaActions.current = actions;
                 bakeryGamzaMixer.current = mixer;
@@ -350,6 +360,7 @@ export default function BakeryScene({
             position={[30, 0, -38]}
             rotation={[0, THREE.MathUtils.degToRad(45), 0]}
             scale={[0, 0, 0]}
+            visible={hasBakeryStarted}
             onLoaded={({ actions, mixer }: AnimatedSceneModel) => {
               bakeryActions.current = actions;
               bakeryMixer.current = mixer;
@@ -362,6 +373,7 @@ export default function BakeryScene({
             position={[30.3, 0, -35.5]}
             rotation={[0, THREE.MathUtils.degToRad(30), 0]}
             scale={[0, 0, 0]}
+            visible={hasBakeryStarted}
             onLoaded={({ actions, mixer }) => {
               bamGogumaActions.current = actions;
               bamGogumaMixer.current = mixer;

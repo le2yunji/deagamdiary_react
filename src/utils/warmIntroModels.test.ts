@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Camera, Object3D, Scene, type WebGLRenderer } from "three";
-import { queueModelWarmup, waitForWarmupFrame } from "./warmIntroModels";
+import { Camera, Object3D, Scene, WebGLRenderTarget, type WebGLRenderer } from "three";
+import { queueModelWarmup, waitForWarmupFrame, warmTransmissionShaders } from "./warmIntroModels";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -65,5 +65,44 @@ describe("queueModelWarmup", () => {
     expect(queuedResult).toMatchObject({ status: "rejected", reason: { name: "AbortError" } });
     expect(followingResult).toEqual({ status: "fulfilled", value: undefined });
     expect(compile.mock.calls).toEqual([[first, camera, scene], [next, camera, scene]]);
+  });
+});
+
+describe("warmTransmissionShaders", () => {
+  it("restores the gameplay render target before waiting for shader compilation", async () => {
+    let onFrame: FrameRequestCallback = () => {};
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
+      onFrame = callback;
+      return 42;
+    });
+    vi.stubGlobal("cancelAnimationFrame", vi.fn());
+
+    const scene = new Scene();
+    const camera = new Camera();
+    const gameplayTarget = new WebGLRenderTarget();
+    let finishCompilation: (result: Object3D) => void = () => {};
+    const compilation = new Promise<Object3D>((resolve) => {
+      finishCompilation = resolve;
+    });
+    const setRenderTarget = vi.fn();
+    const compileAsync = vi.fn(() => compilation);
+    const renderer = {
+      getRenderTarget: () => gameplayTarget,
+      getActiveCubeFace: () => 1,
+      getActiveMipmapLevel: () => 2,
+      setRenderTarget,
+      compileAsync,
+    } as unknown as WebGLRenderer;
+
+    const warming = warmTransmissionShaders(renderer, scene, camera, new AbortController().signal);
+    onFrame(16);
+    await Promise.resolve();
+
+    expect(compileAsync).toHaveBeenCalledExactlyOnceWith(scene, camera);
+    expect(setRenderTarget).toHaveBeenNthCalledWith(1, expect.any(WebGLRenderTarget));
+    expect(setRenderTarget).toHaveBeenNthCalledWith(2, gameplayTarget, 1, 2);
+    expect(setRenderTarget.mock.calls[0][0]).not.toBe(gameplayTarget);
+    finishCompilation(scene);
+    await warming;
   });
 });

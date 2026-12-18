@@ -1,6 +1,7 @@
 import {
   Mesh,
   Texture,
+  WebGLRenderTarget,
   type Camera,
   type Object3D,
   type Scene,
@@ -78,4 +79,31 @@ export function queueModelWarmup(
 
   jobs.set(gl, task.catch(() => {}));
   return task;
+}
+
+/** 유리 뒤 배경에 쓰는 별도 셰이더를 준비하고 화면 출력 대상은 같은 프레임에 복원한다. */
+export async function warmTransmissionShaders(
+  gl: WebGLRenderer,
+  scene: Scene,
+  camera: Camera,
+  signal: AbortSignal,
+) {
+  await waitForWarmupFrame(signal);
+  signal.throwIfAborted();
+
+  const previousTarget = gl.getRenderTarget();
+  const previousCubeFace = gl.getActiveCubeFace();
+  const previousMipmapLevel = gl.getActiveMipmapLevel();
+  const target = new WebGLRenderTarget(1, 1);
+
+  let compilation: Promise<Object3D>;
+  try {
+    gl.setRenderTarget(target);
+    compilation = gl.compileAsync(scene, camera);
+  } finally {
+    gl.setRenderTarget(previousTarget, previousCubeFace, previousMipmapLevel);
+    target.dispose();
+  }
+
+  await compilation;
 }
