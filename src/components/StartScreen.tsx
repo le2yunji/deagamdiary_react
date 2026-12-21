@@ -14,7 +14,7 @@ type StartScreenProps = {
 
 type StartPhase = "waiting" | "playing" | "ready";
 
-/** 영상 프레임을 기다리는 동안 포스터를 보여 주고, 3D 준비에 맞춰 입장 버튼을 표시한다. */
+/** 시작 버튼 뒤에 영상의 첫 화면을 보여 주고, 3D 준비에 맞춰 입장 버튼을 표시한다. */
 export default function StartScreen({
   sceneReady,
   onIntroStart,
@@ -121,7 +121,7 @@ export default function StartScreen({
           <source src={START_MP4_URL} type="video/mp4" />
         </video>
 
-        {phase !== "waiting" && !hasVideoFrame && (
+        {!hasVideoFrame && (
           <img id="start-video-poster" src={START_POSTER_URL} alt="" decoding="async" />
         )}
 
