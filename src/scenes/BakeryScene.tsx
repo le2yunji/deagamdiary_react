@@ -338,35 +338,37 @@ export default function BakeryScene({
         modelRefs={introModelRefs}
         onPreparedForReveal={handleModelsPrepared}
         priorityChildren={
-          <Suspense fallback={null}>
-            <BakeryGamza
-              ref={bakeryGamzaRef}
-              position={[30, 0, -38]}
-              rotation={[0, THREE.MathUtils.degToRad(45), 0]}
-              scale={[0, 0, 0]}
-              visible={hasBakeryStarted}
-              onLoaded={({ actions, mixer }) => {
-                bakeryGamzaActions.current = actions;
-                bakeryGamzaMixer.current = mixer;
-                onPriorityModelReady("bakeryGamza");
-              }}
-            />
-          </Suspense>
+          <>
+            <Suspense fallback={null}>
+              <BakeryGamza
+                ref={bakeryGamzaRef}
+                position={[30, 0, -38]}
+                rotation={[0, THREE.MathUtils.degToRad(45), 0]}
+                scale={[0, 0, 0]}
+                visible={hasBakeryStarted}
+                onLoaded={({ actions, mixer }) => {
+                  bakeryGamzaActions.current = actions;
+                  bakeryGamzaMixer.current = mixer;
+                  onPriorityModelReady("bakeryGamza");
+                }}
+              />
+            </Suspense>
+            <Suspense fallback={null}>
+              <Bakery
+                ref={bakeryRef}
+                position={[30, 0, -38]}
+                rotation={[0, THREE.MathUtils.degToRad(45), 0]}
+                scale={[0, 0, 0]}
+                visible={hasBakeryStarted}
+                onLoaded={({ actions, mixer }: AnimatedSceneModel) => {
+                  bakeryActions.current = actions;
+                  bakeryMixer.current = mixer;
+                }}
+              />
+            </Suspense>
+          </>
         }
       >
-        <Suspense fallback={null}>
-          <Bakery
-            ref={bakeryRef}
-            position={[30, 0, -38]}
-            rotation={[0, THREE.MathUtils.degToRad(45), 0]}
-            scale={[0, 0, 0]}
-            visible={hasBakeryStarted}
-            onLoaded={({ actions, mixer }: AnimatedSceneModel) => {
-              bakeryActions.current = actions;
-              bakeryMixer.current = mixer;
-            }}
-          />
-        </Suspense>
         <Suspense fallback={null}>
           <BamGoguma
             ref={bamGogumaRef}

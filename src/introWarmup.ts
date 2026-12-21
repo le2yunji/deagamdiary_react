@@ -1,4 +1,7 @@
 import { createContext } from "react";
+import { getAssetUrl } from "./utils/assetUrl";
+
+export const BAKERY_BACKGROUND_MODEL_URL = getAssetUrl("/assets/models/Bakery-textures-1024.glb");
 
 export type IntroWarmupScene = "bakery" | "classroom" | "cafe";
 export type IntroPriorityModel = "bakeryGamza" | "cafe";
