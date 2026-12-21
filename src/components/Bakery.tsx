@@ -8,14 +8,12 @@ import { useGLTF, useAnimations } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
 import type { SceneModelProps } from "../sceneModels";
-import { getAssetUrl } from "../utils/assetUrl";
-
-const BAKERY_MODEL_URL = getAssetUrl("/assets/models/Bakery-textures-1024.glb");
+import { BAKERY_BACKGROUND_MODEL_URL } from "../introWarmup";
 
 /** 빵집 배경이 화면에 추가될 때 모델을 불러와 장면에 필요한 애니메이션을 제공한다. */
 export function Bakery({ ref, onLoaded, ...props }: SceneModelProps) {
   const group = useRef<THREE.Group>(null);
-  const { scene, animations } = useGLTF(BAKERY_MODEL_URL);
+  const { scene, animations } = useGLTF(BAKERY_BACKGROUND_MODEL_URL);
   const cloned = useMemo(() => SkeletonUtils.clone(scene), [scene]);
   const { actions, mixer } = useAnimations(animations, group);
 

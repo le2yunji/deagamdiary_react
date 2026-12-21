@@ -7,9 +7,10 @@ import {
   useRef,
   useState,
 } from "react";
+import { preload } from "react-dom";
 import * as THREE from "three";
 import type { PlayerHandle } from "./components/PlayerController";
-import { IntroWarmupContext, type IntroPriorityModel } from "./introWarmup";
+import { BAKERY_BACKGROUND_MODEL_URL, IntroWarmupContext, type IntroPriorityModel } from "./introWarmup";
 import StartScreen from "./components/StartScreen";
 import StartGuide from "./components/StartGuide";
 import SoundControls from "./components/SoundControls";
@@ -153,6 +154,16 @@ export default function AppWithStartScreen() {
     setGuideStep("preparing");
   };
 
+  /** 영상이 재생되면 빵집 배경 파일을 미리 요청해 3D 장면의 준비 시간과 겹친다. */
+  const handleIntroPlaying = () => {
+    preload(BAKERY_BACKGROUND_MODEL_URL, {
+      as: "fetch",
+      crossOrigin: "anonymous",
+      fetchPriority: "low",
+    });
+    setIntroPlaying(true);
+  };
+
   /** 시작 화면을 닫고 감자를 첫 목적지로 이동시킨다. */
   const handleEnter = () => {
     introController?.abort();
@@ -247,7 +258,7 @@ export default function AppWithStartScreen() {
         <StartScreen
           sceneReady={sceneReady}
           onIntroStart={handleIntroStart}
-          onIntroPlaying={() => setIntroPlaying(true)}
+          onIntroPlaying={handleIntroPlaying}
           onEnter={handleEnter}
         />
       )}
