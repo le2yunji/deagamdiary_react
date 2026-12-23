@@ -135,11 +135,25 @@
       "sourcePath": "public/assets/images/BakeryPoster.png",
       "objectKey": "assets/images/BakeryPoster.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/BakeryPoster.webp",
+      "objectKey": "assets/images/BakeryPoster.webp",
+      "kind": "image",
       "status": "required"
     },
     {
       "sourcePath": "public/assets/images/DokseoPoster.png",
       "objectKey": "assets/images/DokseoPoster.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/DokseoPoster.webp",
+      "objectKey": "assets/images/DokseoPoster.webp",
       "kind": "image",
       "status": "required"
     },
@@ -147,17 +161,38 @@
       "sourcePath": "public/assets/images/GamzaPoster.png",
       "objectKey": "assets/images/GamzaPoster.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/GamzaPoster.webp",
+      "objectKey": "assets/images/GamzaPoster.webp",
+      "kind": "image",
       "status": "required"
     },
     {
       "sourcePath": "public/assets/images/KidsPoster.png",
       "objectKey": "assets/images/KidsPoster.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/KidsPoster.webp",
+      "objectKey": "assets/images/KidsPoster.webp",
+      "kind": "image",
       "status": "required"
     },
     {
       "sourcePath": "public/assets/images/SushiPoster.png",
       "objectKey": "assets/images/SushiPoster.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/SushiPoster.webp",
+      "objectKey": "assets/images/SushiPoster.webp",
       "kind": "image",
       "status": "required"
     },
@@ -465,11 +500,25 @@
       "sourcePath": "src/assets/images/start_button.png",
       "objectKey": "assets/images/start_button.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/start_button.webp",
+      "objectKey": "assets/images/start_button.webp",
+      "kind": "image",
       "status": "required"
     },
     {
       "sourcePath": "src/assets/images/start_button_hover.png",
       "objectKey": "assets/images/start_button_hover.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/start_button_hover.webp",
+      "objectKey": "assets/images/start_button_hover.webp",
       "kind": "image",
       "status": "required"
     },
