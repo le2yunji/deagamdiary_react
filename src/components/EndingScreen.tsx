@@ -12,7 +12,7 @@ type EndingScreenProps = {
   onPlay: () => void;
 };
 
-/** 엔딩 신호를 받은 뒤 영상을 준비하고 단계별 암전과 후일담을 표시한다. */
+/** 엔딩 신호를 받은 뒤 영상과 후일담 이미지를 준비하고 단계에 맞춰 표시한다. */
 export default function EndingScreen({ phase, muted, onPlay }: EndingScreenProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const shouldLoad = phase !== "idle";
@@ -71,7 +71,7 @@ export default function EndingScreen({ phase, muted, onPlay }: EndingScreenProps
         className="after-game scroll-hidden"
         style={{ display: showAfterGame ? "block" : "none" }}
       >
-        <img src={AFTER_GAME_IMAGE_URL} alt="비하인드 미니 웹" />
+        {shouldLoad && <img src={AFTER_GAME_IMAGE_URL} alt="비하인드 미니 웹" />}
       </div>
     </>
   );
