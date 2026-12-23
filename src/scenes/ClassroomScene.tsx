@@ -41,7 +41,7 @@ const talkPaths = [
   getAssetUrl("/assets/images/talk3.webp"),
   getAssetUrl("/assets/images/talk4.webp"),
 ];
-const CLASS_TRIGGER_URL = getAssetUrl("/assets/images/classTrigger.png");
+const CLASS_TRIGGER_URL = getAssetUrl("/assets/images/classTrigger.webp");
 const CLASS_ZZAL_URL = getAssetUrl("/assets/images/class_zzal.png");
 const CLASS_ZZAL_SECOND_URL = getAssetUrl("/assets/images/class_zzal2.png");
 const PPT_CLICK_URL = getAssetUrl("/assets/images/ppt_click.png");

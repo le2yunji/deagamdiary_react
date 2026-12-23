@@ -200,6 +200,13 @@
       "sourcePath": "public/assets/images/albaTrigger.png",
       "objectKey": "assets/images/albaTrigger.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/albaTrigger.webp",
+      "objectKey": "assets/images/albaTrigger.webp",
+      "kind": "image",
       "status": "required"
     },
     {
@@ -236,6 +243,13 @@
       "sourcePath": "public/assets/images/cafeTrigger.png",
       "objectKey": "assets/images/cafeTrigger.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/cafeTrigger.webp",
+      "objectKey": "assets/images/cafeTrigger.webp",
+      "kind": "image",
       "status": "required"
     },
     {
@@ -253,6 +267,13 @@
     {
       "sourcePath": "public/assets/images/classTrigger.png",
       "objectKey": "assets/images/classTrigger.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/classTrigger.webp",
+      "objectKey": "assets/images/classTrigger.webp",
       "kind": "image",
       "status": "required"
     },
@@ -326,6 +347,13 @@
       "sourcePath": "public/assets/images/gptTrigger.png",
       "objectKey": "assets/images/gptTrigger.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/gptTrigger.webp",
+      "objectKey": "assets/images/gptTrigger.webp",
+      "kind": "image",
       "status": "required"
     },
     {
@@ -368,6 +396,13 @@
       "sourcePath": "public/assets/images/houseTrigger.png",
       "objectKey": "assets/images/houseTrigger.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/houseTrigger.webp",
+      "objectKey": "assets/images/houseTrigger.webp",
+      "kind": "image",
       "status": "required"
     },
     {
@@ -379,6 +414,13 @@
     {
       "sourcePath": "public/assets/images/mailTrigger.png",
       "objectKey": "assets/images/mailTrigger.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/mailTrigger.webp",
+      "objectKey": "assets/images/mailTrigger.webp",
       "kind": "image",
       "status": "required"
     },
@@ -398,6 +440,13 @@
       "sourcePath": "public/assets/images/metroTrigger.png",
       "objectKey": "assets/images/metroTrigger.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/metroTrigger.webp",
+      "objectKey": "assets/images/metroTrigger.webp",
+      "kind": "image",
       "status": "required"
     },
     {
@@ -409,6 +458,13 @@
     {
       "sourcePath": "public/assets/images/noMoneyTrigger.png",
       "objectKey": "assets/images/noMoneyTrigger.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/noMoneyTrigger.webp",
+      "objectKey": "assets/images/noMoneyTrigger.webp",
       "kind": "image",
       "status": "required"
     },

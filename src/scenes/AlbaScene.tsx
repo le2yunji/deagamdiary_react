@@ -23,7 +23,7 @@ import {
 import type { AnimatedSceneModel } from "../sceneModels";
 import type { AlbaPosterName } from "../albaPosters";
 
-const ALBA_TRIGGER_URL = getAssetUrl("/assets/images/albaTrigger.png");
+const ALBA_TRIGGER_URL = getAssetUrl("/assets/images/albaTrigger.webp");
 const TULIP_URL = getAssetUrl("/assets/images/tulip.webp");
 const TREE_URL = getAssetUrl("/assets/images/tree.webp");
 const FILE_IMAGE_URL = getAssetUrl("/assets/images/file.webp");

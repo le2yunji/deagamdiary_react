@@ -23,7 +23,7 @@ import {
 } from "../sceneControls";
 import type { AnimatedSceneModel } from "../sceneModels";
 
-const MAIL_TRIGGER_URL = getAssetUrl("/assets/images/mailTrigger.png");
+const MAIL_TRIGGER_URL = getAssetUrl("/assets/images/mailTrigger.webp");
 const MAIL_ZZAL_URL = getAssetUrl("/assets/images/mail_zzal.png");
 const FIRECRACKER_URL = getAssetUrl("/assets/images/firecracker.gif");
 const MAIL_AUDIO_URL = getAssetUrl("/assets/audio/mail.mp3");

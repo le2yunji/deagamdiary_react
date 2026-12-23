@@ -19,7 +19,7 @@ import {
 } from "../sceneControls";
 import type { AnimatedSceneModel } from "../sceneModels";
 
-const HOUSE_TRIGGER_URL = getAssetUrl("/assets/images/houseTrigger.png");
+const HOUSE_TRIGGER_URL = getAssetUrl("/assets/images/houseTrigger.webp");
 const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");
 const ESCALATOR_LOAD_DISTANCE = 50;
 const ESCALATOR_TRIGGER_DISTANCE = 3.5;

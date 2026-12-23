@@ -22,7 +22,7 @@ import {
 } from "../sceneControls";
 import type { AnimatedSceneModel } from "../sceneModels";
 
-const NOMONEY_TRIGGER_URL = getAssetUrl('/assets/images/noMoneyTrigger.png');
+const NOMONEY_TRIGGER_URL = getAssetUrl('/assets/images/noMoneyTrigger.webp');
 const NOMONEY_ZZAL_URL = getAssetUrl('/assets/images/nomoney_zzal.png');
 const NOMONEY_TEXT_URL = getAssetUrl('/assets/images/nomoney.webp');
 const NOMONEY_TALK_URL = getAssetUrl('/assets/images/nomoney_talk.webp');

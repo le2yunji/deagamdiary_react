@@ -4,9 +4,9 @@
   "sourceRoot": "<R2_ASSET_SOURCE_ROOT>",
   "summary": {
     "requiredFiles": 108,
-    "requiredBytes": 123202286,
-    "trackedRequiredFiles": 56,
-    "excludedEntries": 25
+    "requiredBytes": 122637182,
+    "trackedRequiredFiles": 64,
+    "excludedEntries": 33
   },
   "verification": {
     "scope": "2026-11-23 R2 이전 기준",
@@ -339,10 +339,21 @@
       "sourcePath": "public/assets/images/albaTrigger.png",
       "objectKey": "assets/images/albaTrigger.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 308281,
       "sha256": "642d1d268b7071cf01a180862ef71aadca7c504b8a2b9acd6851efd1e642e515",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/albaTrigger.webp",
+      "objectKey": "assets/images/albaTrigger.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 269292,
+      "sha256": "15d544631ce77fa7504e179445a0c9634f59923029e921d8e85948652e40e67f",
+      "gitTracked": true,
       "references": ["src/scenes/AlbaScene.tsx"]
     },
     {
@@ -399,10 +410,21 @@
       "sourcePath": "public/assets/images/cafeTrigger.png",
       "objectKey": "assets/images/cafeTrigger.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 351985,
       "sha256": "d5f2de1e25a0c5616a2078fc4034a02e075bfdf97ee062a99da1f75464f46ca2",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/cafeTrigger.webp",
+      "objectKey": "assets/images/cafeTrigger.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 265370,
+      "sha256": "7cc5d332434860ab462e2367294b8d9a4b58eb9163f1516d4a0a7e7efef98dbd",
+      "gitTracked": true,
       "references": ["src/scenes/CafeScene.tsx"]
     },
     {
@@ -429,10 +451,21 @@
       "sourcePath": "public/assets/images/classTrigger.png",
       "objectKey": "assets/images/classTrigger.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 385030,
       "sha256": "aaa53a3e8ff08ff311c0f7589d13bd86f3680e3fc89a41c2bff6b6676d71a110",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/classTrigger.webp",
+      "objectKey": "assets/images/classTrigger.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 285924,
+      "sha256": "bf351cfdc91e90e38c8c96b0b6714f086d8c6939ac0b9b585b2b9f025cccd423",
+      "gitTracked": true,
       "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
@@ -549,10 +582,21 @@
       "sourcePath": "public/assets/images/gptTrigger.png",
       "objectKey": "assets/images/gptTrigger.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 406197,
       "sha256": "c16f5ca5248c4d2bf56d846ce7b9d5a137b6c611bf0fecb97dd62a5457384c0f",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/gptTrigger.webp",
+      "objectKey": "assets/images/gptTrigger.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 361870,
+      "sha256": "00ac6f91acd5fd14911c71ba3023c13df8c8371d95e802246037c197537152d3",
+      "gitTracked": true,
       "references": ["src/scenes/ChatGPTScene.tsx"]
     },
     {
@@ -619,10 +663,21 @@
       "sourcePath": "public/assets/images/houseTrigger.png",
       "objectKey": "assets/images/houseTrigger.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 357141,
       "sha256": "6486ac2532f3bceb2d6bc007e201a2bebeba3392ad12ba93efa7466d5c0cd18d",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/houseTrigger.webp",
+      "objectKey": "assets/images/houseTrigger.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 268694,
+      "sha256": "9b08e9a5c11056cbe4b1955d592a8029d5f5e2d1d91dfb841cb9882a5a1e439e",
+      "gitTracked": true,
       "references": ["src/scenes/EscalatorScene.tsx"]
     },
     {
@@ -639,10 +694,21 @@
       "sourcePath": "public/assets/images/mailTrigger.png",
       "objectKey": "assets/images/mailTrigger.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 350773,
       "sha256": "949a72479de40afae56da4b864ceb1d4382d72cb93ecbbd0c045238c71501454",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/mailTrigger.webp",
+      "objectKey": "assets/images/mailTrigger.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 304900,
+      "sha256": "c822beab8935f7596afaaadc5961aac348751407b61502dbc4ae6dde94511b4d",
+      "gitTracked": true,
       "references": ["src/scenes/MailScene.tsx"]
     },
     {
@@ -669,10 +735,21 @@
       "sourcePath": "public/assets/images/metroTrigger.png",
       "objectKey": "assets/images/metroTrigger.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 369894,
       "sha256": "5b4f29265f1bd7e57d89796b80730380bebeaa618415ccedadcf36f44a608cca",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/metroTrigger.webp",
+      "objectKey": "assets/images/metroTrigger.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 289868,
+      "sha256": "973fcfd1d171842a45540066b6400f53045086ef46eb2815167c8fbac6944b79",
+      "gitTracked": true,
       "references": ["src/scenes/MetroScene.tsx"]
     },
     {
@@ -689,10 +766,21 @@
       "sourcePath": "public/assets/images/noMoneyTrigger.png",
       "objectKey": "assets/images/noMoneyTrigger.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 383415,
       "sha256": "b08b468c336f7daabe8eafd09167bc9b80dbbc6f7c6eded56cbfd2d725587286",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/noMoneyTrigger.webp",
+      "objectKey": "assets/images/noMoneyTrigger.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 301694,
+      "sha256": "08573c5bb549c0faa5d4a9b544dddabd90f95db9ecfa2e532500fda5b9213ca3",
+      "gitTracked": true,
       "references": ["src/scenes/NomoneyScene.tsx"]
     },
     {
