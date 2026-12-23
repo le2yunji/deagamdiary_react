@@ -3,10 +3,10 @@
   "generatedAt": "2026-11-23T15:31:04.567Z",
   "sourceRoot": "<R2_ASSET_SOURCE_ROOT>",
   "summary": {
-    "requiredFiles": 108,
-    "requiredBytes": 124503049,
-    "trackedRequiredFiles": 50,
-    "excludedEntries": 17
+    "requiredFiles": 101,
+    "requiredBytes": 123451094,
+    "trackedRequiredFiles": 48,
+    "excludedEntries": 24
   },
   "verification": {
     "scope": "2026-11-23 R2 이전 기준",
@@ -234,51 +234,56 @@
       "sourcePath": "public/assets/images/BakeryPoster.png",
       "objectKey": "assets/images/BakeryPoster.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
+      "reason": "앱에 포함된 WebP로 전환했으며 이전 배포에 쓰이는 PNG",
       "size": 216541,
       "sha256": "b69adbb82afe263097ebbbdf4d344289b4ea0550b0dc62657d6b705ebdb0338d",
       "gitTracked": false,
-      "references": ["src/albaPosters.ts"]
+      "references": []
     },
     {
       "sourcePath": "public/assets/images/DokseoPoster.png",
       "objectKey": "assets/images/DokseoPoster.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
+      "reason": "앱에 포함된 WebP로 전환했으며 이전 배포에 쓰이는 PNG",
       "size": 130557,
       "sha256": "4418f4e276f84d16bec2b173832b1dd62fe5543cb113c1b4096e02c9b3f9e302",
       "gitTracked": false,
-      "references": ["src/albaPosters.ts"]
+      "references": []
     },
     {
       "sourcePath": "public/assets/images/GamzaPoster.png",
       "objectKey": "assets/images/GamzaPoster.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
+      "reason": "앱에 포함된 WebP로 전환했으며 이전 배포에 쓰이는 PNG",
       "size": 139947,
       "sha256": "31f4214ab8afdfb94ec189e38d143add55a9aa18532a4594e56d9ab8659ab30b",
       "gitTracked": false,
-      "references": ["src/albaPosters.ts"]
+      "references": []
     },
     {
       "sourcePath": "public/assets/images/KidsPoster.png",
       "objectKey": "assets/images/KidsPoster.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
+      "reason": "앱에 포함된 WebP로 전환했으며 이전 배포에 쓰이는 PNG",
       "size": 146134,
       "sha256": "2eb09c2462fa7821468ff808a146670b6665f30646867acb45eb3ae9c45eb3fd",
       "gitTracked": false,
-      "references": ["src/albaPosters.ts"]
+      "references": []
     },
     {
       "sourcePath": "public/assets/images/SushiPoster.png",
       "objectKey": "assets/images/SushiPoster.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
+      "reason": "앱에 포함된 WebP로 전환했으며 이전 배포에 쓰이는 PNG",
       "size": 132534,
       "sha256": "75d5be27f2da68554b9a78b8cde2a33e15e5cccb3395fd175dce3525f967f6c6",
       "gitTracked": false,
-      "references": ["src/albaPosters.ts"]
+      "references": []
     },
     {
       "sourcePath": "public/assets/images/albaTrigger.png",
@@ -784,21 +789,23 @@
       "sourcePath": "src/assets/images/start_button.png",
       "objectKey": "assets/images/start_button.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
+      "reason": "앱에 포함된 WebP로 전환했으며 이전 배포에 쓰이는 PNG",
       "size": 153465,
       "sha256": "78c8039e2628457408b375075e25693eba1fc67eb06e6efa3e0130b006e5f763",
       "gitTracked": true,
-      "references": ["src/index.css"]
+      "references": []
     },
     {
       "sourcePath": "src/assets/images/start_button_hover.png",
       "objectKey": "assets/images/start_button_hover.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
+      "reason": "앱에 포함된 WebP로 전환했으며 이전 배포에 쓰이는 PNG",
       "size": 132777,
       "sha256": "79b2e3893e5ddbad10d4d083215735b5afec279c80e21466fabddec12557f592",
       "gitTracked": true,
-      "references": ["src/index.css"]
+      "references": []
     },
     {
       "sourcePath": "public/assets/images/street.svg",

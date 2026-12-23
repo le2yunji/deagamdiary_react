@@ -1,9 +1,9 @@
 import { describe, expect, test, vi } from "vitest";
+import startButtonUrl from "../images/start_button.webp";
+import startButtonHoverUrl from "../images/start_button_hover.webp";
 import { applyAssetStyleVariables } from "./assetStyles";
 
 const ASSET_STYLE_PATHS = {
-  "--start-screen-button-image": "/assets/images/start_button.png",
-  "--start-screen-button-hover-image": "/assets/images/start_button_hover.png",
   "--start-button-yellow-image": "/assets/images/yellowsun.png",
   "--start-button-red-image": "/assets/images/redsun.png",
   "--start-guide-button-one-image": "/assets/images/guide_next_btn.webp",
@@ -11,13 +11,16 @@ const ASSET_STYLE_PATHS = {
 };
 
 describe("applyAssetStyleVariables", () => {
-  test("sets every CSS background image to the shared asset base URL", () => {
+  test("keeps bundled start images local and resolves other backgrounds against the asset base URL", () => {
     const setProperty = vi.fn();
 
     applyAssetStyleVariables(
       { style: { setProperty } },
       "https://example.r2.dev/",
     );
+
+    expect(setProperty).toHaveBeenCalledWith("--start-screen-button-image", `url("${startButtonUrl}")`);
+    expect(setProperty).toHaveBeenCalledWith("--start-screen-button-hover-image", `url("${startButtonHoverUrl}")`);
 
     Object.entries(ASSET_STYLE_PATHS).forEach(([property, path]) => {
       expect(setProperty).toHaveBeenCalledWith(
