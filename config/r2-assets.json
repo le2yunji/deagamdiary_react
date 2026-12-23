@@ -440,6 +440,13 @@
       "sourcePath": "public/assets/images/oummt_web.png",
       "objectKey": "assets/images/oummt_web.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/oummt_web.webp",
+      "objectKey": "assets/images/oummt_web.webp",
+      "kind": "image",
       "status": "required"
     },
     {
@@ -781,7 +788,7 @@
       "objectKey": "assets/images/oummt_web.png",
       "kind": "image",
       "status": "excluded",
-      "reason": "실행 중에는 public 원본을 사용함"
+      "reason": "실행 코드에서 참조하지 않으며 public 원본과 내용이 다름"
     },
     {
       "sourcePath": "src/assets/video/ending.mp4",

@@ -4,9 +4,9 @@
   "sourceRoot": "<R2_ASSET_SOURCE_ROOT>",
   "summary": {
     "requiredFiles": 108,
-    "requiredBytes": 123730974,
-    "trackedRequiredFiles": 55,
-    "excludedEntries": 24
+    "requiredBytes": 123202286,
+    "trackedRequiredFiles": 56,
+    "excludedEntries": 25
   },
   "verification": {
     "scope": "2026-11-23 R2 이전 기준",
@@ -739,10 +739,21 @@
       "sourcePath": "public/assets/images/oummt_web.png",
       "objectKey": "assets/images/oummt_web.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG",
       "size": 2446540,
       "sha256": "8bd0144f0010f1047a0a4380cf3a90a3a44c385fb5a970d832c9a35b6b42e25a",
       "gitTracked": false,
+      "references": []
+    },
+    {
+      "sourcePath": "src/images/oummt_web.webp",
+      "objectKey": "assets/images/oummt_web.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 1917852,
+      "sha256": "f614e98132e90c698dcd075c16ad38a8d5d2357c1089287ca98ce54a232de115",
+      "gitTracked": true,
       "references": ["src/components/EndingScreen.tsx"]
     },
     {
@@ -1300,11 +1311,11 @@
       "objectKey": "assets/images/oummt_web.png",
       "kind": "image",
       "status": "excluded",
-      "reason": "실행 중에는 public 원본을 사용함",
+      "reason": "실행 코드에서 참조하지 않으며 public 원본과 내용이 다름",
       "size": 8626372,
       "sha256": "02bf63faea14fdf9b961437d2b32fa5b24391fc197d2411ce1a9158c84681f42",
       "gitTracked": true,
-      "references": ["src/components/EndingScreen.tsx"]
+      "references": []
     },
     {
       "sourcePath": "src/assets/video/ending.mp4",
