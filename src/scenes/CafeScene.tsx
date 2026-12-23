@@ -32,7 +32,7 @@ import {
 import type { AnimatedSceneModel } from "../sceneModels";
 
 const CAFE_TRIGGER_URL = getAssetUrl('/assets/images/cafeTrigger.webp');
-const CAFE_ZZAL_URL = getAssetUrl('/assets/images/cafe_zzal.png');
+const CAFE_ZZAL_URL = getAssetUrl('/assets/images/cafe_zzal.webp');
 const COFFEE_IMAGE_URLS = [
   getAssetUrl('/assets/images/coffee1.webp'),
   getAssetUrl('/assets/images/coffee2.webp'),

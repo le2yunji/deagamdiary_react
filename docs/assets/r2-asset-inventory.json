@@ -4,9 +4,9 @@
   "sourceRoot": "<R2_ASSET_SOURCE_ROOT>",
   "summary": {
     "requiredFiles": 108,
-    "requiredBytes": 122637182,
-    "trackedRequiredFiles": 64,
-    "excludedEntries": 33
+    "requiredBytes": 121936557,
+    "trackedRequiredFiles": 81,
+    "excludedEntries": 52
   },
   "verification": {
     "scope": "2026-11-23 R2 이전 기준",
@@ -360,10 +360,21 @@
       "sourcePath": "public/assets/images/alba_script.png",
       "objectKey": "assets/images/alba_script.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 28996,
       "sha256": "41287b2ad9cbf4506da42a275f94e1c5144b28d6299ab476d1ab99360de286b0",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/alba_script.webp",
+      "objectKey": "assets/images/alba_script.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 21390,
+      "sha256": "b982186207e437ca4b9fa2ac3fafd99d57bde46c019017ba3c603304d1ffa865",
+      "gitTracked": true,
       "references": ["src/scenePrompts.ts"]
     },
     {
@@ -431,20 +442,42 @@
       "sourcePath": "public/assets/images/cafe_script.png",
       "objectKey": "assets/images/cafe_script.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 26466,
       "sha256": "c70055ee7e7203ca1d36a0674ff6095e052587ff19293bcbfaf1723e16225e30",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/cafe_script.webp",
+      "objectKey": "assets/images/cafe_script.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 16740,
+      "sha256": "378652ea400f0fb86ce8acb8a99fb1b6c7638384184268c6f389a5c566b32e62",
+      "gitTracked": true,
       "references": ["src/scenePrompts.ts"]
     },
     {
       "sourcePath": "public/assets/images/cafe_zzal.png",
       "objectKey": "assets/images/cafe_zzal.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 141227,
       "sha256": "1d2bfd98663419c8499e3ffba99bf479a0e685136ea3968c8f2a6cc43bc4aef6",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/cafe_zzal.webp",
+      "objectKey": "assets/images/cafe_zzal.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 73490,
+      "sha256": "86e60010f16c4ba46ddf5ca9d2175ef51ed9023a7c972b2d6b70dfde9a78c4b4",
+      "gitTracked": true,
       "references": ["src/scenes/CafeScene.tsx"]
     },
     {
@@ -472,40 +505,84 @@
       "sourcePath": "public/assets/images/class_zzal.png",
       "objectKey": "assets/images/class_zzal.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 379566,
       "sha256": "e2e17a96891994596f1a2f8640909bdb991d53b8b44f5b91e5cd554abd63daa2",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/class_zzal.webp",
+      "objectKey": "assets/images/class_zzal.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 162816,
+      "sha256": "0c234ceb0f0a813d5b58c997907f0388cb11164b59d14b3e28b58e8c4d68bb4f",
+      "gitTracked": true,
       "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/class_zzal2.png",
       "objectKey": "assets/images/class_zzal2.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 273465,
       "sha256": "c8a79ffeb5f21860cc9ec91fef7a26edded46d64ee277a4e3603338fd73b26c3",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/class_zzal2.webp",
+      "objectKey": "assets/images/class_zzal2.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 172908,
+      "sha256": "160049de61e6c5c90ebf6813d1a0314ced3d491b2250619c8eaedb954caa304b",
+      "gitTracked": true,
       "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "public/assets/images/classroom_script.png",
       "objectKey": "assets/images/classroom_script.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 35058,
       "sha256": "02f05efde53169363f790c104058359732916a86c9f8f7439590e2c2a2e25a68",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/classroom_script.webp",
+      "objectKey": "assets/images/classroom_script.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 24096,
+      "sha256": "81fab43683763bee25a2bdac710256cb1d9aa4fe082ed4136201d6809b4bc7bc",
+      "gitTracked": true,
       "references": ["src/scenePrompts.ts"]
     },
     {
       "sourcePath": "public/assets/images/click_poster.png",
       "objectKey": "assets/images/click_poster.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 12151,
       "sha256": "a27506eb789f3c38b7a590c276a31af7e5b6b2faa3b42989eb0c7324a6eeb294",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/click_poster.webp",
+      "objectKey": "assets/images/click_poster.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 9242,
+      "sha256": "f0f4ebfa8cdccd8c69a30bc9d1139e4ade771e8f67774dd51deed4d6f0ebcc3a",
+      "gitTracked": true,
       "references": ["src/components/PosterOverlay.tsx"]
     },
     {
@@ -603,20 +680,42 @@
       "sourcePath": "public/assets/images/gpt_script.png",
       "objectKey": "assets/images/gpt_script.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 31065,
       "sha256": "0d1dd8d0145107a69b1ed05579e8f9d4ad3da3e7dcc7221d7bf409899f15e4a1",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/gpt_script.webp",
+      "objectKey": "assets/images/gpt_script.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 22262,
+      "sha256": "bb50e73195e013ab6be311ecdabde5d4206ab368619ddfa986f9126b14a3d916",
+      "gitTracked": true,
       "references": ["src/scenePrompts.ts"]
     },
     {
       "sourcePath": "public/assets/images/gpt_zzal.png",
       "objectKey": "assets/images/gpt_zzal.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 201529,
       "sha256": "0f4a1a8ee78c8e2e4087b158099cbac88de2c2af48a01ae0deeeedb608ef952c",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/gpt_zzal.webp",
+      "objectKey": "assets/images/gpt_zzal.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 115158,
+      "sha256": "5f67fb5578e5f591f521c4ef0792938c57d639687d0c80737352760620db2c3d",
+      "gitTracked": true,
       "references": ["src/scenes/ChatGPTScene.tsx"]
     },
     {
@@ -684,10 +783,21 @@
       "sourcePath": "public/assets/images/house_script.png",
       "objectKey": "assets/images/house_script.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 30917,
       "sha256": "b7313a7445859e514546aee35f48f3efe2effaf277a22820f8409997525ca814",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/house_script.webp",
+      "objectKey": "assets/images/house_script.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 19896,
+      "sha256": "57b620e16d90837348b1f7b85f5b73a73b90ee4ba3766d8675fb52b2655fa655",
+      "gitTracked": true,
       "references": ["src/scenePrompts.ts"]
     },
     {
@@ -715,20 +825,42 @@
       "sourcePath": "public/assets/images/mail_script.png",
       "objectKey": "assets/images/mail_script.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 25312,
       "sha256": "a2a3ad99030c0331e7e0708a336fec646e8442fb813df8866dc45d2c76b48116",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/mail_script.webp",
+      "objectKey": "assets/images/mail_script.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 15832,
+      "sha256": "561ec3e3a932818f00f8e17aa1f8540d5c5890d47568fb59fc4240462b4567b4",
+      "gitTracked": true,
       "references": ["src/scenePrompts.ts"]
     },
     {
       "sourcePath": "public/assets/images/mail_zzal.png",
       "objectKey": "assets/images/mail_zzal.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 150069,
       "sha256": "0bcf930f4d00eb18472069b2dea5481a311d4b2b06e2380ad5f223109daa06bb",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/mail_zzal.webp",
+      "objectKey": "assets/images/mail_zzal.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 137012,
+      "sha256": "0b69b4b2c65d94f32da136cc89e38abcbdc3343c0203dbfdeb19a512f984ee8d",
+      "gitTracked": true,
       "references": ["src/scenes/MailScene.tsx"]
     },
     {
@@ -756,10 +888,21 @@
       "sourcePath": "public/assets/images/metro_zzal.png",
       "objectKey": "assets/images/metro_zzal.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 212651,
       "sha256": "329ecc6394014508f46e620e7865baddf1990e79276cb75297ebbee6eb139d0a",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/metro_zzal.webp",
+      "objectKey": "assets/images/metro_zzal.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 198382,
+      "sha256": "ec262d0ae93228bd63ab20bbb6574cc6d9942a88eaaa7517ff07a794e895fa79",
+      "gitTracked": true,
       "references": ["src/scenes/MetroScene.tsx"]
     },
     {
@@ -797,10 +940,21 @@
       "sourcePath": "public/assets/images/nomoney_script.png",
       "objectKey": "assets/images/nomoney_script.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 33499,
       "sha256": "61f26584bf2cde3f7e0305ae24642dc8e3aada851ffb637ea3910e6706b01c60",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/nomoney_script.webp",
+      "objectKey": "assets/images/nomoney_script.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 22400,
+      "sha256": "f9dd8e5017310b2f8afe91fa37828693e9d88c2419792486b622cafde6d4777a",
+      "gitTracked": true,
       "references": ["src/scenePrompts.ts"]
     },
     {
@@ -817,10 +971,21 @@
       "sourcePath": "public/assets/images/nomoney_zzal.png",
       "objectKey": "assets/images/nomoney_zzal.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 114691,
       "sha256": "0b85550358f12f0bc2835225c50002feee7b296ebbffa47f5b0a62b92c9d109d",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/nomoney_zzal.webp",
+      "objectKey": "assets/images/nomoney_zzal.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 61272,
+      "sha256": "9daf7fa8357015d200161b933d2b05a69550659c0f07e03b5a15ea1f240a400d",
+      "gitTracked": true,
       "references": ["src/scenes/NomoneyScene.tsx"]
     },
     {
@@ -908,30 +1073,63 @@
       "sourcePath": "public/assets/images/ppt_click.png",
       "objectKey": "assets/images/ppt_click.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 26388,
       "sha256": "3f78c66423dac12f86a49b9627b451792002cdea5b5174c52ed20ef0025b7594",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/ppt_click.webp",
+      "objectKey": "assets/images/ppt_click.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 9366,
+      "sha256": "1d47cbbfadbe968a2f0a3944adea7f9955286d51cf368c9b88e4dfa86657428d",
+      "gitTracked": true,
       "references": ["src/scenes/ClassroomScene.tsx"]
     },
     {
       "sourcePath": "src/assets/images/redsun.png",
       "objectKey": "assets/images/redsun.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 21665,
       "sha256": "f16b49887041262f824c66f79e7b2e6d3fcf49921ad9433478152fb3166d2041",
       "gitTracked": true,
-      "references": ["src/index.css"]
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/redsun.webp",
+      "objectKey": "assets/images/redsun.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 12752,
+      "sha256": "a3b06d49cc444d0a10bc2cd5c348c79b2e81aa2848cf4e08c3b02f82a6dda919",
+      "gitTracked": true,
+      "references": ["src/utils/assetStyles.ts"]
     },
     {
       "sourcePath": "public/assets/images/road_arrow.png",
       "objectKey": "assets/images/road_arrow.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 101930,
       "sha256": "727ea73b6df73340df411c32dbff4804a46a67f41d096854147cbd5446195d51",
       "gitTracked": false,
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/road_arrow.webp",
+      "objectKey": "assets/images/road_arrow.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 60054,
+      "sha256": "df720354c9a7c3b979bed06ef205f53f3826e0804bc3f7b1c717c48ce021fe14",
+      "gitTracked": true,
       "references": ["src/components/Ground.tsx"]
     },
     {
@@ -1030,11 +1228,22 @@
       "sourcePath": "src/assets/images/yellowsun.png",
       "objectKey": "assets/images/yellowsun.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
       "size": 21696,
       "sha256": "274753e2af0761610e5aca750292da3367de5e9311bb9311e1ae74db8a06a22c",
       "gitTracked": true,
-      "references": ["src/index.css"]
+      "references": [],
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/yellowsun.webp",
+      "objectKey": "assets/images/yellowsun.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 12648,
+      "sha256": "9c9ed34023523e426067639f12f204e6a280f1a05746c9677ac45f664115fe97",
+      "gitTracked": true,
+      "references": ["src/utils/assetStyles.ts"]
     },
     {
       "sourcePath": "public/assets/models/Bakery.glb",

@@ -213,6 +213,13 @@
       "sourcePath": "public/assets/images/alba_script.png",
       "objectKey": "assets/images/alba_script.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/alba_script.webp",
+      "objectKey": "assets/images/alba_script.webp",
+      "kind": "image",
       "status": "required"
     },
     {
@@ -256,11 +263,25 @@
       "sourcePath": "public/assets/images/cafe_script.png",
       "objectKey": "assets/images/cafe_script.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/cafe_script.webp",
+      "objectKey": "assets/images/cafe_script.webp",
+      "kind": "image",
       "status": "required"
     },
     {
       "sourcePath": "public/assets/images/cafe_zzal.png",
       "objectKey": "assets/images/cafe_zzal.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/cafe_zzal.webp",
+      "objectKey": "assets/images/cafe_zzal.webp",
       "kind": "image",
       "status": "required"
     },
@@ -281,11 +302,25 @@
       "sourcePath": "public/assets/images/class_zzal.png",
       "objectKey": "assets/images/class_zzal.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/class_zzal.webp",
+      "objectKey": "assets/images/class_zzal.webp",
+      "kind": "image",
       "status": "required"
     },
     {
       "sourcePath": "public/assets/images/class_zzal2.png",
       "objectKey": "assets/images/class_zzal2.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/class_zzal2.webp",
+      "objectKey": "assets/images/class_zzal2.webp",
       "kind": "image",
       "status": "required"
     },
@@ -293,11 +328,25 @@
       "sourcePath": "public/assets/images/classroom_script.png",
       "objectKey": "assets/images/classroom_script.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/classroom_script.webp",
+      "objectKey": "assets/images/classroom_script.webp",
+      "kind": "image",
       "status": "required"
     },
     {
       "sourcePath": "public/assets/images/click_poster.png",
       "objectKey": "assets/images/click_poster.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/click_poster.webp",
+      "objectKey": "assets/images/click_poster.webp",
       "kind": "image",
       "status": "required"
     },
@@ -360,11 +409,25 @@
       "sourcePath": "public/assets/images/gpt_script.png",
       "objectKey": "assets/images/gpt_script.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/gpt_script.webp",
+      "objectKey": "assets/images/gpt_script.webp",
+      "kind": "image",
       "status": "required"
     },
     {
       "sourcePath": "public/assets/images/gpt_zzal.png",
       "objectKey": "assets/images/gpt_zzal.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/gpt_zzal.webp",
+      "objectKey": "assets/images/gpt_zzal.webp",
       "kind": "image",
       "status": "required"
     },
@@ -409,6 +472,13 @@
       "sourcePath": "public/assets/images/house_script.png",
       "objectKey": "assets/images/house_script.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/house_script.webp",
+      "objectKey": "assets/images/house_script.webp",
+      "kind": "image",
       "status": "required"
     },
     {
@@ -428,11 +498,25 @@
       "sourcePath": "public/assets/images/mail_script.png",
       "objectKey": "assets/images/mail_script.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/mail_script.webp",
+      "objectKey": "assets/images/mail_script.webp",
+      "kind": "image",
       "status": "required"
     },
     {
       "sourcePath": "public/assets/images/mail_zzal.png",
       "objectKey": "assets/images/mail_zzal.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/mail_zzal.webp",
+      "objectKey": "assets/images/mail_zzal.webp",
       "kind": "image",
       "status": "required"
     },
@@ -452,6 +536,13 @@
     {
       "sourcePath": "public/assets/images/metro_zzal.png",
       "objectKey": "assets/images/metro_zzal.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/metro_zzal.webp",
+      "objectKey": "assets/images/metro_zzal.webp",
       "kind": "image",
       "status": "required"
     },
@@ -478,6 +569,13 @@
       "sourcePath": "public/assets/images/nomoney_script.png",
       "objectKey": "assets/images/nomoney_script.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/nomoney_script.webp",
+      "objectKey": "assets/images/nomoney_script.webp",
+      "kind": "image",
       "status": "required"
     },
     {
@@ -489,6 +587,13 @@
     {
       "sourcePath": "public/assets/images/nomoney_zzal.png",
       "objectKey": "assets/images/nomoney_zzal.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/nomoney_zzal.webp",
+      "objectKey": "assets/images/nomoney_zzal.webp",
       "kind": "image",
       "status": "required"
     },
@@ -545,17 +650,38 @@
       "sourcePath": "public/assets/images/ppt_click.png",
       "objectKey": "assets/images/ppt_click.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/ppt_click.webp",
+      "objectKey": "assets/images/ppt_click.webp",
+      "kind": "image",
       "status": "required"
     },
     {
       "sourcePath": "src/assets/images/redsun.png",
       "objectKey": "assets/images/redsun.png",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/redsun.webp",
+      "objectKey": "assets/images/redsun.webp",
+      "kind": "image",
       "status": "required"
     },
     {
       "sourcePath": "public/assets/images/road_arrow.png",
       "objectKey": "assets/images/road_arrow.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/road_arrow.webp",
+      "objectKey": "assets/images/road_arrow.webp",
       "kind": "image",
       "status": "required"
     },
@@ -618,6 +744,13 @@
     {
       "sourcePath": "src/assets/images/yellowsun.png",
       "objectKey": "assets/images/yellowsun.png",
+      "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 PNG"
+    },
+    {
+      "sourcePath": "src/images/yellowsun.webp",
+      "objectKey": "assets/images/yellowsun.webp",
       "kind": "image",
       "status": "required"
     },

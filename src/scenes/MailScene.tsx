@@ -24,7 +24,7 @@ import {
 import type { AnimatedSceneModel } from "../sceneModels";
 
 const MAIL_TRIGGER_URL = getAssetUrl("/assets/images/mailTrigger.webp");
-const MAIL_ZZAL_URL = getAssetUrl("/assets/images/mail_zzal.png");
+const MAIL_ZZAL_URL = getAssetUrl("/assets/images/mail_zzal.webp");
 const FIRECRACKER_URL = getAssetUrl("/assets/images/firecracker.gif");
 const MAIL_AUDIO_URL = getAssetUrl("/assets/audio/mail.mp3");
 const BBONG_AUDIO_URL = getAssetUrl("/assets/audio/bbong.mp3");

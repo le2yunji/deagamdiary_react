@@ -2,7 +2,7 @@ import { preload } from "react-dom";
 import { albaPosters, type AlbaPosterName } from "../albaPosters";
 import { getAssetUrl } from "../utils/assetUrl";
 
-const POSTER_HINT_URL = getAssetUrl("/assets/images/click_poster.png");
+const POSTER_HINT_URL = getAssetUrl("/assets/images/click_poster.webp");
 
 type PosterOverlayProps = {
   showHint: boolean;

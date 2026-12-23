@@ -8,7 +8,7 @@ import { getAssetUrl } from '../utils/assetUrl';
 import { getAspectFitHeight } from '../utils/planeGeometry';
 
 const FLOOR_TEXTURE_URL = getAssetUrl('/assets/images/floor.svg');
-const ROAD_ARROW_TEXTURE_URL = getAssetUrl('/assets/images/road_arrow.png');
+const ROAD_ARROW_TEXTURE_URL = getAssetUrl('/assets/images/road_arrow.webp');
 const STREET_SVG_URL = getAssetUrl('/assets/images/street.svg');
 const FLOOR_PLANE_SIZE = 1200;
 const ROAD_ARROW_PLANE_WIDTH = 800;
@@ -138,7 +138,7 @@ useEffect(() => {
        <planeGeometry args={[ROAD_ARROW_PLANE_WIDTH, ROAD_ARROW_PLANE_HEIGHT]} />
        <meshBasicMaterial 
         map={texture2}
-        transparent={true}        // ✨ PNG 알파 반영
+        transparent={true}        // 화살표 이미지의 투명도를 적용
         depthWrite={false}          // ✅ 테두리 겹침 방지
         toneMapped={false}        // ✨ 색 왜곡 방지
         blending={THREE.NormalBlending}
