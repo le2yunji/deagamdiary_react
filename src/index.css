@@ -288,8 +288,8 @@ body,
   left: 50%; /* 가로 정렬을 위해 left: 50% */
   transform: translateX(-50%); /* 가로 중앙 정렬 */
   /* left: 0; */
-  width: 600px;
-  height: 600px;
+  width: min(100%, 600px);
+  height: min(100%, 600px);
   z-index: 9999;
   transform: translate(-50%, -50%);
   /* overflow-y: scroll; */
@@ -301,8 +301,9 @@ body,
 }
 
 .after-game img {
-  width: 150%;
-  height: 250%;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .scroll-hidden {
