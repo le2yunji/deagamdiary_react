@@ -15,8 +15,8 @@ import {
 import { useSceneControls, type SceneAudioHandle, type SceneMusicProps } from "../sceneControls";
 import type { AnimatedSceneModel } from "../sceneModels";
 
-const METRO_TRIGGER_URL = getAssetUrl('/assets/images/metroTrigger.png');
-const METRO_ZZAL_URL = getAssetUrl('/assets/images/metro_zzal.png');
+const METRO_TRIGGER_URL = getAssetUrl('/assets/images/metroTrigger.webp');
+const METRO_ZZAL_URL = getAssetUrl('/assets/images/metro_zzal.webp');
 const METRO_AUDIO_URL = getAssetUrl('/assets/audio/metroScene.mp3');
 const BBONG_AUDIO_URL = getAssetUrl('/assets/audio/bbong.mp3');
 

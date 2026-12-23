@@ -7,8 +7,8 @@ type AssetStyleRoot = {
 const ASSET_STYLE_PATHS = {
   "--start-screen-button-image": "/assets/images/start_button.webp",
   "--start-screen-button-hover-image": "/assets/images/start_button_hover.webp",
-  "--start-button-yellow-image": "/assets/images/yellowsun.png",
-  "--start-button-red-image": "/assets/images/redsun.png",
+  "--start-button-yellow-image": "/assets/images/yellowsun.webp",
+  "--start-button-red-image": "/assets/images/redsun.webp",
   "--start-guide-button-one-image": "/assets/images/guide_next_btn.webp",
   "--start-guide-button-two-image": "/assets/images/guide_complete_btn.webp",
 };
