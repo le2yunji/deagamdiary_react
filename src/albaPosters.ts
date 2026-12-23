@@ -1,33 +1,29 @@
-import bakeryPosterUrl from "./images/BakeryPoster.webp";
-import dokseoPosterUrl from "./images/DokseoPoster.webp";
-import gamzaPosterUrl from "./images/GamzaPoster.webp";
-import kidsPosterUrl from "./images/KidsPoster.webp";
-import sushiPosterUrl from "./images/SushiPoster.webp";
+import { getAssetUrl } from "./utils/assetUrl";
 
 export const albaPosters = [
   {
     name: "SushiMemo",
-    src: sushiPosterUrl,
+    src: getAssetUrl("/assets/images/SushiPoster.webp"),
     alt: "스시 알바 포스터",
   },
   {
     name: "KidsMemo",
-    src: kidsPosterUrl,
+    src: getAssetUrl("/assets/images/KidsPoster.webp"),
     alt: "키즈카페 알바 포스터",
   },
   {
     name: "BakeryMemo",
-    src: bakeryPosterUrl,
+    src: getAssetUrl("/assets/images/BakeryPoster.webp"),
     alt: "베이커리 알바 포스터",
   },
   {
     name: "DokseoMemo",
-    src: dokseoPosterUrl,
+    src: getAssetUrl("/assets/images/DokseoPoster.webp"),
     alt: "독서실 알바 포스터",
   },
   {
     name: "GamzaMemo",
-    src: gamzaPosterUrl,
+    src: getAssetUrl("/assets/images/GamzaPoster.webp"),
     alt: "감자캐기 알바 포스터",
   },
 ] as const;
