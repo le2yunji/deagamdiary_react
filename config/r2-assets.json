@@ -614,7 +614,8 @@
       "sourcePath": "public/assets/images/poster.png",
       "objectKey": "assets/images/poster.png",
       "kind": "image",
-      "status": "required"
+      "status": "excluded",
+      "reason": "공유 포스터는 앱 배포에 포함된 share-poster.webp를 사용함"
     },
     {
       "sourcePath": "public/assets/images/ppt1.webp",

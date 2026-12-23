@@ -3,10 +3,10 @@
   "generatedAt": "2026-11-23T15:31:04.567Z",
   "sourceRoot": "<R2_ASSET_SOURCE_ROOT>",
   "summary": {
-    "requiredFiles": 108,
-    "requiredBytes": 121936557,
+    "requiredFiles": 107,
+    "requiredBytes": 121270505,
     "trackedRequiredFiles": 81,
-    "excludedEntries": 52
+    "excludedEntries": 53
   },
   "verification": {
     "scope": "2026-11-23 R2 이전 기준",
@@ -1013,11 +1013,12 @@
       "sourcePath": "public/assets/images/poster.png",
       "objectKey": "assets/images/poster.png",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
+      "reason": "공유 포스터는 앱 배포에 포함된 share-poster.webp를 사용함",
       "size": 666052,
       "sha256": "d0b8245139c5f876de8e764285ffbcf170ea125b086c9e4a2eeb9340995d18df",
       "gitTracked": false,
-      "references": ["public/index.html"]
+      "references": []
     },
     {
       "sourcePath": "public/assets/images/ppt1.webp",
