@@ -684,6 +684,13 @@
       "sourcePath": "src/images/road_arrow.webp",
       "objectKey": "assets/images/road_arrow.webp",
       "kind": "image",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 WebP"
+    },
+    {
+      "sourcePath": "src/images/road_arrow-trimmed-v1.webp",
+      "objectKey": "assets/images/road_arrow-trimmed-v1.webp",
+      "kind": "image",
       "status": "required"
     },
     {

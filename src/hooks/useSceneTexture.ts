@@ -2,9 +2,14 @@ import { useTexture } from '@react-three/drei';
 import { useEffect, useMemo } from 'react';
 import { SRGBColorSpace, type Texture } from 'three';
 
-/** 이미지 캐시는 공유하고, 장면별 설정은 별도 텍스처에 적용한다. */
+/** 이미지 한 장을 불러와 장면에 필요한 설정을 적용한다. */
 export function useConfiguredTexture(url: string, configure: (texture: Texture) => void) {
   const source = useTexture(url);
+  return useTextureConfiguration(source, configure);
+}
+
+/** 이미 로드한 텍스처를 복제해 공유 캐시를 건드리지 않고, 복제본은 사용이 끝나면 해제한다. */
+export function useTextureConfiguration(source: Texture, configure: (texture: Texture) => void) {
   const texture = useMemo(() => {
     const configured = source.clone();
     configure(configured);

@@ -4,9 +4,9 @@
   "sourceRoot": "<R2_ASSET_SOURCE_ROOT>",
   "summary": {
     "requiredFiles": 107,
-    "requiredBytes": 121270505,
+    "requiredBytes": 121220981,
     "trackedRequiredFiles": 81,
-    "excludedEntries": 53
+    "excludedEntries": 54
   },
   "verification": {
     "scope": "2026-11-23 R2 이전 기준",
@@ -1127,9 +1127,20 @@
       "sourcePath": "src/images/road_arrow.webp",
       "objectKey": "assets/images/road_arrow.webp",
       "kind": "image",
-      "status": "required",
+      "status": "excluded",
+      "reason": "이전 배포와 롤백에 쓰는 원본 WebP",
       "size": 60054,
       "sha256": "df720354c9a7c3b979bed06ef205f53f3826e0804bc3f7b1c717c48ce021fe14",
+      "gitTracked": true,
+      "references": []
+    },
+    {
+      "sourcePath": "src/images/road_arrow-trimmed-v1.webp",
+      "objectKey": "assets/images/road_arrow-trimmed-v1.webp",
+      "kind": "image",
+      "status": "required",
+      "size": 10530,
+      "sha256": "3e567ca44d9482776d2e307c2a46887fe76769430a15fee23a1d9fc49bdc3e40",
       "gitTracked": true,
       "references": ["src/components/Ground.tsx"]
     },

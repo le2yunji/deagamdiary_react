@@ -3,22 +3,27 @@ import type { ThreeEvent } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
-import { useConfiguredTexture } from '../hooks/useSceneTexture';
+import { useTextureConfiguration } from '../hooks/useSceneTexture';
 import { getAssetUrl } from '../utils/assetUrl';
-import { getAspectFitHeight } from '../utils/planeGeometry';
 
-const FLOOR_TEXTURE_URL = getAssetUrl('/assets/images/floor.svg');
-const ROAD_ARROW_TEXTURE_URL = getAssetUrl('/assets/images/road_arrow.webp');
+const GROUND_TEXTURE_URLS = {
+  floor: getAssetUrl('/assets/images/floor.svg'),
+  roadArrow: getAssetUrl('/assets/images/road_arrow-trimmed-v1.webp'),
+};
 const STREET_SVG_URL = getAssetUrl('/assets/images/street.svg');
 const FLOOR_PLANE_SIZE = 1200;
-const ROAD_ARROW_PLANE_WIDTH = 800;
-const ROAD_ARROW_IMAGE_WIDTH = 5000;
-const ROAD_ARROW_IMAGE_HEIGHT = 4167;
-const ROAD_ARROW_PLANE_HEIGHT = getAspectFitHeight(
-  ROAD_ARROW_PLANE_WIDTH,
-  ROAD_ARROW_IMAGE_WIDTH,
-  ROAD_ARROW_IMAGE_HEIGHT
-);
+// 원본에서 잘라낸 범위를 바닥 좌표로 환산해 화살표 그림의 위치와 크기를 유지한다.
+const ROAD_ARROW_ARTWORK_WIDTH = 5000;
+const ROAD_ARROW_ARTWORK_HEIGHT = 4167;
+const ROAD_ARROW_CROP = { left: 1230, top: 977, width: 2545, height: 2304 };
+const ROAD_ARROW_WORLD_UNITS_PER_PIXEL = 800 / ROAD_ARROW_ARTWORK_WIDTH;
+const ROAD_ARROW_PLANE_WIDTH = ROAD_ARROW_CROP.width * ROAD_ARROW_WORLD_UNITS_PER_PIXEL;
+const ROAD_ARROW_PLANE_HEIGHT = ROAD_ARROW_CROP.height * ROAD_ARROW_WORLD_UNITS_PER_PIXEL;
+const ROAD_ARROW_POSITION: [number, number, number] = [
+  (ROAD_ARROW_CROP.left + ROAD_ARROW_CROP.width / 2 - ROAD_ARROW_ARTWORK_WIDTH / 2) * ROAD_ARROW_WORLD_UNITS_PER_PIXEL,
+  0.002,
+  10 + (ROAD_ARROW_CROP.top + ROAD_ARROW_CROP.height / 2 - ROAD_ARROW_ARTWORK_HEIGHT / 2) * ROAD_ARROW_WORLD_UNITS_PER_PIXEL,
+];
 const SHADOW_PLANE_SIZE = 800;
 
 type GroundProps = {
@@ -34,15 +39,12 @@ function configureFloorTexture(texture: THREE.Texture) {
   texture.premultiplyAlpha = true;
 }
 
-/** 로컬에서 조정한 바닥 크기를 유지하며 R2의 바닥과 이동 경로를 표시한다. */
+/** 바닥과 이동 경로의 이미지를 함께 불러오고 바닥 이동 입력을 처리한다. */
 export default function Ground({ onClickGround }: GroundProps) {
   const groupRef = useRef<THREE.Group>(null);
-
-  const texture = useConfiguredTexture(FLOOR_TEXTURE_URL, configureFloorTexture);
+  const { floor, roadArrow } = useTexture(GROUND_TEXTURE_URLS);
+  const floorTexture = useTextureConfiguration(floor, configureFloorTexture);
   const isDragging = useRef(false);
-
-  const texture2 = useTexture(ROAD_ARROW_TEXTURE_URL);
-
 
   /** 바닥을 누르면 그 지점을 목적지로 삼고 드래그 입력도 받는다. */
   const handlePointerDown = (event: ThreeEvent<PointerEvent>) => {
@@ -116,7 +118,7 @@ useEffect(() => {
      >
        <planeGeometry args={[FLOOR_PLANE_SIZE, FLOOR_PLANE_SIZE]} />
        <meshBasicMaterial 
-        map={texture}
+        map={floorTexture}
         transparent={true}        // ✨ PNG 알파 반영
         depthWrite={false}          // ✅ 테두리 겹침 방지
         toneMapped={false}        // ✨ 색 왜곡 방지
@@ -129,7 +131,7 @@ useEffect(() => {
 
      <mesh
        rotation={[-Math.PI / 2, 0, 0]}
-       position={[0, 0.002, 10]}
+       position={ROAD_ARROW_POSITION}
       //  receiveShadow
        onPointerDown={handlePointerDown}
        onPointerMove={handlePointerMove}
@@ -137,7 +139,7 @@ useEffect(() => {
      >
        <planeGeometry args={[ROAD_ARROW_PLANE_WIDTH, ROAD_ARROW_PLANE_HEIGHT]} />
        <meshBasicMaterial 
-        map={texture2}
+        map={roadArrow}
         transparent={true}        // 화살표 이미지의 투명도를 적용
         depthWrite={false}          // ✅ 테두리 겹침 방지
         toneMapped={false}        // ✨ 색 왜곡 방지
