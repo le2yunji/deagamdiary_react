@@ -38,8 +38,8 @@ export default function StartScreen({
     };
   }, []);
 
-  /** 영상이 멈추거나 실패하면 다음 프레임을 기다리는 동안 배경을 포스터로 바꾼다. */
-  const handleVideoUnavailable = () => {
+  /** 재생 오류가 발생하면 영상 대신 대체 포스터를 다시 표시한다. */
+  const handleVideoFailure = () => {
     if (frameCallbackRef.current !== null) {
       videoRef.current?.cancelVideoFrameCallback(frameCallbackRef.current);
       frameCallbackRef.current = null;
@@ -75,7 +75,7 @@ export default function StartScreen({
     video.muted = false;
     video.volume = 1;
     void video.play().catch((error) => {
-      handleVideoUnavailable();
+      handleVideoFailure();
       console.warn("Start video playback failed:", error);
     });
 
@@ -114,8 +114,7 @@ export default function StartScreen({
           loop
           playsInline
           onPlaying={handleVideoPlaying}
-          onWaiting={handleVideoUnavailable}
-          onError={handleVideoUnavailable}
+          onError={handleVideoFailure}
         >
           <source src={START_WEBM_URL} type="video/webm" />
           <source src={START_MP4_URL} type="video/mp4" />
