@@ -53,5 +53,6 @@ npm run build
 
 ## 성능 기준선과 이전 기록
 
+- [2026-12-30 성능 중간 보고](performance/2026-12-30-midpoint-report.md)에 초기 대비 운영 성능, 사용자 제보 6건과 후속 확인 순서를 기록했다.
 - 최종 리팩토링 비교는 [2026-12-02 운영 기준선](https://github.com/le2yunji/deagamdiary_react/issues/9#issuecomment-7336946338)을 사용한다. 초기 전송량·로딩 시간, 첫 이동 구간의 FPS·프레임 시간·그리기 호출 수·JS 힙을 회차별로 기록하고 중앙값을 비교한다. 캐시, 화면 크기, 기기 픽셀 비율(해상도 배율), 진입 경로와 샘플 길이를 맞춘다.
 - [선언형 UI 계획](superpowers/plans/2026-12-04-declarative-ui-refactor.md)은 작업 초기 설계와 당시 코드 위치를 보존한 기록이다. [GPU 준비 비교](superpowers/plans/2026-12-09-intro-gpu-warmup-followup.md)에는 시작 영상과 진입 프레임 사이의 선택 이유가 있다. 텍스처만 준비하는 실험은 [PR #49](https://github.com/le2yunji/deagamdiary_react/pull/49)에서 머지 없이 닫았다.
