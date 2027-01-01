@@ -34,6 +34,7 @@ type PlayerControllerProps = {
 
 type DirectionState = ReturnType<typeof useKeyboardControls>["current"];
 type MovementInput = "none" | "keyboard" | "mouse";
+const CAMERA_OFFSET = new Vector3(1, 3, 5);
 
 /** 플레이어 이동·애니메이션·카메라 추적·발자국 효과를 함께 제어한다. */
 export default function PlayerController({
@@ -45,7 +46,7 @@ export default function PlayerController({
 }: PlayerControllerProps) {
   const playerRef = useRef<Group>(null);
   const loadedPlayerRef = useRef<AnimatedSceneModel>(null);
-  const cameraOffset = new Vector3(1, 3, 5);
+  const wasFollowingRef = useRef(false);
   const isMovingRef = useRef(false);
   const currentActionRef = useRef<AnimationAction | null>(null);
   const lastInputRef = useRef<MovementInput>("none");
@@ -108,8 +109,9 @@ export default function PlayerController({
     }
   };
 
-  useFrame((_, delta) => {
-    if (!playerRef.current || !cameraRef.current) return;
+  useFrame(({ camera: activeCamera }, delta) => {
+    const camera = cameraRef.current;
+    if (!playerRef.current || !camera) return;
 
     const movementStep = getPlayerMovementStep(delta);
     if (movementStep === 0) return;
@@ -178,9 +180,18 @@ export default function PlayerController({
       }
     }
 
-    const camPos = playerPos.clone().add(cameraOffset);
-    cameraRef.current.position.lerp(camPos, 0.1);
-    cameraRef.current.lookAt(playerPos);
+    const followTarget = playerPos.clone().add(CAMERA_OFFSET);
+    const isFollowing = !disableMovement && activeCamera === camera;
+    if (isFollowing && !wasFollowingRef.current) {
+      // 연출이 플레이어를 옮겼을 수 있으므로 복귀하는 첫 프레임에 화면을 맞춘다.
+      camera.position.copy(followTarget);
+    } else {
+      camera.position.lerp(followTarget, 0.1);
+    }
+    wasFollowingRef.current = isFollowing;
+
+    // 위치와 시선에 같은 보간을 적용해 캐릭터가 방향을 바꿔도 바닥이 회전하지 않게 한다.
+    camera.lookAt(isFollowing ? followTarget.copy(camera.position).sub(CAMERA_OFFSET) : playerPos);
   });
 
   return <Player ref={playerRef} onLoaded={handlePlayerLoaded} />;
