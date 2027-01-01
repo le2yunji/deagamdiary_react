@@ -11,6 +11,9 @@ import { SceneControlsContext } from "./sceneControls";
 
 import StoryScenes from "./scenes";
 
+const INSPECT_ROAD_LAYOUT = import.meta.env.DEV &&
+  new URLSearchParams(window.location.search).get("topview") === "1";
+
 type SceneContentProps = ComponentProps<typeof StoryScenes> & {
   destination: THREE.Vector3 | null;
   setDestination: (position: THREE.Vector3) => void;
@@ -172,6 +175,7 @@ export default function SceneContent({
         position={[1, 5, 5]}
         zoom={40}
         makeActive
+        showRoadTopView={INSPECT_ROAD_LAYOUT}
         cameraRef={cameraRef}
       />
 
@@ -211,7 +215,7 @@ export default function SceneContent({
         ref={playerRef}
         destination={destination}
         cameraRef={cameraRef}
-        disableMovement={disableMovement}
+        disableMovement={disableMovement || (INSPECT_ROAD_LAYOUT && guideCompleted)}
       />
 
       <StoryScenes
